@@ -1,6 +1,7 @@
 {
   "title": "Stockwell Mobile — Offline-First-Client für das Lager",
   "summary": "Eine React-Native-Lager-App mit selbst gebauter Offline-Sync-Engine: Delta-Mutationen, Exactly-once-Replay und manuelle Konfliktauflösung — 105 Tests, mindestens 90 % Coverage im Sync-Modul.",
+  "seoDescription": "React-Native-Lager-App mit selbst gebauter Offline-Sync-Engine: Exactly-once-Replay, manuelle Konfliktauflösung und 105 Tests.",
   "description": "Ein Android-Client für Lagermitarbeitende, die dort arbeiten, wo die Konnektivität systembedingt unzuverlässig ist — zwischen Stahlregalen, in Kühlräumen, an Verladerampen. Der Offline-Schreibpfad berührt das Netzwerk nie. Jede eingereihte Mutation ist ein Delta und kein Absolutwert; genau das macht den erneuten Versuch auf neuer Basis zu einer korrekten Operation statt zu einer Heuristik.",
   "role": "Mobile Engineer",
   "timeframe": "2026",

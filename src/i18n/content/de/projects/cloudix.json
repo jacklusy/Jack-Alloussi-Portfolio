@@ -1,6 +1,7 @@
 {
   "title": "Cloudix — zweisprachige Unternehmens- und Lead-Generierungs-Website",
   "summary": "Eine arabisch-first konzipierte Marketing-Website mit sieben Routen für ein Boutique-Entwicklungshaus: ~45 Section-Komponenten, ein faktenbasierter KI-Assistent und Lead-Erfassung ohne Backend — von drei Personen pflegbar, mit Enterprise-Wirkung.",
+  "seoDescription": "Arabisch-first Marketing-Website mit sieben Routen für ein Softwarehaus: wiederverwendbare Sektionen, KI-Assistent und Leads ohne Backend.",
   "description": "Eine Unternehmenswebsite für ein Softwaredienstleistungsunternehmen mit Zielmarkt Saudi-Arabien und Jordanien. Arabisch ist die Standardsprache und keine nachgelagerte Übersetzungsschicht, die Lead-Erfassung kommt ohne jede Backend-Infrastruktur aus, und ein KI-Assistent beantwortet Interessentenfragen aus denselben typisierten Daten, die auch die Website rendert — beide können sich bei Fakten also nicht widersprechen.",
   "role": "Frontend Developer",
   "timeframe": "2025",

@@ -1,6 +1,7 @@
 {
   "title": "Angular SKY — Portal für Urlaubsanträge von Mitarbeitenden",
   "summary": "Ein serverseitig gerendertes internes Angular-17-Portal: Mitarbeiterverzeichnis, Profil und Urlaubsantragsübersicht mit ~20 Standalone-Komponenten, in drei Wochen gegen eine Mock-API gebaut.",
+  "seoDescription": "Serverseitig gerendertes Angular-17-Portal für Mitarbeiterverzeichnis, Profile und Urlaubsanträge, mit ~20 Standalone-Komponenten in drei Wochen.",
   "description": "Ein Frontend-Ausbildungsprojekt der Sky Academy. Drei geroutete Seiten — Dashboard, Profil und Antragsübersicht — aus rund zwanzig Standalone-Komponenten von Angular 17, serverseitig über Angular Universal gerendert. Ohne echtes HR-Backend gebaut, mit einer öffentlichen Mock-API als Ersatzdatenquelle; die folgende Dokumentation benennt offen, wo dieser Ersatz sichtbar wird.",
   "role": "Frontend-Entwicklung",
   "timeframe": "September – Oktober 2024",

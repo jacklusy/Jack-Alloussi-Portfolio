@@ -1,6 +1,7 @@
 {
   "title": "Plateforme de livraison multi-stack pour clients",
   "summary": "Livraison en production de web, d’API et de mobile pour des clients américains — NestJS, Laravel, React Native et CI/CD sur plusieurs cibles cloud, dont des applications React Native publiées sur les deux stores.",
+  "seoDescription": "Web, API et mobile en production pour des clients américains : NestJS, Laravel, React Native et CI/CD, avec des applications sur les deux stores.",
   "description": "Travail à plein temps, toujours en cours, de conception et d’exploitation de services backend, de frontends React et Next.js et d’applications React Native pour des clients basés aux États-Unis. Les identités des clients et les détails propriétaires sont confidentiels ; cette étude de cas décrit l’architecture, les décisions et ma contribution personnelle en termes généraux.",
   "role": "Software Engineer",
   "timeframe": "2024 – aujourd’hui",

@@ -121,6 +121,7 @@ function mergeProject(locale: Locale, structure: ProjectStructure, raw: unknown)
     slug: structure.slug,
     title: text.title,
     summary: text.summary,
+    seoDescription: text.seoDescription,
     description: text.description,
     role: text.role,
     timeframe: text.timeframe,

@@ -1,6 +1,7 @@
 {
   "title": "Bidding Management System — API de workflow d’appels d’offres",
   "summary": "Une API .NET 8 d’appels d’offres et de soumissions fondée sur Clean Architecture, DDD et CQRS : ~40 endpoints couvrant deux cycles de vie d’agrégats protégés, livrée en un sprint de trois jours.",
+  "seoDescription": "API .NET 8 d’appels d’offres avec Clean Architecture, DDD et CQRS : environ 40 endpoints et deux cycles de vie protégés, en trois jours.",
   "description": "Le backend d’une plateforme d’achats où le personnel publie des appels d’offres, les fournisseurs déposent des soumissions, et les évaluateurs les notent et les attribuent — avec des règles métier appliquées par le modèle de domaine lui-même plutôt que par des vérifications ad hoc dans les contrôleurs. Réalisé pour le parcours backend de la Sky Academy comme exercice délibéré : appliquer de bout en bout les patterns .NET d’entreprise à un domaine non trivial.",
   "role": "Développement backend",
   "timeframe": "avril 2025",

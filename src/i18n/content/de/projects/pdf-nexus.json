@@ -1,6 +1,7 @@
 {
   "title": "PDFNexus — browsernatives PDF-Toolkit",
   "summary": "27 PDF-Werkzeuge, von denen 25 Ihre Datei nie irgendwohin senden: Das Datenschutzversprechen gilt strukturell, weil alles im Browser verarbeitet wird — mit Schwärzung, die Inhalte wirklich vernichtet, und Werbetexten, die das Typsystem begrenzt.",
+  "seoDescription": "27 PDF-Werkzeuge, 25 davon laden Ihre Datei nie hoch: Verarbeitung im Browser, und die Schwärzung vernichtet den Inhalt wirklich.",
   "description": "Jedes universelle PDF-Tool im Web beruht auf demselben unausgesprochenen Handel — Sie laden Ihr Dokument auf einen Server hoch, den Sie nicht kontrollieren. PDFNexus wurde gebaut, um diesen Handel für alle Operationen abzuschaffen, die nie einen Server gebraucht haben: Zusammenführen, Teilen, Drehen, Wasserzeichen, Schwärzen und Seitenbearbeitung sind strukturelle Manipulationen eines Dateiformats und laufen lokal in einem Worker.",
   "role": "Full-Stack Engineer",
   "timeframe": "2025 – 2026",

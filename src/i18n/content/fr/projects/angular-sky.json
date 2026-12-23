@@ -1,6 +1,7 @@
 {
   "title": "Angular SKY — portail de demandes de congé des employés",
   "summary": "Un portail interne Angular 17 rendu côté serveur : annuaire des employés, profil et consultation des demandes de congé, avec ~20 composants standalone, construit en trois semaines face à une API fictive.",
+  "seoDescription": "Portail Angular 17 rendu côté serveur : annuaire, profils et demandes de congé, avec environ 20 composants standalone, en trois semaines.",
   "description": "Un projet de formation frontend de la Sky Academy. Trois pages routées — tableau de bord d’accueil, profil et consultation des demandes — assemblées à partir d’une vingtaine de composants standalone Angular 17, rendues côté serveur via Angular Universal. Construit sans véritable backend RH, avec une API fictive publique comme source de données de substitution ; la documentation ci-dessous indique explicitement où cette substitution se voit.",
   "role": "Développement frontend",
   "timeframe": "Septembre – octobre 2024",

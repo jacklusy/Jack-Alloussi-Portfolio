@@ -48,6 +48,8 @@ function personNode({ locale, profile, experience, description }: SiteJsonLdInpu
     '@type': 'Person',
     '@id': SCHEMA_IDS.person,
     name: profile.name,
+    // The Arabic spelling the Arabic pages use in photo descriptions.
+    alternateName: 'جاك اللوسي',
     givenName: 'Jack',
     familyName: 'Alloussi',
     jobTitle: profile.role,
@@ -103,12 +105,13 @@ function personNode({ locale, profile, experience, description }: SiteJsonLdInpu
   };
 }
 
-function websiteNode({ title, description }: SiteJsonLdInput) {
+function websiteNode({ description }: SiteJsonLdInput) {
   return {
     '@type': 'WebSite',
     '@id': SCHEMA_IDS.website,
     url: siteConfig.url,
-    name: title,
+    // Google takes the site name from here, so it is the brand, not a page title.
+    name: siteConfig.name,
     description,
     inLanguage: Object.values(localeMeta).map((meta) => meta.ogLocale.replace('_', '-')),
     publisher: personRef,

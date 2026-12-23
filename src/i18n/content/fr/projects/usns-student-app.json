@@ -1,6 +1,7 @@
 {
   "title": "USNS Student App — client Expo bilingue",
   "summary": "Une application Expo pour étudiants avec une vraie architecture RTL plutôt qu’une couche de traduction : 18 écrans, notifications push, inscription en trois étapes et états de compte gérés par des slugs de problème typés plutôt que par des codes de statut.",
+  "seoDescription": "Application étudiante Expo bilingue avec un vrai support de droite à gauche : 18 écrans, notifications push et inscription en trois étapes.",
   "description": "La moitié du University Student Notification System destinée aux étudiants. Le backend sait cibler l’audience parfaite pour une annonce de date limite d’inscription, mais cela ne change rien si la diffusion passe par un portail que les étudiants doivent penser à consulter — cette partie amène donc l’annonce sur l’appareil qu’ils ont en poche, dans la langue qu’ils lisent.",
   "role": "Ingénieur mobile",
   "timeframe": "2026",

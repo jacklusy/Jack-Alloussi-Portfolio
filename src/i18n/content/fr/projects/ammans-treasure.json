@@ -1,6 +1,7 @@
 {
   "title": "Amman's Treasure — page vitrine bilingue pour un café",
   "summary": "Un site monopage entièrement bilingue anglais/arabe pour un café d’Amman, avec une vraie conception RTL plutôt qu’une mise en page LTR simplement inversée — sept sections, huit dépendances d’exécution, aucun fichier de plus de 210 lignes.",
+  "seoDescription": "Site monopage bilingue anglais/arabe pour un café d’Amman, avec une vraie conception de droite à gauche : sept sections, huit dépendances.",
   "description": "Un site vitrine monopage pour un café-lounge de charme à Amman. Bilingue avec prise en charge complète de l’écriture de droite à gauche, piloté par le contenu et réalisé comme une SPA React statique. L’étude de cas ci-dessous est d’une franchise inhabituelle : elle inclut la revue de design qui a révélé trois styles défaillants sans aucun signal, et classe les correctifs par impact rapporté à l’effort.",
   "role": "Développeur frontend",
   "timeframe": "2025",

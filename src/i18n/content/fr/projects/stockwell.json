@@ -1,6 +1,7 @@
 {
   "title": "Stockwell — API multi-tenant de gestion des stocks et des entrepôts",
   "summary": "Une API de stocks NestJS conçue pour démontrer, et non simplement affirmer, quatre propriétés de justesse sous concurrence : 50 ajustements parallèles donnent un gagnant et 49 réponses 409 explicites, vérifiés à chaque exécution de la CI.",
+  "seoDescription": "API de stocks NestJS qui prouve sa justesse sous concurrence : 50 ajustements parallèles donnent un gagnant et 49 réponses 409 explicites.",
   "description": "Les logiciels d’entrepôt échouent en silence — le système répond 200 OK alors que les données sous-jacentes dérivent. Stockwell est une API multi-tenant de gestion des stocks et des entrepôts bâtie sur ce constat : la sûreté en concurrence, les réessais exactly-once, les transferts atomiques et l’isolation des tenants sont traités comme des propriétés démontrables, chacune adossée à un test exécutable plutôt qu’à un paragraphe de prose.",
   "role": "Backend Engineer",
   "timeframe": "2026",

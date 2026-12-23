@@ -1,6 +1,7 @@
 {
   "title": "USNS Student App — bilingual Expo client",
   "summary": "An Expo student app with genuine RTL architecture rather than a translation layer: 18 screens, push delivery, a three-step registration wizard, and account-state handling driven by typed problem slugs instead of status codes.",
+  "seoDescription": "A bilingual Expo student app with true right-to-left support: 18 screens, push notifications and a three-step registration wizard.",
   "description": "The student-facing half of the University Student Notification System. The backend can resolve a perfect audience for a registration-deadline announcement and it changes nothing if delivery is a portal a student has to remember to visit — so this is the part that puts it on the device in their pocket, in the language they read.",
   "role": "Mobile Engineer",
   "timeframe": "2026",

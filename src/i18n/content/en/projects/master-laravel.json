@@ -1,6 +1,7 @@
 {
   "title": "Master Laravel — e-commerce & multi-role admin platform",
   "summary": "A self-hosted Laravel 10 storefront with a full back office and a super-admin tier above it: catalog, cart, checkout, orders, coupons, moderated reviews, and PDF invoices, built solo over seven months.",
+  "seoDescription": "A self-hosted Laravel 10 store with back office and super-admin tier: catalog, checkout, orders, coupons, reviews and PDF invoices, built solo.",
   "description": "A storefront-plus-back-office application for a single online retailer. Customers browse and buy, staff run the catalog and order fulfilment through an admin panel, and a super-admin role manages the admin accounts themselves. Built without a SaaS storefront or per-transaction platform fees — not just a shopping cart, but a small internal operations tool bundled with the shop.",
   "role": "Full Stack Developer",
   "timeframe": "February – September 2023",

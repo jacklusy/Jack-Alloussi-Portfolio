@@ -1,6 +1,7 @@
 {
   "title": "Master Laravel — plateforme e-commerce et d’administration multi-rôles",
   "summary": "Une boutique Laravel 10 auto-hébergée avec un back-office complet et un niveau super-admin au-dessus : catalogue, panier, paiement, commandes, coupons, avis modérés et factures PDF, construite en solo en sept mois.",
+  "seoDescription": "Boutique Laravel 10 auto-hébergée avec back-office et super-admin : catalogue, paiement, commandes, coupons, avis et factures PDF, en solo.",
   "description": "Une application combinant boutique en ligne et back-office pour un détaillant unique. Les clients parcourent et achètent, le personnel gère le catalogue et le traitement des commandes via un panneau d’administration, et un rôle super-admin gère les comptes administrateurs eux-mêmes. Conçue sans boutique SaaS ni frais de plateforme par transaction — non pas un simple panier d’achat, mais un petit outil d’exploitation interne livré avec la boutique.",
   "role": "Développement full stack",
   "timeframe": "février – septembre 2023",

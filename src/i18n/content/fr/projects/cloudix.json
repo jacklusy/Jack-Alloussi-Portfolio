@@ -1,6 +1,7 @@
 {
   "title": "Cloudix — site vitrine bilingue et de génération de leads",
   "summary": "Un site marketing de sept routes, d’abord en arabe, pour une société de développement boutique : ~45 composants de section, un assistant IA ancré dans les faits et une capture de leads sans backend — maintenable à trois, avec l’allure d’une grande entreprise.",
+  "seoDescription": "Site marketing de sept routes, d’abord en arabe, pour une société logicielle : sections réutilisables, assistant IA et leads sans backend.",
   "description": "Un site institutionnel pour une société de services logiciels ciblant le marché saoudien et jordanien. L’arabe est la langue par défaut et non une couche de traduction ajoutée après coup, la capture de leads fonctionne sans aucune infrastructure backend, et un assistant IA répond aux questions des prospects à partir des mêmes données typées que celles affichées par le site — les deux ne peuvent donc pas se contredire sur les faits.",
   "role": "Frontend Developer",
   "timeframe": "2025",

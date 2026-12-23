@@ -1,6 +1,7 @@
 {
   "title": "Amman's Treasure — bilingual café landing page",
   "summary": "A fully bilingual English/Arabic single-page site for an Amman café, with genuine RTL design rather than a mirrored LTR layout — seven sections, eight runtime dependencies, no file over 210 lines.",
+  "seoDescription": "A bilingual English/Arabic single-page site for an Amman café, with true right-to-left design. Seven sections and eight runtime dependencies.",
   "description": "A single-page marketing site for a boutique café and lounge in Amman. Bilingual with full right-to-left support, content-driven, and built as a static React SPA. The case study below is unusually candid: it includes the design review that found three silently broken styles and ranks the fixes by impact over effort.",
   "role": "Frontend Developer",
   "timeframe": "2025",

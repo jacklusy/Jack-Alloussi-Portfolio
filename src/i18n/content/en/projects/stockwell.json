@@ -1,6 +1,7 @@
 {
   "title": "Stockwell — multi-tenant inventory & warehouse API",
   "summary": "A NestJS inventory API built to prove four correctness properties under concurrency, not assert them: 50 parallel adjusts produce one winner and 49 explicit 409s, verified on every CI run.",
+  "seoDescription": "A NestJS inventory API that proves correctness under concurrency: 50 parallel adjustments give one winner and 49 explicit 409 responses.",
   "description": "Warehouse software fails quietly — the system returns 200 OK while the data underneath goes wrong. Stockwell is a multi-tenant inventory and warehouse API built around that thesis: concurrency safety, exactly-once retries, atomic transfers, and tenant isolation are treated as provable properties, each backed by an executable test rather than a paragraph of prose.",
   "role": "Backend Engineer",
   "timeframe": "2026",

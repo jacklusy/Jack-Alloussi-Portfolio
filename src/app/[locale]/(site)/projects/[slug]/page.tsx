@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
       path: `/projects/${slug}`,
       type: 'article',
       title,
-      description: project.summary,
+      description: project.seoDescription,
     }),
     keywords: project.technologies,
   };
@@ -114,6 +114,20 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const index = projects.findIndex((item) => item.slug === slug);
   const prev = index > 0 ? projects[index - 1] : undefined;
   const next = index >= 0 && index < projects.length - 1 ? projects[index + 1] : undefined;
+  // Closest case studies by shared discipline and stack, so each one links to
+  // more than its two neighbours. `prev` and `next` are already on the page.
+  const shared = (a: readonly string[], b: readonly string[]) => a.filter((x) => b.includes(x)).length;
+  const related = projects
+    .filter((item) => ![slug, prev?.slug, next?.slug].includes(item.slug))
+    .map((item) => ({
+      item,
+      score:
+        2 * shared(item.categories, project.categories) +
+        shared(item.technologies, project.technologies),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map(({ item }) => item);
   const firstCategory = project.categories[0];
   const category = firstCategory ? tCats(firstCategory as Parameters<typeof tCats>[0]) : project.kind;
   const liveHref =
@@ -448,8 +462,24 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </div>
 
+        <section className="mt-16 border-t border-[var(--color-border)] pt-8">
+          <h2 className="font-mono-label text-[var(--color-text-subtle)]">{t('related')}</h2>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link
+                  href={`/projects/${item.slug}`}
+                  className="block h-full rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 text-[var(--color-text)] transition-colors hover:border-[var(--color-brand)]/40"
+                >
+                  {renderContentText(item.title)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <nav
-          className="mt-16 grid gap-4 border-t border-[var(--color-border)] pt-8 sm:grid-cols-2"
+          className="mt-8 grid gap-4 border-t border-[var(--color-border)] pt-8 sm:grid-cols-2"
           aria-label={t('adjacent')}
         >
           {prev ? (

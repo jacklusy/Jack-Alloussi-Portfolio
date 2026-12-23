@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteTitle": "Jack Alloussi — Ingénieur logiciel",
+    "siteTitle": "Jack Alloussi — Ingénieur logiciel TypeScript, NestJS, React",
     "siteDescription": "Ingénieur logiciel à Amman : API, apps web et mobiles avec TypeScript, NestJS, React et React Native. Prêt à déménager ; éligible carte bleue UE.",
     "keywords": [
       "Jack Alloussi",
@@ -22,20 +22,20 @@
     },
     "pages": {
       "about": {
-        "title": "À propos",
+        "title": "À propos — ingénieur logiciel à Amman",
         "description": "Parcours, méthode de travail, formation et certifications de Jack Alloussi — ingénieur logiciel à Amman, en Jordanie, éligible à la carte bleue européenne."
       },
       "experience": {
-        "title": "Expérience",
+        "title": "Expérience : backend, web et mobile",
         "description": "Parcours professionnel de Jack Alloussi — ingénieur logiciel chez CSC Beyond, postes précédents, technologies et contexte confidentiel des travaux clients."
       },
       "contact": {
-        "title": "Contact",
+        "title": "Contact — recruter un ingénieur logiciel",
         "description": "Contacter Jack Alloussi — e-mail, téléphone, LinkedIn et disponibilité pour une relocalisation en Allemagne avec la carte bleue européenne."
       },
       "projects": {
-        "title": "Projets",
-        "description": "Études de cas techniques de Jack Alloussi — une API d’inventaire multi-tenant en NestJS, un client React Native offline-first, une boîte à outils PDF native au navigateur, une plateforme de notifications universitaire, et plus encore."
+        "title": "Projets logiciels et études de cas",
+        "description": "Études de cas : API multi-tenant NestJS, application React Native offline-first, outils PDF dans le navigateur, plateforme universitaire et plus."
       },
       "notFound": {
         "title": "Page introuvable"
@@ -164,7 +164,8 @@
   "experiencePage": {
     "eyebrow": "Expérience",
     "title": "Expérience",
-    "description": "Un historique sans trou, conforme au CV. Déployez un poste pour voir les réalisations et la stack. Les travaux clients sont volontairement généralisés."
+    "description": "Un historique sans trou, conforme au CV. Déployez un poste pour voir les réalisations et la stack. Les travaux clients sont volontairement généralisés.",
+    "rolesHeading": "Postes"
   },
   "contactPage": {
     "eyebrow": "Contact",
@@ -234,7 +235,8 @@
     "retrospectiveHeading": "Ce que je ferais autrement",
     "stackDetail": "La stack en détail",
     "summaryOnly": "Projet en résumé — l’étude de cas complète viendra quand des détails publiables seront disponibles.",
-    "interface": "Interface"
+    "interface": "Interface",
+    "related": "Projets similaires"
   },
   "contactForm": {
     "name": "Nom",

@@ -1,6 +1,7 @@
 {
-  "title": "USNS Administration Dashboard",
+  "title": "Tableau de bord d’administration USNS",
   "summary": "Console d’administration Next.js 16 pour la direction de l’université : 44 routes authentifiées dans neuf domaines fonctionnels, développée en mock-first derrière une frontière imposée par le lint, puis basculée vers l’API réelle module par module.",
+  "seoDescription": "Console d’administration Next.js 16 pour une université : 44 routes protégées, neuf domaines, développée en mock-first puis reliée à l’API.",
   "description": "L’outil qu’utilisent concrètement le Président, les doyens, les chefs de département et le DBA pour piloter au quotidien la communication de l’université. Il reproduit exactement les autorisations du backend — car un élément de menu qui renvoie une 403 au clic n’est pas un contrôle d’accès, c’est une application cassée — et dès ses tout premiers commits, il constituait un produit complet et fonctionnel sur données simulées.",
   "role": "Ingénierie frontend",
   "timeframe": "2026",

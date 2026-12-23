@@ -212,6 +212,7 @@ export const projectBaseSchema = z.object({
   slug: z.string(),
   title: z.string(),
   summary: z.string(),
+  seoDescription: z.string(),
   description: z.string(),
   role: z.string(),
   timeframe: z.string(),
@@ -312,6 +313,8 @@ export type ProjectStructure = z.infer<typeof projectStructureSchema>;
 export const projectTextSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
+  /** Search snippet: a shorter take on `summary`, at most 160 characters. */
+  seoDescription: z.string().min(50).max(160),
   description: z.string().min(1),
   role: z.string().min(1),
   timeframe: z.string().min(1),

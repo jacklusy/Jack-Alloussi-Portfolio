@@ -1,6 +1,7 @@
 {
   "title": "Bidding Management System — Workflow-API für Ausschreibungen",
   "summary": "Eine .NET-8-API für Ausschreibungen und Angebote auf Basis von Clean Architecture, DDD und CQRS: ~40 Endpunkte über zwei abgesicherte Aggregat-Lebenszyklen, umgesetzt in einem dreitägigen Sprint.",
+  "seoDescription": ".NET-8-API für Ausschreibungen und Angebote mit Clean Architecture, DDD und CQRS: ~40 Endpunkte über zwei Aggregat-Lebenszyklen, in drei Tagen.",
   "description": "Das Backend einer Beschaffungsplattform, auf der Mitarbeitende Ausschreibungen veröffentlichen, Anbieter Angebote abgeben und Bewertende diese beurteilen und vergeben — mit Geschäftsregeln, die das Domänenmodell selbst durchsetzt, statt sie in Ad-hoc-Prüfungen in den Controllern zu verstreuen. Entstanden für den Backend-Track der Sky Academy als bewusste Übung, Enterprise-.NET-Muster durchgängig auf eine anspruchsvolle Domäne anzuwenden.",
   "role": "Backend Developer",
   "timeframe": "April 2025",

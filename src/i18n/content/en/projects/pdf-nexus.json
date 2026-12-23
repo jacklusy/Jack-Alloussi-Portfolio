@@ -1,6 +1,7 @@
 {
   "title": "PDFNexus — browser-native PDF toolkit",
   "summary": "27 PDF tools, 25 of which never send your file anywhere: a privacy claim made structurally true by processing in the browser, with redaction that actually destroys content and marketing copy constrained by the type system.",
+  "seoDescription": "27 PDF tools, 25 of which never upload your file: processing happens in the browser, and redaction actually destroys the hidden content.",
   "description": "Every general-purpose PDF tool on the web makes the same unstated bargain — upload your document to a server you do not control. PDFNexus was built to remove that bargain for the operations that never needed a server: merge, split, rotate, watermark, redact, and page surgery are structural manipulations of a file format, and they run locally in a worker.",
   "role": "Full Stack Engineer",
   "timeframe": "2025 – 2026",

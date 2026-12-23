@@ -1,6 +1,7 @@
 {
   "title": "USNS Administration Dashboard",
   "summary": "A Next.js 16 administration console for university leadership: 44 authenticated routes across nine feature areas, built entirely mock-first behind a lint-enforced seam and switched to the live API module by module.",
+  "seoDescription": "A Next.js 16 admin console for university leadership: 44 authenticated routes across nine areas, built mock-first and then moved to the live API.",
   "description": "The tool the President, Deans, Heads of Department and DBA actually use to run university communication day to day. It mirrors the backend’s authorization exactly — because a menu item that returns 403 on click is not access control, it is a broken app — and shipped as a complete working product on mock data from its earliest commits.",
   "role": "Frontend Engineer",
   "timeframe": "2026",

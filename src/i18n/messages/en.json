@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteTitle": "Jack Alloussi — Software Engineer",
+    "siteTitle": "Jack Alloussi — Software Engineer (TypeScript, NestJS, React)",
     "siteDescription": "Software engineer in Amman building APIs, web and mobile apps with TypeScript, NestJS, React and React Native. Open to relocation; EU Blue Card eligible.",
     "keywords": [
       "Jack Alloussi",
@@ -22,20 +22,20 @@
     },
     "pages": {
       "about": {
-        "title": "About",
+        "title": "About — software engineer in Amman",
         "description": "Biography, values, education, and certifications for Jack Alloussi — software engineer based in Amman, Jordan, EU Blue Card eligible."
       },
       "experience": {
-        "title": "Experience",
+        "title": "Experience — backend, web and mobile",
         "description": "Professional timeline for Jack Alloussi — Software Engineer at CSC Beyond, prior roles, technologies, and confidential client delivery context."
       },
       "contact": {
-        "title": "Contact",
+        "title": "Contact — hire a software engineer",
         "description": "Contact Jack Alloussi — email, phone, LinkedIn, and availability for EU Blue Card–eligible relocation to Germany."
       },
       "projects": {
-        "title": "Projects",
-        "description": "Engineering case studies by Jack Alloussi — a multi-tenant NestJS inventory API, an offline-first React Native client, a browser-native PDF toolkit, a university notification platform, and more."
+        "title": "Software engineering case studies",
+        "description": "Software case studies: a multi-tenant NestJS API, an offline-first React Native app, a browser-based PDF toolkit, a university platform and more."
       },
       "notFound": {
         "title": "Page not found"
@@ -164,7 +164,8 @@
   "experiencePage": {
     "eyebrow": "Experience",
     "title": "Experience",
-    "description": "Gapless history matching the CV. Expand a role for achievements and stack. Client work is generalised on purpose."
+    "description": "Gapless history matching the CV. Expand a role for achievements and stack. Client work is generalised on purpose.",
+    "rolesHeading": "Roles"
   },
   "contactPage": {
     "eyebrow": "Contact",
@@ -234,7 +235,8 @@
     "retrospectiveHeading": "What I would do differently",
     "stackDetail": "Stack in detail",
     "summaryOnly": "Summary project — full case study pending publishable detail.",
-    "interface": "Interface"
+    "interface": "Interface",
+    "related": "Related projects"
   },
   "contactForm": {
     "name": "Name",

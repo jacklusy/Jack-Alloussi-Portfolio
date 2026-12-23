@@ -1,6 +1,7 @@
 {
   "title": "Master Laravel — E-Commerce- und Multi-Rollen-Admin-Plattform",
   "summary": "Ein selbst gehosteter Laravel-10-Shop mit vollständigem Back Office und einer Super-Admin-Ebene darüber: Katalog, Warenkorb, Checkout, Bestellungen, Gutscheine, moderierte Bewertungen und PDF-Rechnungen — in sieben Monaten allein gebaut.",
+  "seoDescription": "Selbst gehosteter Laravel-10-Shop mit Back Office und Super-Admin: Katalog, Checkout, Bestellungen, Gutscheine, Bewertungen, PDF-Rechnungen.",
   "description": "Eine Anwendung aus Shop und Back Office für einen einzelnen Online-Händler. Kundinnen und Kunden stöbern und kaufen, das Personal pflegt Katalog und Auftragsabwicklung über ein Admin-Panel, und eine Super-Admin-Rolle verwaltet die Admin-Konten selbst. Gebaut ohne SaaS-Shop-System und ohne transaktionsbasierte Plattformgebühren — nicht nur ein Warenkorb, sondern ein kleines internes Betriebswerkzeug, das zum Shop dazugehört.",
   "role": "Full-Stack Developer",
   "timeframe": "Februar – September 2023",

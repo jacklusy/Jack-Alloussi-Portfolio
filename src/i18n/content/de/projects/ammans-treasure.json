@@ -1,6 +1,7 @@
 {
   "title": "Amman's Treasure — zweisprachige Café-Landingpage",
   "summary": "Eine vollständig zweisprachige Single-Page-Website (Englisch/Arabisch) für ein Café in Amman, mit echtem RTL-Design statt eines gespiegelten LTR-Layouts — sieben Sektionen, acht Runtime-Abhängigkeiten, keine Datei über 210 Zeilen.",
+  "seoDescription": "Zweisprachige Single-Page-Website (Englisch/Arabisch) für ein Café in Amman mit echtem RTL-Design: sieben Sektionen, acht Runtime-Abhängigkeiten.",
   "description": "Eine Single-Page-Marketingseite für ein Boutique-Café mit Lounge in Amman. Zweisprachig mit vollständiger Unterstützung für Rechts-nach-links-Schrift, inhaltsgetrieben und als statische React-SPA umgesetzt. Die folgende Fallstudie ist ungewöhnlich offen: Sie enthält das Design-Review, das drei stillschweigend defekte Styles aufdeckte, und ordnet die Korrekturen nach Wirkung im Verhältnis zum Aufwand.",
   "role": "Frontend Developer",
   "timeframe": "2025",

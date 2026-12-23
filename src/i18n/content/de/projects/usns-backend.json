@@ -1,6 +1,7 @@
 {
   "title": "USNS Backend — Benachrichtigungs-API für die Universität",
   "summary": "Eine Laravel-12-API, die zwei Clients über zwei Verträge bedient: 165 Routen in 23 Modulen, Veröffentlichungsrechte nach Hierarchie und nicht umgehbares Audit-Logging, selbst gehostet auf einer einzelnen Oracle-Cloud-Instanz hinter Caddy.",
+  "seoDescription": "Laravel-12-Benachrichtigungs-API für eine Hochschule: 165 Routen in 23 Modulen, hierarchische Veröffentlichungsrechte und Audit-Logging.",
   "description": "Das Backend des University Student Notification System, entwickelt für die Al-Zaytoonah University of Jordan. Es verantwortet Identitäten, die akademische Hierarchie, den Lebenszyklus von Ankündigungen, die Zielgruppenauflösung, den Fan-out von Benachrichtigungen und das Audit-Logging — bereitgestellt als zwei getrennte HTTP-Schnittstellen, die ein Verwaltungs-Dashboard und eine mobile Studierenden-App nutzen.",
   "role": "Backend Engineer",
   "timeframe": "2026",

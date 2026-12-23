@@ -1,6 +1,7 @@
 {
   "title": "Angular SKY — employee leave request portal",
   "summary": "A server-rendered Angular 17 internal portal: employee directory, profile, and leave-request browsing across ~20 standalone components, built against a mock API in three weeks.",
+  "seoDescription": "Server-rendered Angular 17 portal for employee directory, profiles and leave requests, built with about 20 standalone components in three weeks.",
   "description": "A Sky Academy frontend training project. Three routed pages — home dashboard, profile, and request browsing — assembled from around twenty standalone Angular 17 components, server-rendered through Angular Universal. Built without a real HR backend, using a public mock API as a stand-in data source; the documentation below is explicit about where that stand-in shows.",
   "role": "Frontend Developer",
   "timeframe": "September – October 2024",

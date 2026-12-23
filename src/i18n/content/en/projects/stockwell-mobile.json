@@ -1,6 +1,7 @@
 {
   "title": "Stockwell Mobile — offline-first warehouse client",
   "summary": "A React Native warehouse app with a hand-built offline sync engine: delta mutations, exactly-once replay, and manual conflict resolution — 105 tests, 90%+ coverage floor on the sync module.",
+  "seoDescription": "A React Native warehouse app with a hand-built offline sync engine: exactly-once replay, manual conflict resolution and 105 tests.",
   "description": "An Android client for warehouse operators working where connectivity is unreliable by construction — steel racking, cold rooms, loading bays. The offline write path never touches the network. Every queued mutation is a delta rather than an absolute, which is what makes retry-on-new-base a correct operation instead of a heuristic.",
   "role": "Mobile Engineer",
   "timeframe": "2026",

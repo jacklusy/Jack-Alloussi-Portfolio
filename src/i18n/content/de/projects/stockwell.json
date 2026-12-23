@@ -1,6 +1,7 @@
 {
   "title": "Stockwell — mandantenfähige Bestands- und Lager-API",
   "summary": "Eine NestJS-Bestands-API, die vier Korrektheitseigenschaften unter Nebenläufigkeit nicht bloß behauptet, sondern beweist: 50 parallele Anpassungen ergeben einen Gewinner und 49 explizite 409-Antworten — bei jedem CI-Lauf verifiziert.",
+  "seoDescription": "NestJS-Bestands-API mit nachgewiesener Korrektheit unter Nebenläufigkeit: 50 parallele Anpassungen ergeben einen Gewinner und 49-mal 409.",
   "description": "Lagersoftware versagt leise — das System antwortet mit 200 OK, während die Daten darunter falsch werden. Stockwell ist eine mandantenfähige Bestands- und Lager-API, die genau auf dieser These aufbaut: Nebenläufigkeitssicherheit, Exactly-once-Wiederholungen, atomare Umlagerungen und Mandantenisolation gelten als beweisbare Eigenschaften, die jeweils durch einen ausführbaren Test abgesichert sind statt durch einen Absatz Prosa.",
   "role": "Backend Engineer",
   "timeframe": "2026",

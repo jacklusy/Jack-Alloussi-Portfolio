@@ -1,6 +1,7 @@
 {
   "title": "Bidding Management System — tender workflow API",
   "summary": "A .NET 8 tender and bidding API built on Clean Architecture, DDD, and CQRS: ~40 endpoints across two guarded aggregate lifecycles, delivered in a three-day sprint.",
+  "seoDescription": "A .NET 8 tender and bidding API using Clean Architecture, DDD and CQRS: about 40 endpoints across two guarded lifecycles, built in three days.",
   "description": "A procurement platform backend where staff publish tenders, vendors submit bids, and evaluators score and award them — with the business rules enforced by the domain model itself rather than by ad-hoc checks in controllers. Built for the Sky Academy backend track as a deliberate exercise in enterprise .NET patterns applied end to end on a non-trivial domain.",
   "role": "Backend Developer",
   "timeframe": "April 2025",

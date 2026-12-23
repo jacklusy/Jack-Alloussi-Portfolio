@@ -1,6 +1,7 @@
 {
   "title": "PDFNexus — boîte à outils PDF native du navigateur",
   "summary": "27 outils PDF, dont 25 n’envoient jamais votre fichier ailleurs : une promesse de confidentialité structurellement vraie grâce au traitement dans le navigateur, une expurgation qui détruit vraiment le contenu et des textes encadrés par le système de types.",
+  "seoDescription": "27 outils PDF, dont 25 n’envoient jamais votre fichier : tout est traité dans le navigateur et l’expurgation détruit vraiment le contenu.",
   "description": "Tous les outils PDF généralistes du web reposent sur le même marché tacite — téléverser votre document sur un serveur que vous ne contrôlez pas. PDFNexus a été conçu pour supprimer ce marché pour les opérations qui n’ont jamais eu besoin d’un serveur : fusionner, découper, pivoter, ajouter un filigrane, expurger et retoucher les pages sont des manipulations structurelles d’un format de fichier, et elles s’exécutent localement dans un worker.",
   "role": "Ingénierie full stack",
   "timeframe": "2025 – 2026",

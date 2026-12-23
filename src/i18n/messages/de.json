@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteTitle": "Jack Alloussi — Software Engineer",
+    "siteTitle": "Jack Alloussi — Softwareentwickler (TypeScript, NestJS, React)",
     "siteDescription": "Software Engineer in Amman für APIs, Web- und Mobile-Apps mit TypeScript, NestJS, React und React Native. Umzugsbereit; Blaue Karte EU möglich.",
     "keywords": [
       "Jack Alloussi",
@@ -22,20 +22,20 @@
     },
     "pages": {
       "about": {
-        "title": "Über mich",
+        "title": "Über mich — Softwareentwickler in Amman",
         "description": "Werdegang, Arbeitsweise, Ausbildung und Zertifikate von Jack Alloussi — Software Engineer in Amman, Jordanien, mit Anspruch auf die Blaue Karte EU."
       },
       "experience": {
-        "title": "Berufserfahrung",
+        "title": "Berufserfahrung: Backend, Web und Mobile",
         "description": "Beruflicher Werdegang von Jack Alloussi — Software Engineer bei CSC Beyond, frühere Stationen, Technologien und der vertrauliche Kundenkontext."
       },
       "contact": {
-        "title": "Kontakt",
+        "title": "Kontakt — Softwareentwickler einstellen",
         "description": "Kontakt zu Jack Alloussi — E-Mail, Telefon, LinkedIn und Verfügbarkeit für einen Umzug nach Deutschland mit der Blauen Karte EU."
       },
       "projects": {
-        "title": "Projekte",
-        "description": "Technische Fallstudien von Jack Alloussi — eine mandantenfähige NestJS-Bestands-API, ein Offline-first-Client mit React Native, ein browsernatives PDF-Toolkit, eine Benachrichtigungsplattform für Hochschulen und mehr."
+        "title": "Softwareprojekte und Fallstudien",
+        "description": "Fallstudien: mandantenfähige NestJS-API, Offline-first-App mit React Native, PDF-Toolkit im Browser, Hochschulplattform und mehr."
       },
       "notFound": {
         "title": "Seite nicht gefunden"
@@ -164,7 +164,8 @@
   "experiencePage": {
     "eyebrow": "Erfahrung",
     "title": "Berufserfahrung",
-    "description": "Lückenloser Werdegang, deckungsgleich mit dem Lebenslauf. Eine Station aufklappen zeigt Ergebnisse und Stack. Kundenarbeit ist bewusst allgemein gehalten."
+    "description": "Lückenloser Werdegang, deckungsgleich mit dem Lebenslauf. Eine Station aufklappen zeigt Ergebnisse und Stack. Kundenarbeit ist bewusst allgemein gehalten.",
+    "rolesHeading": "Stationen"
   },
   "contactPage": {
     "eyebrow": "Kontakt",
@@ -234,7 +235,8 @@
     "retrospectiveHeading": "Was ich anders machen würde",
     "stackDetail": "Stack im Detail",
     "summaryOnly": "Kurzprojekt — die vollständige Fallstudie folgt, sobald veröffentlichungsfähige Details vorliegen.",
-    "interface": "Oberfläche"
+    "interface": "Oberfläche",
+    "related": "Ähnliche Projekte"
   },
   "contactForm": {
     "name": "Name",

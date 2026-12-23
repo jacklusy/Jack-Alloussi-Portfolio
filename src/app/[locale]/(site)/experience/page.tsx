@@ -41,7 +41,7 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
           {t('description')}
         </p>
         <div className="mt-12">
-          <h2 className="sr-only">{t('eyebrow')}</h2>
+          <h2 className="sr-only">{t('rolesHeading')}</h2>
           <ExperienceTimeline roles={experience} />
         </div>
         <div className="mt-12 flex flex-wrap gap-3">

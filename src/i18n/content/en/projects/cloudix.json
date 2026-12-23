@@ -1,6 +1,7 @@
 {
   "title": "Cloudix — bilingual corporate & lead-generation site",
   "summary": "A seven-route Arabic-first marketing site for a boutique dev shop: ~45 composable section components, a grounded AI assistant, and backendless lead capture — built so three engineers can maintain a site that reads enterprise.",
+  "seoDescription": "An Arabic-first marketing site with seven routes for a small software company: reusable sections, an AI assistant and lead capture with no backend.",
   "description": "A corporate website for a software services company targeting the Saudi and Jordanian market. Arabic is the default locale rather than a translation layer, lead capture runs without any backend infrastructure, and an AI assistant answers prospect questions from the same typed data the site renders — so the two cannot contradict each other on facts.",
   "role": "Frontend Developer",
   "timeframe": "2025",

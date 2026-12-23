@@ -1,6 +1,7 @@
 {
   "title": "Stockwell Mobile — client d’entrepôt offline-first",
   "summary": "Une application d’entrepôt React Native avec un moteur de synchronisation hors ligne développé sur mesure : mutations en delta, rejeu exactly-once et résolution manuelle des conflits — 105 tests, seuil de couverture de 90 %+ sur le module de synchronisation.",
+  "seoDescription": "Application d’entrepôt React Native avec synchronisation hors ligne sur mesure : rejeu exactly-once, résolution des conflits et 105 tests.",
   "description": "Un client Android pour les opérateurs d’entrepôt qui travaillent là où la connectivité est par nature peu fiable — rayonnages métalliques, chambres froides, quais de chargement. Le chemin d’écriture hors ligne ne touche jamais le réseau. Chaque mutation mise en file est un delta et non une valeur absolue, ce qui fait de la nouvelle tentative sur une nouvelle base une opération correcte plutôt qu’une heuristique.",
   "role": "Mobile Engineer",
   "timeframe": "2026",
