@@ -36,7 +36,7 @@ Set these in `.env.local` for development and in Vercel → Project Settings →
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL, no trailing slash |
 | `RESEND_API_KEY` | Sends contact form messages (secret) |
-| `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Recipient and sender |
+| `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Recipient and sender. The sender must be on a domain verified in Resend; a Gmail-style address is replaced by Resend's test sender |
 | `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA v3 site key (public, read at build time) |
 | `RECAPTCHA_SECRET_KEY` | reCAPTCHA v3 secret key (server only) |
 | `CONTACT_RATE_LIMIT_MAX` / `CONTACT_RATE_LIMIT_WINDOW_MS` | Sends allowed per IP per window |

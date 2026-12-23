@@ -145,10 +145,17 @@ describe('POST /api/contact', () => {
     expect(google).not.toHaveBeenCalled();
   });
 
+  it('never sends from a mailbox provider address', async () => {
+    env.CONTACT_FROM_EMAIL = 'Jane <jane@gmail.com>';
+    await post(valid);
+    env.CONTACT_FROM_EMAIL = 'site@example.com';
+    expect(send.mock.calls[0]![0].from).toContain('onboarding@resend.dev');
+  });
+
   it('reports a delivery failure', async () => {
     send.mockResolvedValue({ data: null, error: { name: 'application_error', message: 'x' } });
     const response = await post(valid);
-    expect(response.status).toBe(502);
+    expect(response.status).toBe(500);
     expect(await response.json()).toEqual({ error: 'send_failed' });
   });
 

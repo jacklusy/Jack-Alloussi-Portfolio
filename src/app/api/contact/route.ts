@@ -9,6 +9,10 @@ import { HONEYPOT_FIELD, validateContact, type FieldErrors } from '@/features/co
 import { env } from '@/lib/env';
 
 const MAX_BODY_BYTES = 32_000;
+const RESEND_SENDER = 'Jack Alloussi Portfolio <onboarding@resend.dev>';
+// Resend refuses to send from a mailbox provider's domain, so fall back to its
+// own sender, which may deliver to the account owner. Replies still go to the visitor.
+const MAILBOX_PROVIDER = /@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud)\.[a-z.]+>?\s*$/i;
 /** Requests of any kind per window, as a multiple of the send limit. */
 const ATTEMPT_FACTOR = 6;
 
@@ -112,7 +116,7 @@ export async function POST(request: Request) {
 
   try {
     const { error } = await new Resend(env.RESEND_API_KEY).emails.send({
-      from: env.CONTACT_FROM_EMAIL,
+      from: MAILBOX_PROVIDER.test(env.CONTACT_FROM_EMAIL) ? RESEND_SENDER : env.CONTACT_FROM_EMAIL,
       to: [env.CONTACT_TO_EMAIL],
       replyTo: email,
       subject: `[Portfolio] ${subject.replace(/\s+/g, ' ')}`,
@@ -123,11 +127,11 @@ export async function POST(request: Request) {
     // Log the provider's error name only: its message can quote the sender.
     if (error) {
       console.error('[contact] Resend rejected the message:', error.name);
-      return fail('send_failed', 502);
+      return fail('send_failed', 500);
     }
     return NextResponse.json({ data: { ok: true } });
   } catch {
     console.error('[contact] Could not reach Resend');
-    return fail('send_failed', 502);
+    return fail('send_failed', 500);
   }
 }
