@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Syne } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
@@ -13,39 +12,8 @@ import { localeMeta, locales } from '@/i18n/config';
 import { routing } from '@/i18n/routing';
 import { openGraphLocales } from '@/lib/seo';
 import { siteJsonLd } from '@/lib/schema';
+import { plexArabic, plexArabicLatin, plexMono, plexSans, syne } from '@/app/fonts';
 import '@/styles/globals.css';
-
-const syne = Syne({
-  subsets: ['latin'],
-  variable: '--font-syne',
-  display: 'swap',
-  weight: ['600', '700', '800'],
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  variable: '--font-plex-sans',
-  display: 'swap',
-  weight: ['400', '500'],
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  variable: '--font-plex-mono',
-  display: 'swap',
-  weight: ['400', '500'],
-});
-
-// Syne and IBM Plex have no Arabic glyphs. On Arabic pages every font variable
-// resolves to this family (see globals.css). It is only referenced there, and
-// `preload: false` keeps German/English/French visitors from downloading it.
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic', 'latin'],
-  variable: '--font-plex-arabic',
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-  preload: false,
-});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -147,7 +115,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${syne.variable} ${plexSans.variable} ${plexMono.variable} ${plexArabic.variable} h-full`}
+      className={`${syne.variable} ${plexSans.variable} ${plexMono.variable} ${plexArabic.variable} ${plexArabicLatin.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
