@@ -64,7 +64,7 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <EmailLink
                   email={profile.email}
-                  className="break-all text-[length:var(--text-body-lg)] text-[var(--color-brand)] hover:underline"
+                  className="break-all text-[length:var(--text-body-lg)] text-[var(--color-brand-hover)] hover:underline"
                 />
                 <CopyEmailButton email={profile.email} />
               </div>
