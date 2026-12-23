@@ -30,3 +30,8 @@ export function EmailLink({ email, className, label }: EmailLinkProps) {
     />
   );
 }
+
+/** An address shown as plain text (not a link), with the same opt-out. */
+export function EmailText({ email }: { email: string }) {
+  return <span dangerouslySetInnerHTML={{ __html: `<!--email_off-->${escapeHtml(email)}<!--/email_off-->` }} />;
+}

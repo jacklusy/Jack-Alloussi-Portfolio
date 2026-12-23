@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Code2, ExternalLink } from 'lucide-react';
 import { getAllProjectSlugs, getProject, getProjects } from '@/content';
+import { EmailText } from '@/components/ui/EmailLink';
 import { Container } from '@/components/layout/Container';
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -190,7 +191,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                           dir="ltr"
                           className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[var(--text-xs)] text-[var(--color-text-muted)]"
                         >
-                          <span>{account.identifier}</span>
+                          <EmailText email={account.identifier} />
                           <span aria-hidden>·</span>
                           <span>{account.password}</span>
                         </span>
