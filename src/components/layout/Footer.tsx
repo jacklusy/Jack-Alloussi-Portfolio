@@ -1,3 +1,4 @@
+import { EmailLink } from '@/components/ui/EmailLink';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { footerNav } from '@/config/navigation';
@@ -52,13 +53,10 @@ export async function Footer({ locale }: { locale: Locale }) {
             </p>
             <ul className="flex flex-col gap-1">
               <li>
-                <a
-                  href={`mailto:${profile.email}`}
-                  dir="ltr"
+                <EmailLink
+                  email={profile.email}
                   className="inline-flex min-h-10 items-center break-all text-[var(--color-text-muted)] hover:text-[var(--color-brand)]"
-                >
-                  {profile.email}
-                </a>
+                />
               </li>
               {profile.socials
                 .filter((s) => s.id !== 'email' && isUsableHref(s.href))

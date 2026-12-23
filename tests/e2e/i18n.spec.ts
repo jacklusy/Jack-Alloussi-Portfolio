@@ -74,7 +74,7 @@ test.describe('language switcher', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/en');
     await page.getByRole('button', { name: 'Open menu' }).click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Français' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Français' }).click();
     await expect(page).toHaveURL(/\/fr$/);
   });
 });

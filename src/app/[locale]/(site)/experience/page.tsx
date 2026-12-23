@@ -7,17 +7,18 @@ import { Container } from '@/components/layout/Container';
 import { ExperienceTimeline } from '@/components/features/experience/ExperienceTimeline';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { routing } from '@/i18n/routing';
-import { localizedAlternates } from '@/lib/seo';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/experience'>): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
+  return pageMetadata({
+    locale,
+    path: '/experience',
     title: t('pages.experience.title'),
     description: t('pages.experience.description'),
-    alternates: localizedAlternates(locale, '/experience'),
-  };
+  });
 }
 
 export default async function ExperiencePage({ params }: PageProps<'/[locale]/experience'>) {
@@ -40,6 +41,7 @@ export default async function ExperiencePage({ params }: PageProps<'/[locale]/ex
           {t('description')}
         </p>
         <div className="mt-12">
+          <h2 className="sr-only">{t('eyebrow')}</h2>
           <ExperienceTimeline roles={experience} />
         </div>
         <div className="mt-12 flex flex-wrap gap-3">

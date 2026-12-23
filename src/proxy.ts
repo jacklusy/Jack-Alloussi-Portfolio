@@ -25,7 +25,15 @@ export default function proxy(request: NextRequest) {
     }
   }
 
-  return handleI18nRouting(request);
+  const response = handleI18nRouting(request);
+
+  // `/projects` -> `/de/projects` never changes, so say it is permanent. The
+  // bare domain stays temporary because it follows the visitor's saved language.
+  if (response.status === 307 && request.nextUrl.pathname !== '/') {
+    return new NextResponse(null, { status: 308, headers: response.headers });
+  }
+
+  return response;
 }
 
 export const config = {

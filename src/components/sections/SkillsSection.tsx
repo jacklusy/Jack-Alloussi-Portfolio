@@ -98,6 +98,8 @@ function SkillChip({ name, label, href }: { name: string; label: string; href?: 
     return (
       <Link
         href={href}
+        rel="nofollow"
+        prefetch={false}
         className="rounded-[var(--radius-md)] hover:[&>span]:border-[var(--color-brand)] hover:[&>span]:text-[var(--color-brand)] focus-visible:outline-none"
       >
         {content}

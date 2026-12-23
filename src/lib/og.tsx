@@ -19,11 +19,28 @@ async function arabicFonts() {
   ];
 }
 
+/**
+ * The image renderer shapes Arabic letters but has no bidirectional layout, so
+ * words would come out left-to-right. Each word is placed right-to-left here.
+ */
+function RtlLine({ text }: { text: string }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'row-reverse', gap: '0.3em' }}>
+      {text.split(' ').map((word, index) => (
+        <span key={index}>{word}</span>
+      ))}
+    </div>
+  );
+}
+
 /** Shared by the Open Graph and Twitter cards so both read the same in every language. */
 export async function renderSocialCard(locale: Locale) {
   const t = await getTranslations({ locale, namespace: 'meta' });
   const isRtl = localeMeta[locale].dir === 'rtl';
   const fonts = isRtl ? await arabicFonts() : undefined;
+  const line = (text: string) => (isRtl ? <RtlLine text={text} /> : text);
+  // Arabic title and Latin tech list cannot share a line without bidi support.
+  const [role, ...stack] = isRtl ? t('og.headline').split(' — ') : [t('og.headline')];
 
   return new ImageResponse(
     (
@@ -52,19 +69,44 @@ export async function renderSocialCard(locale: Locale) {
             textTransform: isRtl ? 'none' : 'uppercase',
           }}
         >
-          {t('og.badge')}
+          {line(t('og.badge'))}
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: isRtl ? 'flex-end' : 'stretch',
+            gap: 16,
+          }}
+        >
           <div style={{ fontSize: 72, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.05 }}>
             {siteConfig.name}
           </div>
-          <div style={{ fontSize: 32, color: '#9AA3AF', maxWidth: 900 }}>{t('og.headline')}</div>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: isRtl ? 'flex-end' : 'flex-start',
+              fontSize: 32,
+              color: '#9AA3AF',
+              maxWidth: 900,
+            }}
+          >
+            {line(role ?? '')}
+            {stack.length > 0 ? <span>{stack.join(' — ')}</span> : null}
+          </div>
         </div>
         <div
-          style={{ display: 'flex', justifyContent: 'space-between', color: '#7B8494', fontSize: 22 }}
+          style={{
+            display: 'flex',
+            flexDirection: isRtl ? 'row-reverse' : 'row',
+            justifyContent: 'space-between',
+            color: '#7B8494',
+            fontSize: 22,
+          }}
         >
-          <span>{t('og.location')}</span>
-          <span>{t('og.graduation')}</span>
+          <span style={{ display: 'flex' }}>{line(t('og.location'))}</span>
+          <span style={{ display: 'flex' }}>{line(t('og.graduation'))}</span>
         </div>
       </div>
     ),

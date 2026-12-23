@@ -1,3 +1,4 @@
+import { EmailLink } from '@/components/ui/EmailLink';
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
@@ -9,7 +10,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 import { CopyEmailButton } from '@/features/contact/CopyEmailButton';
 import { routing } from '@/i18n/routing';
 import { renderContentText } from '@/lib/content-text';
-import { localizedAlternates } from '@/lib/seo';
+import { pageMetadata } from '@/lib/seo';
 
 /**
  * Every page links to /contact (header CV button, floating hire button,
@@ -26,11 +27,12 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/contact'
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
+  return pageMetadata({
+    locale,
+    path: '/contact',
     title: t('pages.contact.title'),
     description: t('pages.contact.description'),
-    alternates: localizedAlternates(locale, '/contact'),
-  };
+  });
 }
 
 export default async function ContactPage({ params }: PageProps<'/[locale]/contact'>) {
@@ -60,13 +62,10 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
             <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-5 shadow-[var(--shadow-md)] sm:p-6">
               <p className="font-mono-label text-[var(--color-text-subtle)]">{t('email')}</p>
               <div className="mt-2 flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${profile.email}`}
-                  dir="ltr"
+                <EmailLink
+                  email={profile.email}
                   className="break-all text-[length:var(--text-body-lg)] text-[var(--color-brand)] hover:underline"
-                >
-                  {profile.email}
-                </a>
+                />
                 <CopyEmailButton email={profile.email} />
               </div>
               <p className="mt-6 font-mono-label text-[var(--color-text-subtle)]">{t('phone')}</p>

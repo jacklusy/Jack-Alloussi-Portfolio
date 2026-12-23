@@ -45,12 +45,19 @@ export function LanguageSwitcher({ variant = 'menu', className }: LanguageSwitch
         {locales.map((locale) => {
           const active = locale === current;
           return (
-            <button
+            // A real link, so search engines can reach every language; the click
+            // handler keeps the query string, #hash and scroll position.
+            <a
               key={locale}
-              type="button"
+              href={`/${locale}${pathname === '/' ? '' : pathname}`}
+              hrefLang={locale}
               lang={locale}
-              aria-pressed={active}
-              onClick={() => select(locale)}
+              aria-current={active ? 'true' : undefined}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                select(locale);
+              }}
               className={cn(
                 'inline-flex min-h-11 touch-manipulation items-center justify-center rounded-[calc(var(--radius-md)-2px)] px-2 text-[var(--text-sm)] font-medium transition-colors',
                 active
@@ -59,7 +66,7 @@ export function LanguageSwitcher({ variant = 'menu', className }: LanguageSwitch
               )}
             >
               {localeMeta[locale].nativeName}
-            </button>
+            </a>
           );
         })}
       </div>

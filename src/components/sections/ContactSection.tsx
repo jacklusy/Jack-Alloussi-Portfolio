@@ -1,3 +1,4 @@
+import { EmailLink } from '@/components/ui/EmailLink';
 import { getTranslations } from 'next-intl/server';
 import { getProfile } from '@/content';
 import type { Locale } from '@/i18n/config';
@@ -35,13 +36,10 @@ export async function ContactSection({ locale }: { locale: Locale }) {
             <p className="mx-auto mt-5 max-w-[42ch] text-[length:var(--text-body-lg)] text-[var(--color-text-muted)]">
               {t('description')}
             </p>
-            <a
-              href={`mailto:${profile.email}`}
-              dir="ltr"
+            <EmailLink
+              email={profile.email}
               className="mt-8 inline-block break-all font-[family-name:var(--font-syne)] text-[clamp(1.25rem,3vw,2rem)] font-semibold text-[var(--color-brand)] transition-opacity hover:opacity-80"
-            >
-              {profile.email}
-            </a>
+            />
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <ButtonLink href="/contact" variant="primary" size="lg">
                 {tActions('contactForm')}
@@ -60,14 +58,22 @@ export async function ContactSection({ locale }: { locale: Locale }) {
                 .filter((s) => isUsableHref(s.href))
                 .map((social) => (
                   <li key={social.id}>
-                    <a
-                      href={social.href}
-                      className="font-mono text-[var(--text-xs)] tracking-[0.14em] text-[var(--color-text-muted)] uppercase hover:text-[var(--color-brand)]"
-                      rel={social.external ? 'noopener noreferrer' : undefined}
-                      target={social.external ? '_blank' : undefined}
-                    >
-                      {social.label}
-                    </a>
+                    {social.href.startsWith('mailto:') ? (
+                      <EmailLink
+                        email={social.href.slice('mailto:'.length)}
+                        label={social.label}
+                        className="font-mono text-[var(--text-xs)] tracking-[0.14em] text-[var(--color-text-muted)] uppercase hover:text-[var(--color-brand)]"
+                      />
+                    ) : (
+                      <a
+                        href={social.href}
+                        className="font-mono text-[var(--text-xs)] tracking-[0.14em] text-[var(--color-text-muted)] uppercase hover:text-[var(--color-brand)]"
+                        rel={social.external ? 'noopener noreferrer' : undefined}
+                        target={social.external ? '_blank' : undefined}
+                      >
+                        {social.label}
+                      </a>
+                    )}
                   </li>
                 ))}
             </ul>

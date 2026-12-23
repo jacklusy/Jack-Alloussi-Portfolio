@@ -103,7 +103,7 @@ function personNode({ locale, profile, experience, description }: SiteJsonLdInpu
   };
 }
 
-function websiteNode({ locale, title, description }: SiteJsonLdInput) {
+function websiteNode({ title, description }: SiteJsonLdInput) {
   return {
     '@type': 'WebSite',
     '@id': SCHEMA_IDS.website,
@@ -113,14 +113,6 @@ function websiteNode({ locale, title, description }: SiteJsonLdInput) {
     inLanguage: Object.values(localeMeta).map((meta) => meta.ogLocale.replace('_', '-')),
     publisher: personRef,
     author: personRef,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${url(locale, '/projects')}?tech={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 
@@ -204,7 +196,7 @@ export function projectJsonLd(locale: Locale, project: Project) {
     inLanguage: localeMeta[locale].ogLocale.replace('_', '-'),
     keywords: project.technologies.join(', '),
     about: project.categories,
-    datePublished: `${project.year}-01-01`,
+    datePublished: String(project.year),
     ...(hasRepo
       ? {
           codeRepository: project.links.repo,

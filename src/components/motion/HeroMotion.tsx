@@ -1,9 +1,4 @@
-'use client';
-
-import { motion, useReducedMotion } from 'motion/react';
-import type { ReactNode } from 'react';
-
-const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+import type { CSSProperties, ReactNode } from 'react';
 
 export type HeroMotionProps = {
   children: ReactNode;
@@ -12,59 +7,30 @@ export type HeroMotionProps = {
 
 /**
  * Orchestrated hero entrance — the one deliberate page-load moment (≤900ms).
+ *
+ * Pure CSS on purpose: a JavaScript animation has to server-render the hero at
+ * `opacity: 0`, which hides the largest text on the page until hydration.
  */
 export function HeroMotion({ children, className }: HeroMotionProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      animate="show"
-      variants={{
-        hidden: {},
-        show: {
-          transition: {
-            staggerChildren: 0.07,
-            delayChildren: 0.06,
-          },
-        },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export type HeroMotionItemProps = {
   children: ReactNode;
+  /** Position in the stagger sequence. */
+  order: number;
+  /** `false` for the largest text: it rises without fading, so it is readable at once. */
+  fade?: boolean;
   className?: string;
 };
 
-export function HeroMotionItem({ children, className }: HeroMotionItemProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+export function HeroMotionItem({ children, order, fade = true, className }: HeroMotionItemProps) {
   return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: { opacity: 0, y: 18 },
-        show: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.42, ease: EASE_OUT },
-        },
-      }}
+    <div
+      className={[fade ? 'enter-fade' : 'enter-rise', className].filter(Boolean).join(' ')}
+      style={{ '--enter-delay': `${60 + order * 70}ms` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

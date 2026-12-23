@@ -11,4 +11,7 @@ export const routing = defineRouting({
   // not override that; only an explicit choice (the NEXT_LOCALE cookie, set by
   // the language switcher) does — see `proxy.ts`.
   localeDetection: false,
+  // hreflang lives in the HTML and the sitemap (both use `/de` as x-default).
+  // The middleware's `Link` header named `/` instead and contradicted them.
+  alternateLinks: false,
 });

@@ -8,17 +8,18 @@ import { ProjectCard } from '@/components/features/projects/ProjectCard';
 import { ProjectsFilter } from '@/features/projects/ProjectsFilter';
 import { routing } from '@/i18n/routing';
 import { projectListJsonLd } from '@/lib/schema';
-import { localizedAlternates } from '@/lib/seo';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/projects'>): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
+  return pageMetadata({
+    locale,
+    path: '/projects',
     title: t('pages.projects.title'),
     description: t('pages.projects.description'),
-    alternates: localizedAlternates(locale, '/projects'),
-  };
+  });
 }
 
 export default async function ProjectsPage({
@@ -75,6 +76,8 @@ export default async function ProjectsPage({
             totalCount={projects.length}
           />
         </div>
+
+        <h2 className="sr-only">{t('title')}</h2>
 
         {filtered.length === 0 ? (
           <p className="mt-12 text-[var(--color-text-muted)]" role="status">

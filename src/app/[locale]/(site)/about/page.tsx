@@ -13,17 +13,18 @@ import { PhotoMoments } from '@/components/sections/PhotoMoments';
 import { routing } from '@/i18n/routing';
 import { renderContentText } from '@/lib/content-text';
 import { faqJsonLd, profilePageJsonLd } from '@/lib/schema';
-import { localizedAlternates } from '@/lib/seo';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/about'>): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
+  return pageMetadata({
+    locale,
+    path: '/about',
     title: t('pages.about.title'),
     description: t('pages.about.description'),
-    alternates: localizedAlternates(locale, '/about'),
-  };
+  });
 }
 
 type Faq = { question: string; answer: string };

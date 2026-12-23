@@ -1,3 +1,4 @@
+import { EmailLink } from '@/components/ui/EmailLink';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { getProfile, getProjects } from '@/content';
@@ -44,7 +45,7 @@ export async function HeroSection({ locale }: { locale: Locale }) {
       <Container className="relative z-10 pt-16 pb-10 md:pt-20 lg:pt-24">
         <HeroMotion className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <HeroMotionItem>
+            <HeroMotionItem order={0}>
               <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-raised)] px-3.5 py-1.5 shadow-[var(--shadow-sm)]">
                 <span className="status-pulse relative inline-flex h-2 w-2 rounded-full bg-[var(--color-brand)]" />
                 <span className="font-mono-label text-[var(--color-text-muted)]">
@@ -53,7 +54,7 @@ export async function HeroSection({ locale }: { locale: Locale }) {
               </div>
             </HeroMotionItem>
 
-            <HeroMotionItem>
+            <HeroMotionItem order={1} fade={false}>
               <p className="font-mono-label mb-3 text-[var(--color-brand)]">{profile.role}</p>
               <h1
                 id="hero-heading"
@@ -63,13 +64,13 @@ export async function HeroSection({ locale }: { locale: Locale }) {
               </h1>
             </HeroMotionItem>
 
-            <HeroMotionItem>
+            <HeroMotionItem order={2} fade={false}>
               <p className="mt-6 max-w-[40ch] text-[length:var(--text-body-lg)] text-[var(--color-text-muted)]">
                 {t('tagline')}
               </p>
             </HeroMotionItem>
 
-            <HeroMotionItem>
+            <HeroMotionItem order={3}>
               <div className="mt-9 flex flex-wrap gap-3">
                 <ButtonLink href="/projects" variant="primary" size="lg">
                   {profile.ctas.find((cta) => cta.id === 'projects')?.label}
@@ -86,19 +87,27 @@ export async function HeroSection({ locale }: { locale: Locale }) {
               </div>
             </HeroMotionItem>
 
-            <HeroMotionItem>
+            <HeroMotionItem order={4}>
               <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
                 {profile.socials.map((social) =>
                   isUsableHref(social.href) ? (
                     <li key={social.id}>
-                      <a
-                        href={social.href}
-                        className="inline-flex min-h-11 items-center font-mono text-[var(--text-xs)] tracking-[0.12em] text-[var(--color-text-muted)] uppercase transition-colors hover:text-[var(--color-brand)]"
-                        rel={social.external ? 'noopener noreferrer' : undefined}
-                        target={social.external ? '_blank' : undefined}
-                      >
-                        {social.label}
-                      </a>
+                      {social.href.startsWith('mailto:') ? (
+                        <EmailLink
+                          email={social.href.slice('mailto:'.length)}
+                          label={social.label}
+                          className="inline-flex min-h-11 items-center font-mono text-[var(--text-xs)] tracking-[0.12em] text-[var(--color-text-muted)] uppercase transition-colors hover:text-[var(--color-brand)]"
+                        />
+                      ) : (
+                        <a
+                          href={social.href}
+                          className="inline-flex min-h-11 items-center font-mono text-[var(--text-xs)] tracking-[0.12em] text-[var(--color-text-muted)] uppercase transition-colors hover:text-[var(--color-brand)]"
+                          rel={social.external ? 'noopener noreferrer' : undefined}
+                          target={social.external ? '_blank' : undefined}
+                        >
+                          {social.label}
+                        </a>
+                      )}
                     </li>
                   ) : null,
                 )}
@@ -106,7 +115,7 @@ export async function HeroSection({ locale }: { locale: Locale }) {
             </HeroMotionItem>
           </div>
 
-          <HeroMotionItem className="lg:col-span-5">
+          <HeroMotionItem order={5} fade={false} className="lg:col-span-5">
             <HeroVisual tiles={[stockwellApis, pdfNexusHome]} chips={[t('chips.apps'), t('chips.locks')]}>
               <aside
                 className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6 shadow-[var(--shadow-md)] md:p-7"

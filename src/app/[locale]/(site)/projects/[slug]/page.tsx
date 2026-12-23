@@ -14,8 +14,7 @@ import { ProjectCover } from '@/components/features/projects/ProjectCover';
 import { routing } from '@/i18n/routing';
 import { isUsableHref, renderContentText } from '@/lib/content-text';
 import { breadcrumbJsonLd, projectJsonLd } from '@/lib/schema';
-import { localizedAlternates, localizedPath, openGraphLocales } from '@/lib/seo';
-import { siteConfig } from '@/config/site';
+import { pageMetadata } from '@/lib/seo';
 
 type ProjectPageProps = PageProps<'/[locale]/projects/[slug]'>;
 
@@ -33,25 +32,15 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   if (!project) return { title: t('pages.projectNotFound') };
 
   const title = project.title.replace(/\{\{NEEDS_INPUT:[^}]+\}\}/g, '').trim() || t('pages.projectFallback');
-  const path = `/projects/${slug}`;
-
   return {
-    title,
-    description: project.summary,
-    keywords: project.technologies,
-    alternates: localizedAlternates(locale, path),
-    openGraph: {
+    ...pageMetadata({
+      locale,
+      path: `/projects/${slug}`,
       type: 'article',
-      ...openGraphLocales(locale),
-      title: `${title} — ${siteConfig.name}`,
+      title,
       description: project.summary,
-      url: `${siteConfig.url}${localizedPath(locale, path)}`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} — ${siteConfig.name}`,
-      description: project.summary,
-    },
+    }),
+    keywords: project.technologies,
   };
 }
 

@@ -13,7 +13,7 @@ import { siteConfig } from '@/config/site';
 import { getContent } from '@/content';
 import { localeMeta, locales } from '@/i18n/config';
 import { routing } from '@/i18n/routing';
-import { localizedAlternates, openGraphLocales } from '@/lib/seo';
+import { openGraphLocales } from '@/lib/seo';
 import { siteJsonLd } from '@/lib/schema';
 import '@/styles/globals.css';
 
@@ -69,11 +69,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
     creator: siteConfig.author.name,
     keywords: t.raw('keywords') as string[],
-    alternates: localizedAlternates(locale),
     openGraph: {
       type: 'website',
       ...openGraphLocales(locale),
-      url: `${siteConfig.url}/${locale}`,
       title: t('siteTitle'),
       description: t('siteDescription'),
       siteName: siteConfig.name,
@@ -86,12 +84,10 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
       ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
       : undefined,
+    // Indexing is the default, so no `index, follow` here: it would contradict
+    // the `noindex` Next.js adds to 404 pages.
     robots: {
-      index: true,
-      follow: true,
       googleBot: {
-        index: true,
-        follow: true,
         'max-image-preview': 'large',
         'max-snippet': -1,
         'max-video-preview': -1,

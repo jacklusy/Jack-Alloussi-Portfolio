@@ -50,8 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const project = featured.get(slug)!;
       return entry(
         `/projects/${slug}`,
-        // A case study's content is anchored to the year the work shipped.
-        new Date(Math.min(Date.UTC(project.year, 11, 31), siteModified.getTime())),
+        siteModified,
         'yearly',
         project.featured ? 0.8 : 0.6,
       );

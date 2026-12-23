@@ -448,7 +448,49 @@
     animation: scroll-cue 1.6s var(--ease-out) infinite;
   }
 
+  /* Entrance animations. They start from visible-enough states so text is
+     painted on the first frame, without waiting for JavaScript. */
+  @keyframes enter-fade {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes enter-rise {
+    from {
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes enter-page {
+    from {
+      opacity: 0.4;
+      transform: translateY(10px);
+    }
+  }
+
+  .enter-fade,
+  .enter-rise {
+    animation: 0.42s cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 0ms) backwards;
+  }
+
+  .enter-fade {
+    animation-name: enter-fade;
+  }
+
+  .enter-rise {
+    animation-name: enter-rise;
+  }
+
+  .enter-page {
+    animation: enter-page 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .enter-fade,
+    .enter-rise,
+    .enter-page,
     .status-pulse::after,
     .scroll-cue-dot,
     .float-slow,

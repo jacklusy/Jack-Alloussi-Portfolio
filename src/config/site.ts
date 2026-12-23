@@ -13,7 +13,7 @@ export const siteConfig = {
    * `new Date()` on every build makes every URL look freshly modified, which
    * search engines learn to discount.
    */
-  lastModified: '2026-09-03',
+  lastModified: '2026-12-23',
   author: {
     name: 'Jack Alloussi',
     email: 'jackalloussi23@gmail.com',
