@@ -277,7 +277,6 @@
     },
     "errors": {
       "rate_limited": "Message non envoyé : trop de tentatives. Patientez quelques minutes ou écrivez à",
-      "blocked": "Votre message n’a pas été envoyé. Écrivez-moi directement à",
       "captcha_missing": "Veuillez terminer la vérification de sécurité : rechargez la page et renvoyez, ou écrivez à",
       "captcha_expired": "La vérification a expiré, votre message n’a pas été envoyé. Renvoyez-le ou écrivez à",
       "captcha_failed": "La vérification de sécurité a échoué, votre message n’a pas été envoyé. Écrivez-moi à",

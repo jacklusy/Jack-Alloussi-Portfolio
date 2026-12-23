@@ -44,6 +44,3 @@ export function validateContact(
   }
   return Object.keys(fields).length ? { ok: false, fields } : { ok: true, values };
 }
-
-/** Hidden spam trap. Deliberately a name no browser or password manager fills. */
-export const HONEYPOT_FIELD = 'hp_ref_code';

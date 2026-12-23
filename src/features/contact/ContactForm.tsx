@@ -10,7 +10,6 @@ import { getRecaptchaToken, loadRecaptcha, RECAPTCHA_SITE_KEY } from './recaptch
 import {
   CONTACT_FIELDS,
   CONTACT_LIMITS,
-  HONEYPOT_FIELD,
   validateField,
   type ContactField,
   type ContactValues,
@@ -21,7 +20,6 @@ import {
 /** Failures shown under the button. Field problems are shown on the field. */
 const FAILURES = [
   'rate_limited',
-  'blocked',
   'captcha_missing',
   'captcha_expired',
   'captcha_failed',
@@ -37,8 +35,6 @@ type Status = { kind: 'idle' } | { kind: 'success' } | { kind: 'error'; code: Fa
 const CONTACT_EMAIL = 'jackalloussi23@gmail.com';
 const TIMEOUT_MS = 20_000;
 
-type FormValues = ContactValues & { [HONEYPOT_FIELD]: string };
-
 export function ContactForm() {
   const t = useTranslations('contactForm');
   const locale = useLocale();
@@ -51,10 +47,10 @@ export function ContactForm() {
     reset,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
+  } = useForm<ContactValues>({
     // Check a field when the visitor leaves it, then live until it is fixed.
     mode: 'onTouched',
-    defaultValues: { name: '', email: '', subject: '', message: '', [HONEYPOT_FIELD]: '' },
+    defaultValues: { name: '', email: '', subject: '', message: '' },
   });
 
   function message(field: ContactField, error: FieldError) {
@@ -72,7 +68,7 @@ export function ContactForm() {
     };
   }
 
-  async function send(values: FormValues) {
+  async function send(values: ContactValues) {
     let recaptchaToken: string | undefined;
     if (RECAPTCHA_SITE_KEY) {
       try {
@@ -126,7 +122,7 @@ export function ContactForm() {
     setStatus({ kind: 'error', code });
   }
 
-  async function onSubmit(values: FormValues) {
+  async function onSubmit(values: ContactValues) {
     if (inFlight.current) return;
     inFlight.current = true;
     setStatus({ kind: 'idle' });
@@ -180,17 +176,6 @@ export function ContactForm() {
         error={errors.message?.message}
         {...register('message', rules('message'))}
       />
-
-      <div className="pointer-events-none absolute start-0 top-0 h-px w-px overflow-hidden opacity-0" aria-hidden="true">
-        <input
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          data-1p-ignore
-          data-lpignore="true"
-          {...register(HONEYPOT_FIELD)}
-        />
-      </div>
 
       <Button
         type="submit"

@@ -277,7 +277,6 @@
     },
     "errors": {
       "rate_limited": "Nicht gesendet: zu viele Versuche. Bitte warten Sie einige Minuten oder schreiben Sie an",
-      "blocked": "Ihre Nachricht wurde nicht gesendet. Bitte schreiben Sie direkt an",
       "captcha_missing": "Bitte schließen Sie die Sicherheitsprüfung ab: Seite neu laden und erneut senden, oder schreiben Sie an",
       "captcha_expired": "Die Sicherheitsprüfung ist abgelaufen, die Nachricht wurde nicht gesendet. Bitte erneut senden oder schreiben an",
       "captcha_failed": "Die Sicherheitsprüfung wurde nicht bestanden, die Nachricht wurde nicht gesendet. Bitte schreiben Sie direkt an",

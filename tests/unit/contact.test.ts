@@ -108,8 +108,11 @@ describe('POST /api/contact', () => {
   });
 
   it('rejects malformed JSON', () => expectRejected('{', 400, 'invalid_request'));
-  it('never reports success for the spam trap', () =>
-    expectRejected({ ...valid, hp_ref_code: 'x' }, 400, 'blocked'));
+  // Autofill extensions fill hidden fields, so an extra one must not matter.
+  it('ignores unknown fields', async () => {
+    expect((await post({ ...valid, hp_ref_code: 'filled by an extension' })).status).toBe(200);
+  });
+
   it('rejects a missing token', () =>
     expectRejected({ ...valid, recaptchaToken: undefined }, 403, 'captcha_missing'));
 

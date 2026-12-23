@@ -5,7 +5,7 @@ import {
   buildContactEmailText,
 } from '@/features/contact/contact-email-template';
 import { verifyRecaptcha } from '@/features/contact/recaptcha';
-import { HONEYPOT_FIELD, validateContact, type FieldErrors } from '@/features/contact/validation';
+import { validateContact, type FieldErrors } from '@/features/contact/validation';
 import { env } from '@/lib/env';
 
 const MAX_BODY_BYTES = 32_000;
@@ -80,10 +80,6 @@ export async function POST(request: Request) {
 
   const checked = validateContact(body);
   if (!checked.ok) return fail('validation_failed', 400, { fields: checked.fields });
-
-  // Say it was not sent: a real visitor whose browser filled the hidden field
-  // must never be told their message arrived.
-  if (body[HONEYPOT_FIELD]) return fail('blocked', 400);
 
   if (env.RECAPTCHA_SECRET_KEY && env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
     const site = new URL(env.NEXT_PUBLIC_SITE_URL).hostname;

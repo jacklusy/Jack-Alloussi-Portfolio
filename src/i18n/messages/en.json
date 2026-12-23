@@ -277,7 +277,6 @@
     },
     "errors": {
       "rate_limited": "Your message was not sent: too many attempts. Please wait a few minutes, or email me at",
-      "blocked": "Your message was not sent. Please email me directly at",
       "captcha_missing": "Please complete the security verification: reload the page and send again, or email me at",
       "captcha_expired": "The security check expired, so your message was not sent. Please press send again, or email me at",
       "captcha_failed": "The security check did not pass, so your message was not sent. Please email me directly at",
