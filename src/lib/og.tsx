@@ -41,8 +41,28 @@ function RtlLine({ text }: { text: string }) {
 }
 
 /** Shared by the Open Graph and Twitter cards so both read the same in every language. */
-export async function renderSocialCard(locale: Locale) {
-  const t = await getTranslations({ locale, namespace: 'meta' });
+export async function renderSocialCard(
+  locale: Locale,
+  card: 'portfolio' | 'services' = 'portfolio',
+) {
+  const [tMeta, tServices] = await Promise.all([
+    getTranslations({ locale, namespace: 'meta' }),
+    getTranslations({ locale, namespace: 'servicesPage' }),
+  ]);
+  const text =
+    card === 'services'
+      ? {
+          badge: tServices('og.badge'),
+          headline: tServices('og.headline'),
+          location: tServices('og.location'),
+          note: tServices('og.note'),
+        }
+      : {
+          badge: tMeta('og.badge'),
+          headline: tMeta('og.headline'),
+          location: tMeta('og.location'),
+          note: tMeta('og.graduation'),
+        };
   const isRtl = localeMeta[locale].dir === 'rtl';
   const fonts = isRtl ? await arabicFonts() : undefined;
   const line = (text: string) => (isRtl ? <RtlLine text={text} /> : text);
@@ -51,7 +71,7 @@ export async function renderSocialCard(locale: Locale) {
     path.join(process.cwd(), 'src/assets/img/me/jack-alloussi-portrait-studio.jpg'),
   );
   // Arabic title and Latin tech list cannot share a line without bidi support.
-  const [role, ...stack] = isRtl ? t('og.headline').split(' — ') : [t('og.headline')];
+  const [role, ...stack] = isRtl ? text.headline.split(' — ') : [text.headline];
 
   return new ImageResponse(
     <div
@@ -98,7 +118,7 @@ export async function renderSocialCard(locale: Locale) {
               textTransform: isRtl ? 'none' : 'uppercase',
             }}
           >
-            {line(t('og.badge'))}
+            {line(text.badge)}
           </div>
         </div>
         <div
@@ -137,8 +157,8 @@ export async function renderSocialCard(locale: Locale) {
             fontSize: 22,
           }}
         >
-          <span style={{ display: 'flex' }}>{line(t('og.location'))}</span>
-          <span style={{ display: 'flex' }}>{line(t('og.graduation'))}</span>
+          <span style={{ display: 'flex' }}>{line(text.location)}</span>
+          <span style={{ display: 'flex' }}>{line(text.note)}</span>
         </div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element -- satori renders this, not the browser */}

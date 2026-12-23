@@ -41,7 +41,11 @@
         "title": "Page not found"
       },
       "projectNotFound": "Project not found",
-      "projectFallback": "Project"
+      "projectFallback": "Project",
+      "services": {
+        "title": "Websites and apps for small businesses",
+        "description": "Websites, online booking and ordering, dashboards, integrations and mobile apps for small businesses in Jordan and the region. Based in Amman."
+      }
     }
   },
   "a11y": {
@@ -371,5 +375,90 @@
     "open": "Open the portfolio assistant",
     "tooltip": "Have questions about my work?",
     "dismiss": "Dismiss"
+  },
+  "servicesPage": {
+    "nav": {
+      "label": "Page sections",
+      "services": "Services",
+      "work": "Work",
+      "contact": "Contact"
+    },
+    "eyebrow": "For business owners in Jordan and nearby",
+    "title": "Websites, apps and tools that do the job your business needs.",
+    "lead": "I’m Jack, a software developer in Amman. Tell me what is slowing your business down, and we will work out what to build, or what to fix.",
+    "emailCta": "Email me",
+    "workCta": "See what I have built",
+    "servicesTitle": "What I can do for you",
+    "services": [
+      {
+        "title": "Websites",
+        "body": "A fast site that works on phones, in Arabic, English or both, and tells customers what you offer and how to reach you."
+      },
+      {
+        "title": "Online booking and ordering",
+        "body": "Customers book or order online, and you see it in one place. Two people should never get the same slot or the last item."
+      },
+      {
+        "title": "Dashboards and internal tools",
+        "body": "Stock, orders, customers and staff tasks in one screen, in place of scattered spreadsheets and paper."
+      },
+      {
+        "title": "APIs and integrations",
+        "body": "Connect the systems you already use, so nobody has to type the same information twice."
+      },
+      {
+        "title": "Mobile apps",
+        "body": "Apps built with React Native for your customers or your staff, including ones that keep working when the internet drops."
+      },
+      {
+        "title": "Fixing broken sites",
+        "body": "A page that no longer loads, a form that stopped sending, a site that is slow: I find the cause and fix it."
+      }
+    ],
+    "workTitle": "My own projects",
+    "workLead": "These are products I designed and built myself. You can read the code.",
+    "work": {
+      "stockwell": {
+        "name": "Stockwell",
+        "kind": "Inventory and warehouse system",
+        "body": "Keeps stock counts right when several people change them at once. In its tests, 50 updates to the same item at the same moment give exactly one success and 49 clear “try again” answers. It has a companion Android app, still in progress, that keeps working offline.",
+        "imageAlt": "Stockwell’s list of inventory, product and warehouse endpoints"
+      },
+      "pdfNexus": {
+        "name": "PDFNexus",
+        "kind": "Web toolkit for PDF files",
+        "body": "27 PDF tools in the browser. 25 of them work on your own device, so the file is never uploaded anywhere.",
+        "imageAlt": "The PDFNexus home page"
+      }
+    },
+    "source": "View the source code",
+    "sourceFor": "Source code for {name}",
+    "stepsTitle": "How we would work",
+    "steps": [
+      {
+        "title": "You describe the problem",
+        "body": "A few lines by email is enough, in Arabic or English."
+      },
+      {
+        "title": "I propose a plan",
+        "body": "What I would build or fix, how long it would take and what it would cost, before any work starts."
+      },
+      {
+        "title": "You check it as it grows",
+        "body": "You see working versions along the way and can change course early."
+      }
+    ],
+    "contactTitle": "Tell me what you need",
+    "contactBody": "Write in Arabic or English. Say what your business does and what you want to change.",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "mailSubject": "A project for my business",
+    "location": "Amman, Jordan",
+    "og": {
+      "badge": "For small businesses",
+      "headline": "Websites, apps and business tools",
+      "location": "Amman, Jordan",
+      "note": "Arabic and English"
+    }
   }
 }

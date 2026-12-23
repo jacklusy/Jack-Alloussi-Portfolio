@@ -41,7 +41,11 @@
         "title": "Page introuvable"
       },
       "projectNotFound": "Projet introuvable",
-      "projectFallback": "Projet"
+      "projectFallback": "Projet",
+      "services": {
+        "title": "Sites et applications pour les petites entreprises",
+        "description": "Sites web, réservation et commande en ligne, tableaux de bord, intégrations et applications mobiles pour les petites entreprises en Jordanie et dans la région."
+      }
     }
   },
   "a11y": {
@@ -371,5 +375,90 @@
     "open": "Ouvrir l’assistant du portfolio",
     "tooltip": "Des questions sur mon travail ?",
     "dismiss": "Masquer"
+  },
+  "servicesPage": {
+    "nav": {
+      "label": "Sections de la page",
+      "services": "Services",
+      "work": "Projets",
+      "contact": "Contact"
+    },
+    "eyebrow": "Pour les entreprises de Jordanie et des environs",
+    "title": "Des sites, des applications et des outils utiles à votre activité.",
+    "lead": "Je suis Jack, développeur à Amman. Dites-moi ce qui freine votre activité, et nous verrons ensemble quoi construire ou réparer.",
+    "emailCta": "M’écrire",
+    "workCta": "Voir mes réalisations",
+    "servicesTitle": "Ce que je peux faire pour vous",
+    "services": [
+      {
+        "title": "Sites web",
+        "body": "Un site rapide, adapté au téléphone, en arabe, en anglais ou les deux, qui présente votre offre et comment vous joindre."
+      },
+      {
+        "title": "Réservation et commande en ligne",
+        "body": "Vos clients réservent ou commandent en ligne et vous suivez tout au même endroit. Deux personnes ne doivent jamais obtenir le même créneau ou le dernier article."
+      },
+      {
+        "title": "Tableaux de bord et outils internes",
+        "body": "Stock, commandes, clients et tâches sur un seul écran, à la place des tableurs dispersés et du papier."
+      },
+      {
+        "title": "API et intégrations",
+        "body": "Je relie les systèmes que vous utilisez déjà, pour que personne ne saisisse deux fois la même information."
+      },
+      {
+        "title": "Applications mobiles",
+        "body": "Des applications React Native pour vos clients ou votre équipe, y compris capables de fonctionner sans connexion."
+      },
+      {
+        "title": "Réparation de sites",
+        "body": "Une page qui ne s’affiche plus, un formulaire qui n’envoie rien, un site lent : je trouve la cause et je la corrige."
+      }
+    ],
+    "workTitle": "Mes propres projets",
+    "workLead": "Des produits que j’ai conçus et développés moi-même. Le code est consultable.",
+    "work": {
+      "stockwell": {
+        "name": "Stockwell",
+        "kind": "Gestion de stock et d’entrepôt",
+        "body": "Garde les quantités exactes quand plusieurs personnes les modifient en même temps. Dans ses tests, 50 mises à jour simultanées du même article donnent exactement une réussite et 49 réponses claires « réessayez ». Une application Android associée, encore en cours, fonctionne hors ligne.",
+        "imageAlt": "Les points d’accès de Stockwell pour le stock, les produits et les entrepôts"
+      },
+      "pdfNexus": {
+        "name": "PDFNexus",
+        "kind": "Outils PDF dans le navigateur",
+        "body": "27 outils PDF dans le navigateur. 25 fonctionnent sur votre appareil : le fichier n’est envoyé nulle part.",
+        "imageAlt": "La page d’accueil de PDFNexus"
+      }
+    },
+    "source": "Voir le code source",
+    "sourceFor": "Code source de {name}",
+    "stepsTitle": "Comment nous travaillerions",
+    "steps": [
+      {
+        "title": "Vous décrivez le problème",
+        "body": "Quelques lignes par e-mail suffisent, en arabe ou en anglais."
+      },
+      {
+        "title": "Je propose un plan",
+        "body": "Ce que je construirais ou réparerais, le délai et le coût, avant de commencer."
+      },
+      {
+        "title": "Vous suivez l’avancement",
+        "body": "Vous voyez des versions fonctionnelles en cours de route et pouvez réorienter tôt."
+      }
+    ],
+    "contactTitle": "Dites-moi ce qu’il vous faut",
+    "contactBody": "Écrivez en arabe ou en anglais : votre activité et ce que vous voulez changer.",
+    "emailLabel": "E-mail",
+    "phoneLabel": "Téléphone",
+    "mailSubject": "Un projet pour mon entreprise",
+    "location": "Amman, Jordanie",
+    "og": {
+      "badge": "Pour les petites entreprises",
+      "headline": "Sites, applications et outils de gestion",
+      "location": "Amman, Jordanie",
+      "note": "Arabe et anglais"
+    }
   }
 }
