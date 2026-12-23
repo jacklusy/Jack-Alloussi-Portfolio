@@ -32,7 +32,8 @@ export const pdfNexus = {
     pattern: 'glyphs',
   },
   links: {
-    live: 'https://pdfnexus.siqva.com',
+    // Hidden while the demo returns HTTP 400; uncomment to restore.
+    // live: 'https://pdfnexus.siqva.com',
     repo: 'https://github.com/jacklusy/PDFNexus',
     caseStudy: '/projects/pdf-nexus',
   },

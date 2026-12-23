@@ -29,7 +29,8 @@ export const usnsDashboard = {
     id: 'usns',
   },
   links: {
-    live: 'https://usns.siqva.com',
+    // Hidden while the demo returns HTTP 400; uncomment to restore.
+    // live: 'https://usns.siqva.com',
     repo: 'https://github.com/jacklusy/usns-next',
     caseStudy: '/projects/usns-dashboard',
     demoAccounts: [

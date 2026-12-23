@@ -25,7 +25,8 @@ export const usnsBackend = {
     id: 'usns',
   },
   links: {
-    live: 'https://usns-backend.siqva.com',
+    // Hidden while the demo returns HTTP 400; uncomment to restore.
+    // live: 'https://usns-backend.siqva.com',
     repo: 'https://github.com/jacklusy/USNS',
     caseStudy: '/projects/usns-backend',
   },

@@ -32,7 +32,8 @@ export const stockwell = {
     id: 'stockwell',
   },
   links: {
-    live: 'https://stockwell.siqva.com/api/docs',
+    // Hidden while the demo returns HTTP 400; uncomment to restore.
+    // live: 'https://stockwell.siqva.com/api/docs',
     repo: 'https://github.com/jacklusy/stockwell',
     caseStudy: '/projects/stockwell',
   },
