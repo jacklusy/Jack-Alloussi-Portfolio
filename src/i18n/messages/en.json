@@ -365,5 +365,10 @@
       "graduation": "Jack Alloussi in graduation gown and cap, holding his degree folder",
       "contact": "Jack Alloussi smiling, hand on his jacket"
     }
+  },
+  "chat": {
+    "open": "Open the portfolio assistant",
+    "tooltip": "Have questions about my work?",
+    "dismiss": "Dismiss"
   }
 }

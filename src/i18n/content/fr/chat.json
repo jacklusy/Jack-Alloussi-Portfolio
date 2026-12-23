@@ -1,0 +1,98 @@
+{
+  "title": "L’assistant de Jack",
+  "status": "Guide automatique · réponses immédiates",
+  "welcome": "Bonjour ! Bienvenue sur le portfolio de Jack. Je peux vous aider à découvrir son expérience, ses projets et son parcours technique. Que souhaitez-vous savoir ?",
+  "close": "Fermer la discussion",
+  "restart": "Recommencer la conversation",
+  "typing": "En train d’écrire",
+  "allTopics": "Tous les sujets",
+  "back": "Retour",
+  "log": "Conversation",
+  "you": "Vous",
+  "assistant": "Assistant",
+  "links": {
+    "about": "À propos de Jack",
+    "experience": "Expérience",
+    "projects": "Tous les projets",
+    "contact": "Page de contact",
+    "stockwell": "Étude de cas Stockwell",
+    "pdfNexus": "Étude de cas PDFNexus",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Écrire à Jack",
+    "cv": "Télécharger le CV"
+  },
+  "topics": {
+    "about": "À propos de Jack",
+    "experience": "Expérience",
+    "skills": "Compétences techniques",
+    "projects": "Projets",
+    "together": "Travailler ensemble"
+  },
+  "questions": {
+    "who": {
+      "question": "Qui est Jack ?",
+      "answer": "Jack Alloussi est ingénieur logiciel à Amman, en Jordanie. Il développe des applications web, des API et des applications mobiles pour des clients aux États-Unis."
+    },
+    "background": {
+      "question": "Quel est son parcours professionnel ?",
+      "answer": "• Software Engineer chez CSC Beyond, plus de deux ans à temps plein en production\n• BSc en génie logiciel (2026)\n• Programme full stack de l’Orange Coding Academy"
+    },
+    "approach": {
+      "question": "Qu’est-ce qui distingue sa méthode ?",
+      "answer": "Il s’attache aux pannes silencieuses : une mise à jour perdue, une nouvelle tentative exécutée deux fois, un client qui voit les données d’un autre. Quand c’est important, des tests prouvent que le système les gère. Chaque étude de cas dit aussi ce qu’il changerait."
+    },
+    "experience": {
+      "question": "Quelle expérience a-t-il ?",
+      "answer": "• Software Engineer chez CSC Beyond depuis septembre 2024\n• Développeur full stack junior dans la même entreprise en 2023\n• Stage en développement web chez AI Quintessential en 2023"
+    },
+    "projectTypes": {
+      "question": "Quels types de projets a-t-il réalisés ?",
+      "answer": "• Backends et API en production pour des produits clients\n• Applications web et tableaux de bord en React et Next.js\n• Applications React Native publiées sur l’App Store et Google Play\nLes noms des clients restent confidentiels."
+    },
+    "technologies": {
+      "question": "Avec quelles technologies travaille-t-il ?",
+      "answer": "• Backend : TypeScript, NestJS, Express, PHP, Laravel\n• Données : PostgreSQL, MySQL, Redis\n• Web et mobile : React, Next.js, React Native, Expo\n• Livraison : Docker, CI/CD, hébergement cloud"
+    },
+    "stack": {
+      "question": "Quel est son point fort ?",
+      "answer": "Le backend : TypeScript avec NestJS et PHP avec Laravel, sur PostgreSQL et Redis."
+    },
+    "fullstack": {
+      "question": "Frontend aussi bien que backend ?",
+      "answer": "Oui. Il est plutôt backend, mais développe aussi des interfaces React et Next.js et des applications mobiles React Native."
+    },
+    "cloud": {
+      "question": "Expérience du cloud et du déploiement ?",
+      "answer": "Il livre des services avec Docker et CI/CD. Son projet Stockwell tourne sur Oracle Cloud ; sa configuration AWS est écrite en Terraform et vérifiée en CI, sans être déployée."
+    },
+    "interesting": {
+      "question": "Quels sont ses projets les plus intéressants ?",
+      "answer": "• Stockwell : une API de stock qui reste juste face aux mises à jour simultanées\n• PDFNexus : des outils PDF qui tournent surtout dans votre navigateur\n• USNS : tableau de bord, API et application étudiante pour une université"
+    },
+    "best": {
+      "question": "Quel projet montre le mieux son niveau ?",
+      "answer": "Stockwell. 50 mises à jour parallèles du même stock donnent exactement un gagnant et 49 conflits explicites, vérifiés par la CI à chaque exécution."
+    },
+    "github": {
+      "question": "Puis-je voir son GitHub ?",
+      "answer": "Oui. Stockwell, PDFNexus et d’autres projets y sont publics. Le travail client est confidentiel."
+    },
+    "jobs": {
+      "question": "Est-il ouvert à un poste ?",
+      "answer": "Oui. Il cherche un poste backend ou full stack en Allemagne ou ailleurs dans l’UE."
+    },
+    "relocation": {
+      "question": "Peut-il travailler en Allemagne ou dans l’UE ?",
+      "answer": "De nationalité jordanienne, il est éligible à la carte bleue européenne et prêt à déménager. Une autorisation de travail lui est nécessaire en Allemagne."
+    },
+    "freelance": {
+      "question": "Est-il disponible en freelance ?",
+      "answer": "Son objectif principal est un poste backend ou full stack, et il discute volontiers de missions client. Envoyez-lui le périmètre et le calendrier."
+    },
+    "contact": {
+      "question": "Comment le contacter ?",
+      "answer": "Utilisez le formulaire de contact ou écrivez à jackalloussi23@gmail.com. Il est aussi sur LinkedIn."
+    }
+  }
+}

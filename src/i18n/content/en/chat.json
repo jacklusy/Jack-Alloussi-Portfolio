@@ -1,0 +1,98 @@
+{
+  "title": "Jack’s assistant",
+  "status": "Automated guide · instant answers",
+  "welcome": "Hey! Welcome to Jack’s portfolio. I can help you explore his experience, projects and technical background. What would you like to know?",
+  "close": "Close chat",
+  "restart": "Restart conversation",
+  "typing": "Typing",
+  "allTopics": "All topics",
+  "back": "Back",
+  "log": "Conversation",
+  "you": "You",
+  "assistant": "Assistant",
+  "links": {
+    "about": "About Jack",
+    "experience": "Experience",
+    "projects": "All projects",
+    "contact": "Contact page",
+    "stockwell": "Stockwell case study",
+    "pdfNexus": "PDFNexus case study",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email Jack",
+    "cv": "Download CV"
+  },
+  "topics": {
+    "about": "About Jack",
+    "experience": "Experience",
+    "skills": "Technical skills",
+    "projects": "Projects",
+    "together": "Working together"
+  },
+  "questions": {
+    "who": {
+      "question": "Who is Jack?",
+      "answer": "Jack Alloussi is a software engineer based in Amman, Jordan. He builds web, API and mobile applications for clients in the United States."
+    },
+    "background": {
+      "question": "What’s his professional background?",
+      "answer": "• Software Engineer at CSC Beyond, over two years full-time in production\n• BSc in Software Engineering (2026)\n• Full-stack programme at Orange Coding Academy"
+    },
+    "approach": {
+      "question": "What makes his approach different?",
+      "answer": "He cares about failures that happen quietly: a lost update, a retry that runs twice, one customer seeing another’s data. Where it matters, tests prove the system handles them. Each case study also says what he would change."
+    },
+    "experience": {
+      "question": "What experience does he have?",
+      "answer": "• Software Engineer at CSC Beyond since September 2024\n• Junior Full Stack Developer there in 2023\n• Web development internship at AI Quintessential in 2023"
+    },
+    "projectTypes": {
+      "question": "What kind of projects has he built?",
+      "answer": "• Production backends and APIs for client products\n• React and Next.js web apps and dashboards\n• React Native apps released to the App Store and Google Play\nClient names stay private."
+    },
+    "technologies": {
+      "question": "What technologies does he work with?",
+      "answer": "• Backend: TypeScript, NestJS, Express, PHP, Laravel\n• Data: PostgreSQL, MySQL, Redis\n• Web and mobile: React, Next.js, React Native, Expo\n• Delivery: Docker, CI/CD, cloud hosting"
+    },
+    "stack": {
+      "question": "What is his strongest stack?",
+      "answer": "Backend work: TypeScript with NestJS, and PHP with Laravel, on PostgreSQL and Redis."
+    },
+    "fullstack": {
+      "question": "Frontend as well as backend?",
+      "answer": "Yes. He leans backend, and also builds React and Next.js front ends and React Native mobile apps."
+    },
+    "cloud": {
+      "question": "Cloud and deployment experience?",
+      "answer": "He ships services with Docker and CI/CD. His Stockwell project runs on Oracle Cloud; its AWS setup is written in Terraform and checked in CI, not deployed."
+    },
+    "interesting": {
+      "question": "What are his most interesting projects?",
+      "answer": "• Stockwell: an inventory API that stays correct under concurrent updates\n• PDFNexus: PDF tools that mostly run in your browser\n• USNS: a university dashboard, API and student app"
+    },
+    "best": {
+      "question": "Which project shows his engineering best?",
+      "answer": "Stockwell. 50 parallel updates to the same stock give exactly one winner and 49 clear conflicts, and CI checks that on every run."
+    },
+    "github": {
+      "question": "Can I see his GitHub?",
+      "answer": "Yes. Stockwell, PDFNexus and other projects are public there. Client work is confidential."
+    },
+    "jobs": {
+      "question": "Is he open to job opportunities?",
+      "answer": "Yes. He is looking for a backend or full-stack role in Germany or elsewhere in the EU."
+    },
+    "relocation": {
+      "question": "Can he work in Germany or the EU?",
+      "answer": "He is a Jordanian national, eligible for the EU Blue Card and ready to relocate. He needs work authorisation in Germany."
+    },
+    "freelance": {
+      "question": "Is he available for freelance work?",
+      "answer": "His main goal is a backend or full-stack role, and he is glad to talk about client work too. Send him the scope and timing."
+    },
+    "contact": {
+      "question": "How can I contact him?",
+      "answer": "Use the contact form or email jackalloussi23@gmail.com. He is also on LinkedIn."
+    }
+  }
+}

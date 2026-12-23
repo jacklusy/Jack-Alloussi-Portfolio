@@ -8,6 +8,7 @@ import { Header } from '@/components/layout/Header';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { siteConfig } from '@/config/site';
 import { getContent } from '@/content';
+import { ChatLauncher } from '@/features/chat/ChatLauncher';
 import { localeMeta, locales } from '@/i18n/config';
 import { routing } from '@/i18n/routing';
 import { openGraphLocales } from '@/lib/seo';
@@ -117,6 +118,7 @@ const CLIENT_NAMESPACES = [
   'projectsFilter',
   'contactForm',
   'errorPage',
+  'chat',
 ] as const;
 
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
@@ -173,6 +175,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             <div className="relative z-10">{children}</div>
           </main>
           <Footer locale={locale} />
+          <ChatLauncher />
         </NextIntlClientProvider>
         <script
           type="application/ld+json"

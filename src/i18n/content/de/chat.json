@@ -1,0 +1,98 @@
+{
+  "title": "Jacks Assistent",
+  "status": "Automatischer Guide · sofortige Antworten",
+  "welcome": "Hallo! Willkommen in Jacks Portfolio. Ich helfe Ihnen, seine Erfahrung, Projekte und technischen Kenntnisse zu entdecken. Was möchten Sie wissen?",
+  "close": "Chat schließen",
+  "restart": "Gespräch neu starten",
+  "typing": "Schreibt",
+  "allTopics": "Alle Themen",
+  "back": "Zurück",
+  "log": "Gesprächsverlauf",
+  "you": "Sie",
+  "assistant": "Assistent",
+  "links": {
+    "about": "Über Jack",
+    "experience": "Berufserfahrung",
+    "projects": "Alle Projekte",
+    "contact": "Kontaktseite",
+    "stockwell": "Fallstudie Stockwell",
+    "pdfNexus": "Fallstudie PDFNexus",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "E-Mail an Jack",
+    "cv": "Lebenslauf laden"
+  },
+  "topics": {
+    "about": "Über Jack",
+    "experience": "Erfahrung",
+    "skills": "Technische Kenntnisse",
+    "projects": "Projekte",
+    "together": "Zusammenarbeit"
+  },
+  "questions": {
+    "who": {
+      "question": "Wer ist Jack?",
+      "answer": "Jack Alloussi ist Softwareentwickler in Amman, Jordanien. Er entwickelt Web-, API- und Mobile-Anwendungen für Kunden in den USA."
+    },
+    "background": {
+      "question": "Was ist sein beruflicher Hintergrund?",
+      "answer": "• Software Engineer bei CSC Beyond, über zwei Jahre Vollzeit in der Produktion\n• BSc Software Engineering (2026)\n• Full-Stack-Programm der Orange Coding Academy"
+    },
+    "approach": {
+      "question": "Was zeichnet seine Arbeitsweise aus?",
+      "answer": "Ihn beschäftigen Fehler, die leise passieren: ein verlorenes Update, ein doppelt ausgeführter Wiederholungsversuch, fremde Daten beim falschen Kunden. Wo es zählt, belegen Tests, dass das System damit umgeht. Jede Fallstudie nennt auch, was er ändern würde."
+    },
+    "experience": {
+      "question": "Welche Erfahrung hat er?",
+      "answer": "• Software Engineer bei CSC Beyond seit September 2024\n• Junior Full Stack Developer dort im Jahr 2023\n• Praktikum in der Webentwicklung bei AI Quintessential 2023"
+    },
+    "projectTypes": {
+      "question": "Welche Art von Projekten hat er gebaut?",
+      "answer": "• Produktive Backends und APIs für Kundenprodukte\n• Web-Apps und Dashboards mit React und Next.js\n• React-Native-Apps im App Store und bei Google Play\nKundennamen bleiben vertraulich."
+    },
+    "technologies": {
+      "question": "Mit welchen Technologien arbeitet er?",
+      "answer": "• Backend: TypeScript, NestJS, Express, PHP, Laravel\n• Daten: PostgreSQL, MySQL, Redis\n• Web und Mobile: React, Next.js, React Native, Expo\n• Auslieferung: Docker, CI/CD, Cloud-Hosting"
+    },
+    "stack": {
+      "question": "Was ist sein stärkster Stack?",
+      "answer": "Backend-Entwicklung: TypeScript mit NestJS und PHP mit Laravel, auf PostgreSQL und Redis."
+    },
+    "fullstack": {
+      "question": "Frontend und Backend?",
+      "answer": "Ja. Sein Schwerpunkt ist das Backend, er baut aber auch Frontends mit React und Next.js sowie Apps mit React Native."
+    },
+    "cloud": {
+      "question": "Erfahrung mit Cloud und Deployment?",
+      "answer": "Er liefert Dienste mit Docker und CI/CD aus. Sein Projekt Stockwell läuft auf Oracle Cloud; die AWS-Umgebung ist in Terraform beschrieben und wird in der CI geprüft, aber nicht betrieben."
+    },
+    "interesting": {
+      "question": "Was sind seine interessantesten Projekte?",
+      "answer": "• Stockwell: eine Lager-API, die bei gleichzeitigen Änderungen korrekt bleibt\n• PDFNexus: PDF-Werkzeuge, die meist im Browser laufen\n• USNS: Dashboard, API und Studierenden-App für eine Universität"
+    },
+    "best": {
+      "question": "Welches Projekt zeigt sein Können am besten?",
+      "answer": "Stockwell. 50 parallele Änderungen am selben Bestand ergeben genau einen Gewinner und 49 klare Konflikte, und die CI prüft das bei jedem Lauf."
+    },
+    "github": {
+      "question": "Kann ich sein GitHub sehen?",
+      "answer": "Ja. Stockwell, PDFNexus und weitere Projekte sind dort öffentlich. Kundenarbeit ist vertraulich."
+    },
+    "jobs": {
+      "question": "Ist er offen für eine Stelle?",
+      "answer": "Ja. Er sucht eine Backend- oder Full-Stack-Stelle in Deutschland oder der übrigen EU."
+    },
+    "relocation": {
+      "question": "Darf er in Deutschland oder der EU arbeiten?",
+      "answer": "Er ist jordanischer Staatsbürger, kann die EU Blue Card erhalten und ist umzugsbereit. Für Deutschland benötigt er einen Aufenthaltstitel zur Arbeit."
+    },
+    "freelance": {
+      "question": "Ist er für Freelance-Aufträge verfügbar?",
+      "answer": "Sein Hauptziel ist eine Backend- oder Full-Stack-Stelle, über Kundenprojekte spricht er auch gern. Schicken Sie ihm Umfang und Zeitplan."
+    },
+    "contact": {
+      "question": "Wie kann ich ihn erreichen?",
+      "answer": "Nutzen Sie das Kontaktformular oder schreiben Sie an jackalloussi23@gmail.com. Er ist auch auf LinkedIn."
+    }
+  }
+}

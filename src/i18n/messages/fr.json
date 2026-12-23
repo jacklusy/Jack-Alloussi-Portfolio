@@ -365,5 +365,10 @@
       "graduation": "Jack Alloussi en toge et mortier, tenant son diplôme",
       "contact": "Jack Alloussi souriant, la main sur sa veste"
     }
+  },
+  "chat": {
+    "open": "Ouvrir l’assistant du portfolio",
+    "tooltip": "Des questions sur mon travail ?",
+    "dismiss": "Masquer"
   }
 }

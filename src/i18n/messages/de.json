@@ -365,5 +365,10 @@
       "graduation": "Jack Alloussi in Talar und Doktorhut mit Zeugnismappe",
       "contact": "Jack Alloussi lächelnd, die Hand am Sakko"
     }
+  },
+  "chat": {
+    "open": "Portfolio-Assistenten öffnen",
+    "tooltip": "Fragen zu meiner Arbeit?",
+    "dismiss": "Ausblenden"
   }
 }
