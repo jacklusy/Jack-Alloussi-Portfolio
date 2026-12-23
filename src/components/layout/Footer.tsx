@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { footerNav } from '@/config/navigation';
 import { getProfile } from '@/content';
 import type { Locale } from '@/i18n/config';
+import { Logo } from '@/components/brand/Logo';
 import { Container } from '@/components/layout/Container';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { isUsableHref, renderContentText } from '@/lib/content-text';
@@ -17,8 +18,8 @@ export async function Footer({ locale }: { locale: Locale }) {
       <Container>
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-[family-name:var(--font-syne)] text-sm font-semibold tracking-[0.1em] uppercase">
-              {profile.name}
+            <p>
+              <Logo name={profile.name} />
             </p>
             <p className="mt-3 max-w-sm text-[var(--color-text-muted)]">
               {t('footer.tagline', { role: profile.role })}

@@ -2,7 +2,14 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
 import { getTranslations } from 'next-intl/server';
-import { siteConfig } from '@/config/site';
+import {
+  MARK_PATH,
+  MARK_RATIO,
+  MARK_VIEWBOX,
+  WORDMARK_PATH,
+  WORDMARK_RATIO,
+  WORDMARK_VIEWBOX,
+} from '@/components/brand/paths';
 import { localeMeta, type Locale } from '@/i18n/config';
 
 export const ogSize = { width: 1200, height: 630 } as const;
@@ -47,41 +54,52 @@ export async function renderSocialCard(locale: Locale) {
   const [role, ...stack] = isRtl ? t('og.headline').split(' — ') : [t('og.headline')];
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        flexDirection: isRtl ? 'row-reverse' : 'row',
+        background: '#000000',
+        color: '#F4F6F8',
+        direction: isRtl ? 'rtl' : 'ltr',
+        fontFamily: isRtl ? 'Plex Arabic' : 'system-ui, sans-serif',
+      }}
+    >
       <div
         style={{
-          width: '100%',
-          height: '100%',
           display: 'flex',
-          flexDirection: isRtl ? 'row-reverse' : 'row',
-          background: '#000000',
-          color: '#F4F6F8',
-          direction: isRtl ? 'rtl' : 'ltr',
-          fontFamily: isRtl ? 'Plex Arabic' : 'system-ui, sans-serif',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          width: 696,
+          height: '100%',
+          padding: 56,
         }}
       >
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'space-between',
-            width: 696,
-            height: '100%',
-            padding: 56,
+            alignItems: isRtl ? 'flex-end' : 'flex-start',
+            gap: 28,
           }}
         >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 12,
-            color: '#3D82E6',
-            fontSize: 22,
-            letterSpacing: isRtl ? 0 : '0.14em',
-            textTransform: isRtl ? 'none' : 'uppercase',
-          }}
-        >
-          {line(t('og.badge'))}
+          <svg width={72 * MARK_RATIO} height={72} viewBox={MARK_VIEWBOX}>
+            <path d={MARK_PATH} fill="#F4F6F8" />
+          </svg>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              color: '#3D82E6',
+              fontSize: 22,
+              letterSpacing: isRtl ? 0 : '0.14em',
+              textTransform: isRtl ? 'none' : 'uppercase',
+            }}
+          >
+            {line(t('og.badge'))}
+          </div>
         </div>
         <div
           style={{
@@ -91,9 +109,10 @@ export async function renderSocialCard(locale: Locale) {
             gap: 16,
           }}
         >
-          <div style={{ fontSize: 72, fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.05 }}>
-            {siteConfig.name}
-          </div>
+          {/* Outlined, so the card matches the site without shipping Syne to the renderer. */}
+          <svg width={560} height={560 / WORDMARK_RATIO} viewBox={WORDMARK_VIEWBOX}>
+            <path d={WORDMARK_PATH} fill="#F4F6F8" />
+          </svg>
           <div
             style={{
               display: 'flex',
@@ -121,16 +140,15 @@ export async function renderSocialCard(locale: Locale) {
           <span style={{ display: 'flex' }}>{line(t('og.location'))}</span>
           <span style={{ display: 'flex' }}>{line(t('og.graduation'))}</span>
         </div>
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element -- satori renders this, not the browser */}
-        <img
-          src={`data:image/jpeg;base64,${portrait.toString('base64')}`}
-          alt=""
-          width={504}
-          height={630}
-        />
       </div>
-    ),
+      {/* eslint-disable-next-line @next/next/no-img-element -- satori renders this, not the browser */}
+      <img
+        src={`data:image/jpeg;base64,${portrait.toString('base64')}`}
+        alt=""
+        width={504}
+        height={630}
+      />
+    </div>,
     { ...ogSize, ...(fonts ? { fonts } : {}) },
   );
 }

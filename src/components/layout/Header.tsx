@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { mainNav } from '@/config/navigation';
+import { Logo } from '@/components/brand/Logo';
 import { Container } from '@/components/layout/Container';
 import { DirIcon } from '@/components/ui/DirIcon';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
@@ -125,9 +126,7 @@ export function Header({ name, cv, socials: allSocials }: HeaderProps) {
       aria-label={t('nav.siteNavigation')}
     >
       <div className="flex h-[var(--header-height)] shrink-0 items-center justify-between border-b border-[var(--color-border)] px-4 pt-[env(safe-area-inset-top)] sm:px-6">
-        <span className="font-[family-name:var(--font-syne)] text-sm font-semibold tracking-[0.08em] text-[var(--color-text)] uppercase">
-          {name}
-        </span>
+        <Logo name={name} className="text-[var(--color-text)]" />
         <button
           ref={closeRef}
           type="button"
@@ -220,10 +219,9 @@ export function Header({ name, cv, socials: allSocials }: HeaderProps) {
       <Container className="flex h-[var(--header-height)] items-center justify-between gap-3">
         <Link
           href="/"
-          className="min-w-0 shrink font-[family-name:var(--font-syne)] text-sm font-semibold tracking-[0.08em] text-[var(--color-text)] uppercase transition-colors hover:text-[var(--color-brand)] sm:text-base"
+          className="inline-flex min-h-11 min-w-0 shrink items-center text-[var(--color-text)] transition-colors hover:text-[var(--color-brand)]"
         >
-          <span className="sm:hidden">{t('nav.shortName')}</span>
-          <span className="hidden sm:inline">{name}</span>
+          <Logo name={name} />
         </Link>
 
         <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label={t('nav.primary')}>
