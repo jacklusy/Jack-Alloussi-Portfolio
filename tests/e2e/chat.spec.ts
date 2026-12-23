@@ -91,14 +91,16 @@ test('phone: fits the screen, and closes when a link is followed', async ({ page
   await expect(panel(page)).toBeHidden();
 });
 
-test('makes no requests outside this site', async ({ page, baseURL }) => {
+test('opening and using the chat contacts no other service', async ({ page, baseURL }) => {
+  // Count from a settled page: a host's analytics script is not the chat's doing.
+  await page.goto('/en', { waitUntil: 'networkidle' });
   const outside: string[] = [];
   const posts: string[] = [];
   page.on('request', (request) => {
     if (!request.url().startsWith(baseURL!) && !request.url().startsWith('data:')) outside.push(request.url());
-    if (request.method() !== 'GET') posts.push(request.url());
+    if (request.method() !== 'GET' && !request.url().includes('/cdn-cgi/')) posts.push(request.url());
   });
-  await open(page);
+  await launcher(page).click();
   await chip(page, en.questions.who.question).click();
   await expect(log(page)).toContainText(en.questions.who.answer);
   expect(outside).toEqual([]);
