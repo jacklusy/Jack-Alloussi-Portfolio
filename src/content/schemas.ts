@@ -423,13 +423,3 @@ export const skillsTextSchema = z.object({
    *  shown as-is in every language. */
   skills: z.record(z.string(), z.string().min(1)),
 });
-
-export const contactFormSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters').max(100),
-  email: z.string().email('Enter a valid email address'),
-  subject: z.string().min(3, 'Subject must be at least 3 characters').max(120),
-  message: z.string().min(20, 'Message must be at least 20 characters').max(5000),
-  website: z.string().max(0).optional(), // honeypot
-});
-
-export type ContactFormInput = z.infer<typeof contactFormSchema>;

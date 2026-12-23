@@ -17,7 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       <div className="flex flex-col gap-2">
         <label
           htmlFor={inputId}
-          className="text-[var(--text-sm)] font-medium text-[var(--color-text)]"
+          className="text-sm font-medium text-[var(--color-text)]"
         >
           {label}
         </label>
@@ -34,12 +34,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {hint && !error ? (
-          <p id={hintId} className="text-[var(--text-sm)] text-[var(--color-text-muted)]">
+          <p id={hintId} className="text-sm text-[var(--color-text-muted)]">
             {hint}
           </p>
         ) : null}
         {error ? (
-          <p id={errorId} className="text-[var(--text-sm)] text-[var(--color-danger)]" role="alert">
+          <p id={errorId} className="text-sm text-[var(--color-danger)]" role="alert">
             {error}
           </p>
         ) : null}

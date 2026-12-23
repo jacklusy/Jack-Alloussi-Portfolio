@@ -579,3 +579,8 @@
     }
   }
 }
+
+/* reCAPTCHA v3: the form shows the required notice instead of the badge. */
+.grecaptcha-badge {
+  visibility: hidden;
+}

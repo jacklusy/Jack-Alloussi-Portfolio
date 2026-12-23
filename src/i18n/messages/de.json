@@ -246,33 +246,48 @@
     "subjectPlaceholder": "Stelle, Kennenlerngespräch oder Frage",
     "message": "Nachricht",
     "messagePlaceholder": "Eine kurze Notiz zur Stelle oder zu dem, was Sie besprechen möchten…",
-    "honeypot": "Website",
     "send": "Nachricht senden",
-    "sending": "Wird gesendet…",
-    "success": "Nachricht gesendet. Ich melde mich bald bei Ihnen.",
+    "sending": "Nachricht wird gesendet…",
+    "success": "Ihre Nachricht wurde erfolgreich gesendet! Ich melde mich so bald wie möglich.",
     "validation": {
-      "nameRequired": "Bitte geben Sie Ihren Namen an",
-      "nameMin": "Der Name muss mindestens 2 Zeichen lang sein",
-      "nameMax": "Der Name darf höchstens 100 Zeichen lang sein",
-      "emailRequired": "Bitte geben Sie Ihre E-Mail-Adresse an",
-      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-      "subjectRequired": "Bitte geben Sie einen Betreff an",
-      "subjectMin": "Der Betreff muss mindestens 3 Zeichen lang sein",
-      "subjectMax": "Der Betreff darf höchstens 120 Zeichen lang sein",
-      "messageRequired": "Bitte geben Sie eine Nachricht ein",
-      "messageMin": "Die Nachricht muss mindestens 20 Zeichen lang sein",
-      "messageMax": "Die Nachricht darf höchstens 5000 Zeichen lang sein"
+      "name": {
+        "required": "Bitte geben Sie Ihren Namen ein.",
+        "invalid": "Bitte geben Sie einen gültigen Namen ein.",
+        "tooShort": "Ihr Name muss mindestens {min} Zeichen lang sein.",
+        "tooLong": "Ihr Name darf höchstens {max} Zeichen lang sein."
+      },
+      "email": {
+        "required": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+        "invalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.com.",
+        "tooShort": "Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.com.",
+        "tooLong": "Ihre E-Mail-Adresse darf höchstens {max} Zeichen lang sein."
+      },
+      "subject": {
+        "required": "Bitte geben Sie einen Betreff ein.",
+        "invalid": "Der Betreff muss mindestens {min} Zeichen lang sein.",
+        "tooShort": "Der Betreff muss mindestens {min} Zeichen lang sein.",
+        "tooLong": "Der Betreff darf höchstens {max} Zeichen lang sein."
+      },
+      "message": {
+        "required": "Bitte schreiben Sie vor dem Absenden eine Nachricht.",
+        "invalid": "Ihre Nachricht muss mindestens {min} Zeichen lang sein.",
+        "tooShort": "Ihre Nachricht muss mindestens {min} Zeichen lang sein.",
+        "tooLong": "Ihre Nachricht überschreitet das Maximum von {max} Zeichen."
+      }
     },
     "errors": {
-      "rate_limited": "Zu viele Anfragen. Bitte versuchen Sie es später erneut oder schreiben Sie mir direkt per E-Mail.",
-      "invalid_json": "Die Anfrage konnte nicht gelesen werden. Bitte versuchen Sie es erneut.",
-      "validation_failed": "Die Prüfung ist fehlgeschlagen. Bitte kontrollieren Sie Ihre Angaben und versuchen Sie es erneut.",
-      "unavailable": "Der Versand über das Kontaktformular ist vorübergehend nicht verfügbar. Bitte schreiben Sie direkt an {email}.",
-      "misconfigured": "Das Kontaktformular ist falsch konfiguriert. Bitte schreiben Sie direkt an {email}.",
-      "send_failed": "Ihre Nachricht konnte nicht gesendet werden. Bitte schreiben Sie mir direkt per E-Mail.",
-      "generic": "Etwas ist schiefgelaufen. Bitte schreiben Sie mir direkt per E-Mail.",
-      "network": "Netzwerkfehler. Bitte schreiben Sie stattdessen an {email}."
-    }
+      "rate_limited": "Nicht gesendet: zu viele Versuche. Bitte warten Sie einige Minuten oder schreiben Sie an",
+      "blocked": "Ihre Nachricht wurde nicht gesendet. Bitte schreiben Sie direkt an",
+      "captcha_missing": "Bitte schließen Sie die Sicherheitsprüfung ab: Seite neu laden und erneut senden, oder schreiben Sie an",
+      "captcha_expired": "Die Sicherheitsprüfung ist abgelaufen, die Nachricht wurde nicht gesendet. Bitte erneut senden oder schreiben an",
+      "captcha_failed": "Die Sicherheitsprüfung wurde nicht bestanden, die Nachricht wurde nicht gesendet. Bitte schreiben Sie direkt an",
+      "captcha_unavailable": "Die Sicherheitsprüfung konnte nicht geladen werden. Bitte versuchen Sie es erneut oder schreiben Sie an",
+      "unavailable": "Nicht gesendet: Das Formular ist vorübergehend nicht verfügbar. Bitte schreiben Sie an",
+      "send_failed": "Auf unserer Seite ist etwas schiefgelaufen, die Nachricht wurde nicht gesendet. Bitte später erneut versuchen oder schreiben an",
+      "network": "Keine Verbindung zum Server. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut, oder schreiben Sie an",
+      "server": "Auf unserer Seite ist etwas schiefgelaufen, die Nachricht wurde nicht gesendet. Bitte später erneut versuchen oder schreiben an"
+    },
+    "recaptchaNotice": "Diese Website ist durch reCAPTCHA geschützt. Es gelten die <privacy>Datenschutzerklärung</privacy> und die <terms>Nutzungsbedingungen</terms> von Google."
   },
   "errorPage": {
     "eyebrow": "Fehler",

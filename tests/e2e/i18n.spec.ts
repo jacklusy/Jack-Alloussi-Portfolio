@@ -96,10 +96,10 @@ test.describe('layout holds in every language', () => {
 
 test.describe('contact form', () => {
   const REQUIRED_NAME: Record<(typeof LOCALES)[number], string> = {
-    de: 'Bitte geben Sie Ihren Namen an',
-    en: 'Name is required',
-    fr: 'Le nom est obligatoire',
-    ar: 'الاسم مطلوب',
+    de: 'Bitte geben Sie Ihren Namen ein.',
+    en: 'Please enter your name.',
+    fr: 'Veuillez saisir votre nom.',
+    ar: 'يرجى إدخال اسمك.',
   };
 
   for (const locale of LOCALES) {

@@ -1,128 +1,133 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { contactFormSchema } from '@/content/schemas';
 import {
   buildContactEmailHtml,
   buildContactEmailText,
 } from '@/features/contact/contact-email-template';
+import { verifyRecaptcha } from '@/features/contact/recaptcha';
+import { HONEYPOT_FIELD, validateContact, type FieldErrors } from '@/features/contact/validation';
 import { env } from '@/lib/env';
+
+const MAX_BODY_BYTES = 32_000;
+/** Requests of any kind per window, as a multiple of the send limit. */
+const ATTEMPT_FACTOR = 6;
 
 type RateBucket = { count: number; resetAt: number };
 
-const rateLimitStore = new Map<string, RateBucket>();
+// In memory, so per server instance: a speed bump that backs up reCAPTCHA.
+const buckets = new Map<string, RateBucket>();
 
 function getClientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get('x-real-ip') ?? 'unknown';
+  // The site sits behind Cloudflare, so x-forwarded-for holds its edge address.
+  return (
+    request.headers.get('cf-connecting-ip') ??
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+    request.headers.get('x-real-ip') ??
+    'unknown'
+  );
 }
 
-function checkRateLimit(ip: string): boolean {
+/** Counts one hit; returns the seconds to wait once `max` is used up. */
+function hit(key: string, max: number): number | null {
   const now = Date.now();
-  const existing = rateLimitStore.get(ip);
-
-  if (!existing || existing.resetAt < now) {
-    rateLimitStore.set(ip, {
-      count: 1,
-      resetAt: now + env.CONTACT_RATE_LIMIT_WINDOW_MS,
-    });
-    return true;
+  if (buckets.size > 5000) {
+    for (const [id, bucket] of buckets) if (bucket.resetAt < now) buckets.delete(id);
   }
-
-  if (existing.count >= env.CONTACT_RATE_LIMIT_MAX) {
-    return false;
+  const bucket = buckets.get(key);
+  if (!bucket || bucket.resetAt < now) {
+    buckets.set(key, { count: 1, resetAt: now + env.CONTACT_RATE_LIMIT_WINDOW_MS });
+    return null;
   }
+  if (bucket.count >= max) return Math.ceil((bucket.resetAt - now) / 1000);
+  bucket.count += 1;
+  return null;
+}
 
-  existing.count += 1;
-  rateLimitStore.set(ip, existing);
-  return true;
+function fail(error: string, status: number, extra?: { fields?: FieldErrors; retryAfter?: number }) {
+  return NextResponse.json(
+    { error, ...(extra?.fields ? { fields: extra.fields } : {}) },
+    {
+      status,
+      ...(extra?.retryAfter ? { headers: { 'Retry-After': String(extra.retryAfter) } } : {}),
+    },
+  );
 }
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
 
-  if (!checkRateLimit(ip)) {
-    return NextResponse.json(
-      { error: 'rate_limited' },
-      { status: 429 },
-    );
+  const floodWait = hit(`attempt:${ip}`, env.CONTACT_RATE_LIMIT_MAX * ATTEMPT_FACTOR);
+  if (floodWait) return fail('rate_limited', 429, { retryAfter: floodWait });
+
+  if (!request.headers.get('content-type')?.includes('application/json')) {
+    return fail('invalid_request', 415);
   }
 
-  let body: unknown;
+  let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const text = await request.text();
+    if (text.length > MAX_BODY_BYTES) return fail('invalid_request', 413);
+    const json: unknown = JSON.parse(text);
+    if (typeof json !== 'object' || json === null) return fail('invalid_request', 400);
+    body = json as Record<string, unknown>;
   } catch {
-    return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
+    return fail('invalid_request', 400);
   }
 
-  const parsed = contactFormSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ error: 'validation_failed' }, { status: 400 });
+  const checked = validateContact(body);
+  if (!checked.ok) return fail('validation_failed', 400, { fields: checked.fields });
+
+  // Say it was not sent: a real visitor whose browser filled the hidden field
+  // must never be told their message arrived.
+  if (body[HONEYPOT_FIELD]) return fail('blocked', 400);
+
+  if (env.RECAPTCHA_SECRET_KEY && env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY) {
+    const site = new URL(env.NEXT_PUBLIC_SITE_URL).hostname;
+    const captcha = await verifyRecaptcha({
+      secret: env.RECAPTCHA_SECRET_KEY,
+      token: body.recaptchaToken,
+      ip,
+      hostnames: [site, `www.${site}`, ...(env.NODE_ENV === 'production' ? [] : ['localhost'])],
+    });
+    if (!captcha.ok) {
+      return fail(captcha.code, captcha.code === 'captcha_unavailable' ? 503 : 403);
+    }
   }
 
-  // Honeypot tripped — pretend success
-  if (parsed.data.website) {
-    return NextResponse.json({ data: { ok: true } });
-  }
+  // Only messages that pass every check count against the send limit, so
+  // correcting a typo never locks anyone out.
+  const sendWait = hit(`send:${ip}`, env.CONTACT_RATE_LIMIT_MAX);
+  if (sendWait) return fail('rate_limited', 429, { retryAfter: sendWait });
 
-  const { name, email, subject, message } = parsed.data;
-  const safeSubject = subject.trim() || 'Portfolio contact';
-  const emailPayload = {
-    name,
-    email,
-    subject: safeSubject,
-    message,
-    receivedAt: new Date(),
-  };
+  const { name, email, subject, message } = checked.values;
+  const emailPayload = { name, email, subject, message, receivedAt: new Date() };
 
   if (!env.RESEND_API_KEY) {
-    if (env.NODE_ENV === 'production') {
-      return NextResponse.json(
-        { error: 'unavailable' },
-        { status: 503 },
-      );
-    }
-
-    console.info('[contact] Dev mode — email not sent', emailPayload);
+    if (env.NODE_ENV === 'production') return fail('unavailable', 503);
+    console.info('[contact] Dev mode: email not sent');
     return NextResponse.json({ data: { ok: true } });
   }
 
-  if (!env.CONTACT_TO_EMAIL) {
-    return NextResponse.json(
-      { error: 'misconfigured' },
-      { status: 503 },
-    );
-  }
-
-  const resend = new Resend(env.RESEND_API_KEY);
+  if (!env.CONTACT_TO_EMAIL) return fail('unavailable', 503);
 
   try {
-    const { error } = await resend.emails.send({
+    const { error } = await new Resend(env.RESEND_API_KEY).emails.send({
       from: env.CONTACT_FROM_EMAIL,
       to: [env.CONTACT_TO_EMAIL],
       replyTo: email,
-      subject: `[Portfolio] ${safeSubject}`,
+      subject: `[Portfolio] ${subject.replace(/\s+/g, ' ')}`,
       html: buildContactEmailHtml(emailPayload),
       text: buildContactEmailText(emailPayload),
     });
 
+    // Log the provider's error name only: its message can quote the sender.
     if (error) {
-      console.error('[contact] Resend error', error);
-      return NextResponse.json(
-        { error: 'send_failed' },
-        { status: 502 },
-      );
+      console.error('[contact] Resend rejected the message:', error.name);
+      return fail('send_failed', 502);
     }
-
     return NextResponse.json({ data: { ok: true } });
-  } catch (error) {
-    console.error('[contact] Unexpected send failure', error);
-    return NextResponse.json(
-      { error: 'send_failed' },
-      { status: 502 },
-    );
+  } catch {
+    console.error('[contact] Could not reach Resend');
+    return fail('send_failed', 502);
   }
 }

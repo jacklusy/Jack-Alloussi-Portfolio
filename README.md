@@ -28,6 +28,21 @@ Open [http://localhost:3000](http://localhost:3000) — it redirects to `/de` (G
 | `pnpm test:e2e` | Playwright end-to-end tests (builds + starts a prod server) |
 | `pnpm analyze` | Bundle analyzer |
 
+## Environment variables
+
+Set these in `.env.local` for development and in Vercel → Project Settings → Environment Variables for production. Never commit real values.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL, no trailing slash |
+| `RESEND_API_KEY` | Sends contact form messages (secret) |
+| `CONTACT_TO_EMAIL` / `CONTACT_FROM_EMAIL` | Recipient and sender |
+| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA v3 site key (public, read at build time) |
+| `RECAPTCHA_SECRET_KEY` | reCAPTCHA v3 secret key (server only) |
+| `CONTACT_RATE_LIMIT_MAX` / `CONTACT_RATE_LIMIT_WINDOW_MS` | Sends allowed per IP per window |
+
+reCAPTCHA is enforced only when both of its keys are set. Redeploy after changing them.
+
 ## Internationalisation
 
 Four languages: German (`de`, default), English (`en`), French (`fr`), Arabic (`ar`, RTL). URLs are locale-prefixed (`/de`, `/en/projects`, …), routed by `next-intl` via `src/proxy.ts` and `src/i18n/routing.ts`.

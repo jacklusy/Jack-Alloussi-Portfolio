@@ -246,33 +246,48 @@
     "subjectPlaceholder": "Role, intro call, or question",
     "message": "Message",
     "messagePlaceholder": "A short note about the role or what you’d like to discuss…",
-    "honeypot": "Website",
     "send": "Send message",
-    "sending": "Sending…",
-    "success": "Message sent. I will get back to you soon.",
+    "sending": "Sending message…",
+    "success": "Your message has been sent successfully! I’ll get back to you as soon as possible.",
     "validation": {
-      "nameRequired": "Name is required",
-      "nameMin": "Name must be at least 2 characters",
-      "nameMax": "Name must be 100 characters or fewer",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Enter a valid email address",
-      "subjectRequired": "Subject is required",
-      "subjectMin": "Subject must be at least 3 characters",
-      "subjectMax": "Subject must be 120 characters or fewer",
-      "messageRequired": "Message is required",
-      "messageMin": "Message must be at least 20 characters",
-      "messageMax": "Message must be 5000 characters or fewer"
+      "name": {
+        "required": "Please enter your name.",
+        "invalid": "Please enter a valid name.",
+        "tooShort": "Your name must contain at least {min} characters.",
+        "tooLong": "Your name can be at most {max} characters."
+      },
+      "email": {
+        "required": "Please enter your email address.",
+        "invalid": "Please enter a valid email address, such as name@example.com.",
+        "tooShort": "Please enter a valid email address, such as name@example.com.",
+        "tooLong": "Your email address can be at most {max} characters."
+      },
+      "subject": {
+        "required": "Please enter a subject.",
+        "invalid": "Your subject must contain at least {min} characters.",
+        "tooShort": "Your subject must contain at least {min} characters.",
+        "tooLong": "Your subject can be at most {max} characters."
+      },
+      "message": {
+        "required": "Please write a message before submitting.",
+        "invalid": "Your message must contain at least {min} characters.",
+        "tooShort": "Your message must contain at least {min} characters.",
+        "tooLong": "Your message exceeds the maximum of {max} characters."
+      }
     },
     "errors": {
-      "rate_limited": "Too many requests. Please try again later or email me directly.",
-      "invalid_json": "The request could not be read. Please try again.",
-      "validation_failed": "Validation failed. Check your fields and try again.",
-      "unavailable": "Contact form delivery is temporarily unavailable. Please email {email} directly.",
-      "misconfigured": "The contact form is misconfigured. Please email {email} directly.",
-      "send_failed": "Could not send your message. Please email me directly.",
-      "generic": "Something went wrong. Please email me directly.",
-      "network": "Network error. Please email {email} instead."
-    }
+      "rate_limited": "Your message was not sent: too many attempts. Please wait a few minutes, or email me at",
+      "blocked": "Your message was not sent. Please email me directly at",
+      "captcha_missing": "Please complete the security verification: reload the page and send again, or email me at",
+      "captcha_expired": "The security check expired, so your message was not sent. Please press send again, or email me at",
+      "captcha_failed": "The security check did not pass, so your message was not sent. Please email me directly at",
+      "captcha_unavailable": "The security check could not load, so your message was not sent. Please try again, or email me at",
+      "unavailable": "Your message was not sent: the form is temporarily unavailable. Please email me at",
+      "send_failed": "Something went wrong on our end and your message was not sent. Please try again later, or email me at",
+      "network": "We couldn’t connect to the server. Please check your connection and try again, or email me at",
+      "server": "Something went wrong on our end and your message was not sent. Please try again later, or email me at"
+    },
+    "recaptchaNotice": "This site is protected by reCAPTCHA and the Google <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms> apply."
   },
   "errorPage": {
     "eyebrow": "Error",
