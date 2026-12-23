@@ -38,9 +38,8 @@ function LayerPanel({ technologies }: { technologies: string[] }) {
 }
 
 export async function WorkSection({ locale }: { locale: Locale }) {
-  const [t, tCard, projects] = await Promise.all([
+  const [t, projects] = await Promise.all([
     getTranslations({ locale, namespace: 'home' }),
-    getTranslations({ locale, namespace: 'projectCard' }),
     getProjects(locale),
   ]);
   const featured = projects.filter((project: Project) => project.featured && project.highlight);
@@ -126,11 +125,11 @@ export async function WorkSection({ locale }: { locale: Locale }) {
                       href={links.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={tCard('repository', { title: project.title })}
                       className="inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                     >
                       <Code2 className="h-4 w-4" aria-hidden />
                       GitHub
+                      <span className="sr-only">: {project.title}</span>
                     </a>
                   ) : null}
                 </div>
