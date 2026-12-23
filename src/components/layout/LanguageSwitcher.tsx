@@ -156,7 +156,7 @@ function LanguageMenu({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
-        aria-label={`${t('label')}: ${localeMeta[current].nativeName}`}
+        aria-label={`${localeMeta[current].short} — ${t('label')}: ${localeMeta[current].nativeName}`}
         aria-busy={busy}
         onClick={() => setOpen((value) => !value)}
         onKeyDown={(event) => {
