@@ -149,5 +149,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "Online PDF tools usually make you upload private documents.",
+    "built": "A toolkit that does its work inside the browser, using web workers and WebAssembly.",
+    "result": "25 of 27 tools never send your file anywhere, backed by 182 passing tests."
   }
 }

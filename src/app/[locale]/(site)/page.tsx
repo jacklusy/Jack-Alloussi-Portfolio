@@ -3,15 +3,11 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { AboutSection } from '@/components/sections/AboutSection';
-import { SkillsSection } from '@/components/sections/SkillsSection';
-import { ProjectsPreviewSection } from '@/components/sections/ProjectsPreviewSection';
+import { WorkSection } from '@/components/sections/WorkSection';
+import { StrengthsSection } from '@/components/sections/StrengthsSection';
 import { ExperiencePreviewSection } from '@/components/sections/ExperiencePreviewSection';
-import { EducationSection } from '@/components/sections/EducationSection';
+import { AboutSection } from '@/components/sections/AboutSection';
 import { ContactSection } from '@/components/sections/ContactSection';
-import { SectionRail } from '@/components/motion/SectionRail';
-import { TechRibbon } from '@/components/motion/TechRibbon';
-import { getTopTechnologies } from '@/content';
 import { routing } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 
@@ -35,14 +31,11 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
 
   return (
     <>
-      <SectionRail />
       <HeroSection locale={locale} />
-      <AboutSection locale={locale} />
-      <TechRibbon items={getTopTechnologies(8)} />
-      <SkillsSection locale={locale} />
-      <ProjectsPreviewSection locale={locale} />
+      <WorkSection locale={locale} />
+      <StrengthsSection locale={locale} />
       <ExperiencePreviewSection locale={locale} />
-      <EducationSection locale={locale} />
+      <AboutSection locale={locale} />
       <ContactSection locale={locale} />
     </>
   );

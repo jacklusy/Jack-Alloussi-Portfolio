@@ -1,10 +1,12 @@
 import { EmailLink } from '@/components/ui/EmailLink';
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getProfile } from '@/content';
+import { photos } from '@/content/photos';
 import { Container } from '@/components/layout/Container';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { CopyEmailButton } from '@/features/contact/CopyEmailButton';
@@ -40,8 +42,9 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, profile] = await Promise.all([
+  const [t, tPhotos, profile] = await Promise.all([
     getTranslations({ locale, namespace: 'contactPage' }),
+    getTranslations({ locale, namespace: 'home' }),
     getProfile(locale),
   ]);
 
@@ -56,9 +59,18 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
 
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-6">
-            <p className="prose-width text-[var(--color-text-muted)]">
-              {t('intro', { location: profile.location, timezone: profile.timezone })}
-            </p>
+            <div className="flex items-center gap-5">
+              <Image
+                src={photos.portraitJacket}
+                alt={tPhotos('photos.contact')}
+                placeholder="blur"
+                sizes="112px"
+                className="h-28 w-28 shrink-0 rounded-full border border-[var(--color-border-strong)] object-cover object-top"
+              />
+              <p className="prose-width text-[var(--color-text-muted)]">
+                {t('intro', { location: profile.location, timezone: profile.timezone })}
+              </p>
+            </div>
             <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-5 shadow-[var(--shadow-md)] sm:p-6">
               <p className="font-mono-label text-[var(--color-text-subtle)]">{t('email')}</p>
               <div className="mt-2 flex flex-wrap items-center gap-3">

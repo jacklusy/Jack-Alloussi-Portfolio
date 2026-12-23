@@ -26,7 +26,7 @@ export const stockwellMobile = {
   links: {
     caseStudy: '/projects/stockwell-mobile',
   },
-  featured: true,
+  featured: false,
   kind: 'personal',
   confidential: false,
   sortWeight: 90,

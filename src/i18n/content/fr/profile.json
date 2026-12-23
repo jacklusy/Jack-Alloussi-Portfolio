@@ -3,36 +3,72 @@
   "tagline": "TypeScript · Node.js · NestJS · React · React Native — conception d’applications web, d’API et d’applications mobiles pour des clients américains, depuis Amman, en Jordanie.",
   "location": "Amman, Jordanie",
   "bio": [
-    "Je suis ingénieur logiciel et j’ai deux ans d’expérience professionnelle à temps plein dans la livraison d’applications web, d’API et d’applications mobiles pour des clients américains. Mon quotidien porte surtout sur le développement backend en TypeScript et Node.js — en particulier NestJS — ainsi qu’en PHP et Laravel, avec PostgreSQL, Redis, Docker et des pipelines CI/CD.",
-    "Ce qui distingue mon parcours, c’est de travailler selon le cahier des charges du client, sur de nombreuses stacks. Cette polyvalence me permet de prendre rapidement en main des bases de code inconnues et de livrer dans le cadre existant plutôt que de tout réécrire par confort. J’ai suivi une formation approfondie en Clean Architecture, en Domain-Driven Design et aux principes SOLID, et je prépare actuellement l’examen AWS Certified Developer – Associate.",
-    "J’obtiendrai ma licence en génie logiciel (BSc) en octobre 2026 et je recherche un poste backend ou full stack en Allemagne. Je remplis les conditions de la carte bleue européenne et je peux déménager."
+    "Je suis ingénieur logiciel à Amman, avec plus de deux ans d’expérience à temps plein en production, et je développe des applications web, des API et des apps mobiles pour des clients américains. L’essentiel de mon travail est côté backend : TypeScript et NestJS, PHP et Laravel, sur PostgreSQL et Redis.",
+    "Je m’intéresse aux pannes silencieuses : une mise à jour perdue, une nouvelle tentative exécutée deux fois, les données d’un autre client. Là où c’est important, des tests prouvent que le système les gère. Travailler sur de nombreux stacks m’a aussi appris à être vite productif dans un code que je n’ai pas écrit.",
+    "Je suis titulaire d’un BSc en génie logiciel (2026) et j’ai été formé à l’Orange Coding Academy. Je cherche un poste backend ou full stack en Allemagne ou ailleurs dans l’UE. Je suis éligible à la carte bleue européenne et prêt à déménager."
   ],
-  "portraitAlt": "Jack Alloussi, ingénieur logiciel, bras croisés dans un cadre formel",
+  "portraitAlt": "Jack Alloussi les bras croisés",
   "availability": {
     "status": "À l’écoute d’opportunités",
     "visaNote": "Nationalité jordanienne. Droit à la carte bleue européenne selon le § 18g de la loi allemande sur le séjour (profession en pénurie et seuil de salaire pour jeunes diplômés). Une autorisation de travail en Allemagne est nécessaire.",
-    "graduationDate": "Octobre 2026",
-    "relocationNote": "Possibilité de déménager à partir d’octobre 2026, après l’obtention du diplôme."
+    "graduationDate": "2026",
+    "relocationNote": "Disponible pour déménager."
   },
   "socials": [
-    { "id": "github", "label": "GitHub" },
-    { "id": "linkedin", "label": "LinkedIn" },
-    { "id": "email", "label": "E-mail" }
+    {
+      "id": "github",
+      "label": "GitHub"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn"
+    },
+    {
+      "id": "email",
+      "label": "E-mail"
+    }
   ],
   "ctas": [
-    { "id": "projects", "label": "Voir les projets" },
-    { "id": "cv", "label": "Télécharger le CV (PDF, EN)" }
+    {
+      "id": "projects",
+      "label": "Voir les projets"
+    },
+    {
+      "id": "cv",
+      "label": "Télécharger le CV (PDF, EN)"
+    }
   ],
   "cvLabel": "Télécharger le CV (PDF, EN)",
   "spokenLanguages": [
-    { "language": "Arabe", "level": "Langue maternelle" },
-    { "language": "Anglais", "level": "Maîtrise professionnelle" },
-    { "language": "Allemand", "level": "A1, en cours d’apprentissage" }
+    {
+      "language": "Arabe",
+      "level": "Langue maternelle"
+    },
+    {
+      "language": "Anglais",
+      "level": "Maîtrise professionnelle"
+    },
+    {
+      "language": "Allemand",
+      "level": "A1, en cours d’apprentissage"
+    }
   ],
   "highlights": [
-    { "label": "Expérience en production", "value": "2 ans à temps plein" },
-    { "label": "Diplôme", "value": "Octobre 2026" },
-    { "label": "Autorisation de travail", "value": "Éligible à la carte bleue européenne" },
-    { "label": "Spécialité", "value": "Backend et full stack" }
+    {
+      "label": "Expérience en production",
+      "value": "2 ans à temps plein"
+    },
+    {
+      "label": "Diplôme",
+      "value": "2026"
+    },
+    {
+      "label": "Autorisation de travail",
+      "value": "Éligible à la carte bleue européenne"
+    },
+    {
+      "label": "Spécialité",
+      "value": "Backend et full stack"
+    }
   ]
 }

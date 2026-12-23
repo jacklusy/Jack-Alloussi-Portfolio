@@ -5,7 +5,6 @@ import { ArrowUpRight, Code2, ExternalLink } from 'lucide-react';
 import type { Project } from '@/content/schemas';
 import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
-import { TiltCard } from '@/components/motion/TiltCard';
 import { DirIcon } from '@/components/ui/DirIcon';
 import { ProjectCover } from '@/components/features/projects/ProjectCover';
 import { isUsableHref, renderContentText } from '@/lib/content-text';
@@ -34,8 +33,6 @@ export async function ProjectCard({ project, className, variant = 'feature' }: P
   const overflow = project.technologies.length - techLimit;
 
   return (
-    // Tilt is a per-card pointer listener; not worth it across a dense grid.
-    <TiltCard className="h-full" enabled={!isCompact} maxTilt={6}>
       <Card
         as="article"
         interactive
@@ -166,6 +163,5 @@ export async function ProjectCard({ project, className, variant = 'feature' }: P
           </div>
         </div>
       </Card>
-    </TiltCard>
   );
 }

@@ -1,13 +1,13 @@
 {
   "title": "Multi-stack client delivery platform",
-  "summary": "Production web, API, and mobile delivery for United States clients — NestJS, Laravel, React Native, and CI/CD across multiple cloud targets, including 15+ mobile applications released to the app stores.",
+  "summary": "Production web, API, and mobile delivery for United States clients — NestJS, Laravel, React Native, and CI/CD across multiple cloud targets, including React Native apps released to both app stores.",
   "description": "Ongoing full-time work designing and operating backend services, React and Next.js frontends, and React Native apps for US-based clients. Client identities and proprietary details are confidential; this case study describes architecture, decisions, and personal contribution in generalised terms.",
   "role": "Software Engineer",
   "timeframe": "2024 – Present",
   "metrics": [
     {
-      "label": "Mobile apps released",
-      "value": "15+"
+      "label": "Mobile releases",
+      "value": "App Store · Play"
     },
     {
       "label": "Cloud targets",
@@ -52,9 +52,14 @@
     ],
     "outcomes": [
       "Backend services and frontends maintained in production for United States clients across multiple applications.",
-      "More than fifteen cross-platform mobile applications built and released with React Native CLI and Expo, including provisioning, signing, and store submission.",
+      "Cross-platform mobile applications built and released with React Native CLI and Expo, including provisioning, signing, and store submission.",
       "Applications running across GCP, DigitalOcean, Vercel, Railway, and Render with repeatable CI/CD."
     ],
     "retrospective": "I would invest earlier in shared observability conventions (structured logs, correlation IDs, and health probes) across every stack we touch, so operational learning transfers faster between NestJS and Laravel services. I would also push harder for a single documented deployment playbook per environment class instead of rediscovering edge cases per host."
+  },
+  "highlight": {
+    "problem": "US clients needed features shipped into live products across several stacks.",
+    "built": "Backend services, web front ends and React Native apps, from API to store submission.",
+    "result": "Software in production on five cloud platforms, released in two-week cycles."
   }
 }

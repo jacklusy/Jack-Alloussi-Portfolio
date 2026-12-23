@@ -1,13 +1,13 @@
 {
   "title": "Plateforme de livraison multi-stack pour clients",
-  "summary": "Livraison en production de web, d’API et de mobile pour des clients américains — NestJS, Laravel, React Native et CI/CD sur plusieurs cibles cloud, dont plus de 15 applications mobiles publiées sur les stores.",
+  "summary": "Livraison en production de web, d’API et de mobile pour des clients américains — NestJS, Laravel, React Native et CI/CD sur plusieurs cibles cloud, dont des applications React Native publiées sur les deux stores.",
   "description": "Travail à plein temps, toujours en cours, de conception et d’exploitation de services backend, de frontends React et Next.js et d’applications React Native pour des clients basés aux États-Unis. Les identités des clients et les détails propriétaires sont confidentiels ; cette étude de cas décrit l’architecture, les décisions et ma contribution personnelle en termes généraux.",
   "role": "Software Engineer",
   "timeframe": "2024 – aujourd’hui",
   "metrics": [
     {
-      "label": "Applications mobiles publiées",
-      "value": "15+"
+      "label": "Publications mobiles",
+      "value": "App Store · Play"
     },
     {
       "label": "Cibles cloud",
@@ -52,9 +52,14 @@
     ],
     "outcomes": [
       "Services backend et frontends maintenus en production pour des clients américains, sur plusieurs applications.",
-      "Plus de quinze applications mobiles multiplateformes développées et publiées avec React Native CLI et Expo, y compris le provisioning, la signature et la soumission aux stores.",
+      "Applications mobiles multiplateformes développées et publiées avec React Native CLI et Expo, y compris le provisioning, la signature et la soumission aux stores.",
       "Applications en production sur GCP, DigitalOcean, Vercel, Railway et Render, avec une CI/CD reproductible."
     ],
     "retrospective": "J’investirais plus tôt dans des conventions d’observabilité communes (journaux structurés, identifiants de corrélation et sondes de santé) sur chaque stack que nous touchons, afin que les enseignements d’exploitation se transfèrent plus vite entre les services NestJS et Laravel. Je militerais aussi plus fermement pour un unique playbook de déploiement documenté par classe d’environnement, plutôt que de redécouvrir les cas limites hôte par hôte."
+  },
+  "highlight": {
+    "problem": "Des clients américains devaient livrer des fonctions dans des produits en service, sur plusieurs stacks.",
+    "built": "Services backend, interfaces web et apps React Native, de l’API à la soumission aux stores.",
+    "result": "Des logiciels en production sur cinq plateformes cloud, livrés par cycles de deux semaines."
   }
 }

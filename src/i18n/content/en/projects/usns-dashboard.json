@@ -141,5 +141,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "University leadership needed one safe tool for daily communication.",
+    "built": "A Next.js console whose screens follow the same permissions as the backend.",
+    "result": "44 protected routes across nine feature areas."
   }
 }

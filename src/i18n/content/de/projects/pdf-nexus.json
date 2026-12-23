@@ -149,5 +149,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "Online-PDF-Werkzeuge verlangen meist den Upload vertraulicher Dokumente.",
+    "built": "Ein Toolkit, das im Browser arbeitet, mit Web Workern und WebAssembly.",
+    "result": "25 von 27 Werkzeugen senden die Datei nirgendwohin, abgesichert durch 182 Tests."
   }
 }

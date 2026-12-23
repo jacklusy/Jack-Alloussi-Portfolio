@@ -202,6 +202,12 @@ export const projectImageSchema = z.object({
 
 export type ProjectImage = z.infer<typeof projectImageSchema>;
 
+const highlightSchema = z.object({
+  problem: z.string().min(1),
+  built: z.string().min(1),
+  result: z.string().min(1),
+});
+
 export const projectBaseSchema = z.object({
   slug: z.string(),
   title: z.string(),
@@ -244,6 +250,7 @@ export const projectBaseSchema = z.object({
   cover: projectCoverSchema,
   group: projectGroupSchema.optional(),
   metrics: z.array(projectMetricSchema).optional(),
+  highlight: highlightSchema.optional(),
   /** Higher sorts earlier; ties fall back to `year`. */
   sortWeight: z.number().optional(),
 });
@@ -309,6 +316,7 @@ export const projectTextSchema = z.object({
   role: z.string().min(1),
   timeframe: z.string().min(1),
   metrics: z.array(projectMetricSchema).optional(),
+  highlight: highlightSchema.optional(),
   thumbnail: z.object({ alt: z.string().min(1) }).optional(),
   gallery: z.array(z.object({ alt: z.string().min(1), caption: z.string().optional() })).optional(),
   group: z.object({ label: z.string().min(1) }).optional(),

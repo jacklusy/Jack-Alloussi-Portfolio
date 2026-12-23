@@ -141,5 +141,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "Die Universitätsleitung brauchte ein sicheres Werkzeug für die tägliche Kommunikation.",
+    "built": "Eine Next.js-Konsole, deren Oberflächen denselben Berechtigungen folgen wie das Backend.",
+    "result": "44 geschützte Routen in neun Funktionsbereichen."
   }
 }

@@ -52,7 +52,7 @@ test.describe('language switcher', () => {
     await expect(page).toHaveURL(/\/ar\/projects\?tech=TypeScript$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('دراسات حالة هندسية');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('دراسات الحالة');
 
     // Returning to the bare domain now lands on the language the visitor chose.
     await page.goto('/');
@@ -132,7 +132,10 @@ test.describe('reduced motion', () => {
       await expect(contactHeading).toBeVisible();
       expect(await page.locator('#hero h1').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
       // Stat figures are final numbers straight away.
-      await expect(page.locator('#hero dl').last()).toContainText('12');
+      await expect(page.locator('#hero dl')).toContainText('2026');
+      // Portrait and featured work are present without any scripting tricks.
+      await expect(page.locator('#hero img')).toBeVisible();
+      await expect(page.locator('#work li')).not.toHaveCount(0);
       // The scroll progress bar is hidden (present in the DOM, CSS `motion-reduce:hidden`).
       await expect(page.getByTestId('scroll-progress')).toBeHidden();
       expect(errors).toEqual([]);

@@ -149,5 +149,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "Les outils PDF en ligne obligent souvent à envoyer des documents privés.",
+    "built": "Une boîte à outils qui travaille dans le navigateur, avec des web workers et WebAssembly.",
+    "result": "25 outils sur 27 n’envoient jamais votre fichier, avec 182 tests réussis."
   }
 }

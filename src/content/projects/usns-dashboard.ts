@@ -48,7 +48,7 @@ export const usnsDashboard = {
       },
     ],
   },
-  featured: false,
+  featured: true,
   kind: 'professional',
   confidential: false,
   sortWeight: 70,

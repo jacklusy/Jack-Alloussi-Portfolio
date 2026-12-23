@@ -9,7 +9,7 @@ export const educationStructure = [
     institution: 'Al-Zaytoonah University of Jordan',
     startDate: '2021-10',
     endDate: '2026-10',
-    status: 'expected',
+    status: 'completed',
   },
   {
     id: 'orange-academy',

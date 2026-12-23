@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -15,6 +16,7 @@ import { ProjectCover } from '@/components/features/projects/ProjectCover';
 import { routing } from '@/i18n/routing';
 import { isUsableHref, renderContentText } from '@/lib/content-text';
 import { breadcrumbJsonLd, projectJsonLd } from '@/lib/schema';
+import { cn } from '@/lib/utils';
 import { pageMetadata } from '@/lib/seo';
 
 type ProjectPageProps = PageProps<'/[locale]/projects/[slug]'>;
@@ -48,13 +50,33 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 const TOC = [
   ['problem', '01', 'problem'],
   ['approach', '02', 'approach'],
-  ['architecture', '03', 'architecture'],
-  ['decisions', '04', 'decisions'],
-  ['outcomes', '05', 'outcome'],
+  ['decisions', '03', 'decisions'],
+  ['outcomes', '04', 'outcome'],
+  ['interface', '05', 'interface'],
   ['retrospective', '06', 'retrospective'],
-  ['stack', '07', 'stack'],
-  ['interface', '08', 'interface'],
 ] as const;
+
+function Disclosure({
+  title,
+  className,
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <details className={cn('group border-b border-[var(--color-border)]', className)}>
+      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3 font-medium text-[var(--color-text)]">
+        {title}
+        <span aria-hidden className="text-[var(--color-brand-hover)] group-open:rotate-45">
+          +
+        </span>
+      </summary>
+      <div className="prose-width pb-5 text-sm leading-relaxed">{children}</div>
+    </details>
+  );
+}
 
 function SectionHeading({ index, title, id }: { index: string; title: string; id: string }) {
   return (
@@ -86,6 +108,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     getProjects(locale),
   ]);
   const tStatus = await getTranslations({ locale, namespace: 'labels.status' });
+  const tWork = await getTranslations({ locale, namespace: 'home' });
   if (!project) notFound();
 
   const index = projects.findIndex((item) => item.slug === slug);
@@ -109,7 +132,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <Container className="pt-10 md:pt-14">
         <nav
           aria-label={t('breadcrumb')}
-          className="font-mono text-[var(--text-xs)] tracking-wide text-[var(--color-text-subtle)] uppercase"
+          className="font-mono text-xs tracking-wide text-[var(--color-text-subtle)] uppercase"
         >
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -165,7 +188,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 ) : null}
               </div>
               {liveHref && project.links.liveNote ? (
-                <p className="mt-3 text-[var(--text-sm)] text-[var(--color-text-muted)]">
+                <p className="mt-3 text-sm text-[var(--color-text-muted)]">
                   {project.links.liveNote}{' '}
                   <Link href="/contact" className="text-[var(--color-brand)] hover:underline">
                     {t('getInTouch')}
@@ -182,14 +205,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     {project.links.demoAccounts.map((account) => (
                       <li
                         key={account.identifier}
-                        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5 text-[var(--text-sm)]"
+                        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5 text-sm"
                       >
                         <span className="font-medium text-[var(--color-text)]">
                           {account.role}
                         </span>
                         <span
                           dir="ltr"
-                          className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[var(--text-xs)] text-[var(--color-text-muted)]"
+                          className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[var(--color-text-muted)]"
                         >
                           <EmailText email={account.identifier} />
                           <span aria-hidden>·</span>
@@ -203,6 +226,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </div>
           ) : null}
         </header>
+
+        {project.highlight ? (
+          <dl className="mt-10 grid gap-6 border-t border-[var(--color-border)] pt-6 md:grid-cols-3">
+            {(['problem', 'built', 'result'] as const).map((key) => (
+              <div key={key}>
+                <dt className="font-mono-label text-[var(--color-brand-hover)]">{tWork(`work.${key}`)}</dt>
+                <dd className="mt-2 leading-relaxed text-[var(--color-text)]">{project.highlight?.[key]}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
 
         {project.metrics?.length ? (
           <dl className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-3">
@@ -250,7 +284,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   </p>
                   <ul className="space-y-2">
                     {TOC.filter(([id]) => {
-                      if (id === 'stack') return Boolean(project.caseStudy.stackDetail?.length);
                       if (id === 'interface') return Boolean(project.gallery?.length);
                       return true;
                     }).map(([id, num, key]) => (
@@ -297,144 +330,58 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <section id="problem" className="scroll-mt-28" aria-labelledby="problem-heading">
                   <SectionHeading id="problem" index="01" title={t('theProblem')} />
                   <p className="prose-width mt-5 leading-relaxed">{project.caseStudy.context}</p>
-                  <div className="mt-7 grid gap-4 md:grid-cols-2">
-                    <Card variant="panel" className="border-s-2 border-s-[var(--color-danger)]">
-                      <p className="font-mono-label text-[var(--color-danger)]">{t('challenge')}</p>
-                      <p className="mt-3 leading-relaxed">{project.caseStudy.problem}</p>
-                    </Card>
-                    <Card variant="panel" className="border-s-2 border-s-[var(--color-brand)]">
-                      <p className="font-mono-label text-[var(--color-brand)]">
-                        {t('approachHeading')}
-                      </p>
-                      <p className="mt-3 leading-relaxed">{project.caseStudy.approach}</p>
-                    </Card>
-                  </div>
+                  <Disclosure title={t('challenge')} className="mt-5">
+                    <p>{project.caseStudy.problem}</p>
+                  </Disclosure>
                 </section>
 
                 <section id="approach" className="scroll-mt-28" aria-labelledby="approach-heading">
                   <SectionHeading id="approach" index="02" title={t('technicalApproach')} />
                   <p className="prose-width mt-5 leading-relaxed">{project.caseStudy.approach}</p>
-                  <p className="font-mono-label mt-8 mb-3 text-[var(--color-text-subtle)]">
-                    {t('hardParts')}
-                  </p>
-                  <ul className="prose-width space-y-3">
-                    {project.caseStudy.challenges.map((item) => (
-                      <li key={item} className="flex gap-3 leading-relaxed">
-                        <span
-                          className="mt-2.5 h-1 w-4 shrink-0 rounded-full bg-[var(--color-accent)]"
-                          aria-hidden
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
-                <section
-                  id="architecture"
-                  className="scroll-mt-28"
-                  aria-labelledby="architecture-heading"
-                >
-                  <SectionHeading id="architecture" index="03" title={t('architectureHeading')} />
-                  <Card variant="panel" className="mt-5">
-                    <p className="leading-relaxed">{project.caseStudy.architecture.altText}</p>
+                  <Card variant="panel" className="mt-6">
+                    <p className="font-mono-label text-[var(--color-brand-hover)]">
+                      {t('architectureHeading')}
+                    </p>
+                    <p className="mt-3 leading-relaxed">{project.caseStudy.architecture.altText}</p>
                   </Card>
                 </section>
 
                 <section id="decisions" className="scroll-mt-28" aria-labelledby="decisions-heading">
-                  <SectionHeading id="decisions" index="04" title={t('decisionsHeading')} />
-                  <ul className="mt-7 space-y-5">
-                    {project.caseStudy.decisions.map((decision, i) => (
-                      <li key={decision.decision}>
-                        <Card variant="panel" className="relative overflow-hidden">
-                          <span
-                            className="absolute end-5 top-5 font-mono text-3xl text-[var(--color-text-subtle)] opacity-25 tabular-nums"
-                            aria-hidden
-                          >
-                            {String(i + 1).padStart(2, '0')}
-                          </span>
-                          <p className="max-w-[52ch] font-[family-name:var(--font-syne)] text-[length:var(--text-body-lg)] font-semibold text-[var(--color-text)]">
-                            {decision.decision}
-                          </p>
-                          <dl className="mt-4 space-y-3 text-[var(--text-sm)]">
-                            <div>
-                              <dt className="font-mono-label text-[var(--color-text-subtle)]">
-                                {t('insteadOf')}
-                              </dt>
-                              <dd className="mt-1">{decision.alternatives}</dd>
-                            </div>
-                            <div>
-                              <dt className="font-mono-label text-[var(--color-text-subtle)]">
-                                {t('why')}
-                              </dt>
-                              <dd className="mt-1 leading-relaxed">{decision.reasoning}</dd>
-                            </div>
-                            <div>
-                              <dt className="font-mono-label text-[var(--color-accent)]">
-                                {t('tradeoff')}
-                              </dt>
-                              <dd className="mt-1 leading-relaxed">
-                                {renderContentText(decision.tradeoff)}
-                              </dd>
-                            </div>
-                          </dl>
-                        </Card>
-                      </li>
+                  <SectionHeading id="decisions" index="03" title={t('decisionsHeading')} />
+                  <div className="mt-5">
+                    {project.caseStudy.decisions.map((decision) => (
+                      <Disclosure key={decision.decision} title={decision.decision}>
+                        <dl className="space-y-3">
+                          <div>
+                            <dt className="font-mono-label text-[var(--color-text-subtle)]">
+                              {t('insteadOf')}
+                            </dt>
+                            <dd className="mt-1">{decision.alternatives}</dd>
+                          </div>
+                          <div>
+                            <dt className="font-mono-label text-[var(--color-text-subtle)]">{t('why')}</dt>
+                            <dd className="mt-1">{decision.reasoning}</dd>
+                          </div>
+                          <div>
+                            <dt className="font-mono-label text-[var(--color-accent)]">{t('tradeoff')}</dt>
+                            <dd className="mt-1">{renderContentText(decision.tradeoff)}</dd>
+                          </div>
+                        </dl>
+                      </Disclosure>
                     ))}
-                  </ul>
+                  </div>
                 </section>
 
                 <section id="outcomes" className="scroll-mt-28" aria-labelledby="outcomes-heading">
-                  <SectionHeading id="outcomes" index="05" title={t('outcomeHeading')} />
-                  <ul className="mt-7 grid gap-4 sm:grid-cols-2">
+                  <SectionHeading id="outcomes" index="04" title={t('outcomeHeading')} />
+                  <ul className="prose-width mt-5 list-disc space-y-3 ps-5">
                     {project.caseStudy.outcomes.map((item) => (
-                      <li key={item}>
-                        <Card variant="panel" className="h-full">
-                          <p className="leading-relaxed text-[var(--color-text)]">
-                            {renderContentText(item)}
-                          </p>
-                        </Card>
+                      <li key={item} className="leading-relaxed">
+                        {renderContentText(item)}
                       </li>
                     ))}
                   </ul>
                 </section>
-
-                <section
-                  id="retrospective"
-                  className="scroll-mt-28"
-                  aria-labelledby="retrospective-heading"
-                >
-                  <SectionHeading id="retrospective" index="06" title={t('retrospectiveHeading')} />
-                  <Card variant="panel" className="mt-5 border-s-2 border-s-[var(--color-accent)]">
-                    <p className="prose-width leading-relaxed">{project.caseStudy.retrospective}</p>
-                  </Card>
-                </section>
-
-                {project.caseStudy.stackDetail?.length ? (
-                  <section id="stack" className="scroll-mt-28" aria-labelledby="stack-heading">
-                    <SectionHeading id="stack" index="07" title={t('stackDetail')} />
-                    <div className="mt-7 grid gap-5 sm:grid-cols-2">
-                      {project.caseStudy.stackDetail.map((group) => (
-                        <Card key={group.category} variant="panel" className="h-full">
-                          <p className="font-mono-label text-[var(--color-brand)]">
-                            {group.category}
-                          </p>
-                          <ul className="mt-3 space-y-1.5 text-[var(--text-sm)]">
-                            {group.items.map((item) => (
-                              <li key={item} className="flex gap-2.5">
-                                <span
-                                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-text-subtle)]"
-                                  aria-hidden
-                                />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </Card>
-                      ))}
-                    </div>
-                  </section>
-                ) : null}
               </>
             ) : (
               <Card variant="panel">
@@ -444,7 +391,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
             {project.gallery?.length ? (
               <section id="interface" className="scroll-mt-28" aria-labelledby="interface-heading">
-                <SectionHeading id="interface" index="08" title={t('interface')} />
+                <SectionHeading id="interface" index="05" title={t('interface')} />
                 <div className="mt-7 grid gap-6 sm:grid-cols-2">
                   {project.gallery.map((shot) => (
                     <figure key={shot.image.src} className="min-w-0">
@@ -458,13 +405,44 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                         />
                       </div>
                       {shot.caption ? (
-                        <figcaption className="mt-3 text-[var(--text-sm)] leading-relaxed">
+                        <figcaption className="mt-3 text-sm leading-relaxed">
                           {shot.caption}
                         </figcaption>
                       ) : null}
                     </figure>
                   ))}
                 </div>
+              </section>
+            ) : null}
+
+            {project.hasCaseStudy ? (
+              <section id="retrospective" className="scroll-mt-28" aria-label={t('toc.retrospective')}>
+                <Disclosure title={t('hardParts')}>
+                  <ul className="list-disc space-y-2 ps-5">
+                    {project.caseStudy.challenges.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </Disclosure>
+                <Disclosure title={t('retrospectiveHeading')}>
+                  <p>{project.caseStudy.retrospective}</p>
+                </Disclosure>
+                {project.caseStudy.stackDetail?.length ? (
+                  <Disclosure title={t('stackDetail')}>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      {project.caseStudy.stackDetail.map((group) => (
+                        <div key={group.category}>
+                          <p className="font-mono-label text-[var(--color-brand-hover)]">{group.category}</p>
+                          <ul className="mt-2 space-y-1">
+                            {group.items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </Disclosure>
+                ) : null}
               </section>
             ) : null}
           </div>

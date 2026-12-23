@@ -1,46 +1,37 @@
-import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { getFormatter, getTranslations } from 'next-intl/server';
 import { getContent } from '@/content';
 import type { Locale } from '@/i18n/config';
 import { Section } from '@/components/layout/Section';
-import { ExperienceTimeline } from '@/components/features/experience/ExperienceTimeline';
-import { ButtonLink } from '@/components/ui/ButtonLink';
-import { Reveal } from '@/components/motion/Reveal';
 
-export type ExperiencePreviewSectionProps = {
-  locale: Locale;
-  previewCount?: number;
-};
-
-export async function ExperiencePreviewSection({
-  locale,
-  previewCount = 2,
-}: ExperiencePreviewSectionProps) {
-  const [t, { experience }] = await Promise.all([
-    getTranslations({ locale, namespace: 'experiencePreview' }),
+export async function ExperiencePreviewSection({ locale }: { locale: Locale }) {
+  const [t, tLabels, format, { experience }] = await Promise.all([
+    getTranslations({ locale, namespace: 'home' }),
+    getTranslations({ locale, namespace: 'labels' }),
+    getFormatter({ locale }),
     getContent(locale),
   ]);
-  const roles = experience.slice(0, previewCount);
+  const month = (value: string) =>
+    value === 'present'
+      ? tLabels('present')
+      : format.dateTime(new Date(`${value}-01T00:00:00`), 'monthYear');
 
   return (
-    <Section id="experience" eyebrow={t('eyebrow')} title={t('title')} description={t('description')}>
-      <Reveal direction="start" distance={36}>
-        <ExperienceTimeline roles={roles} />
-      </Reveal>
-      <Reveal className="mt-10" delay={0.06} direction="end" distance={28}>
-        <ButtonLink href="/experience" variant="secondary">
-          {t('cta')}
-        </ButtonLink>
-        <p className="mt-3 text-[var(--text-sm)] text-[var(--color-text-subtle)]">
-          {t.rich('alsoOn', {
-            link: (chunks) => (
-              <Link href="/about" className="text-[var(--color-brand)] hover:underline">
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
-      </Reveal>
+    <Section id="experience" title={t('path.title')} headerAction={{ label: t('path.cta'), href: '/experience' }}>
+      <ol className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+        {experience.map((role) => (
+          <li key={role.id} className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[14rem_1fr]">
+            <p className="font-mono text-xs text-[var(--color-text-subtle)] md:pt-1.5">
+              {tLabels('dateRange', { start: month(role.startDate), end: month(role.endDate) })}
+            </p>
+            <div>
+              <h3 className="text-[length:var(--text-body-lg)] text-[var(--color-text)]">
+                {role.title} · <bdi>{role.company}</bdi>
+              </h3>
+              <p className="mt-1.5 max-w-[var(--prose-max)] text-[var(--color-text-muted)]">{role.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

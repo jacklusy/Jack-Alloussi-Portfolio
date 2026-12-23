@@ -134,5 +134,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "Lagerbestände können falsch werden, obwohl jede Anfrage Erfolg meldet.",
+    "built": "Eine mandantenfähige NestJS-API mit Locking, Idempotenzschlüsseln und Isolation auf Zeilenebene.",
+    "result": "50 parallele Änderungen ergeben genau einen Gewinner, geprüft bei jedem CI-Lauf."
   }
 }

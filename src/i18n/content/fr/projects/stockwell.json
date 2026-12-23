@@ -134,5 +134,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "Un stock peut devenir faux alors que chaque requête annonce un succès.",
+    "built": "Une API NestJS multi-tenant avec verrouillage, clés d’idempotence et isolation au niveau des lignes.",
+    "result": "50 mises à jour parallèles donnent exactement un gagnant, vérifié à chaque exécution CI."
   }
 }

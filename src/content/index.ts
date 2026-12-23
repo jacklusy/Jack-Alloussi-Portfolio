@@ -133,6 +133,7 @@ function mergeProject(locale: Locale, structure: ProjectStructure, raw: unknown)
       ? { group: { id: structure.group.id, label: nth([text.group?.label], 0, `${where} group`) } }
       : {}),
     ...(text.metrics ? { metrics: text.metrics } : {}),
+    ...(text.highlight ? { highlight: text.highlight } : {}),
     ...(structure.thumbnail
       ? {
           thumbnail: {

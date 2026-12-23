@@ -39,6 +39,10 @@ export async function renderSocialCard(locale: Locale) {
   const isRtl = localeMeta[locale].dir === 'rtl';
   const fonts = isRtl ? await arabicFonts() : undefined;
   const line = (text: string) => (isRtl ? <RtlLine text={text} /> : text);
+  // Read at build time: both image routes are generated statically.
+  const portrait = await readFile(
+    path.join(process.cwd(), 'src/assets/img/me/jack-alloussi-portrait-studio.jpg'),
+  );
   // Arabic title and Latin tech list cannot share a line without bidi support.
   const [role, ...stack] = isRtl ? t('og.headline').split(' — ') : [t('og.headline')];
 
@@ -49,15 +53,23 @@ export async function renderSocialCard(locale: Locale) {
           width: '100%',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          background: '#0B0D10',
+          flexDirection: isRtl ? 'row-reverse' : 'row',
+          background: '#000000',
           color: '#F4F6F8',
-          padding: 64,
           direction: isRtl ? 'rtl' : 'ltr',
           fontFamily: isRtl ? 'Plex Arabic' : 'system-ui, sans-serif',
         }}
       >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            width: 696,
+            height: '100%',
+            padding: 56,
+          }}
+        >
         <div
           style={{
             display: 'flex',
@@ -89,7 +101,7 @@ export async function renderSocialCard(locale: Locale) {
               alignItems: isRtl ? 'flex-end' : 'flex-start',
               fontSize: 32,
               color: '#9AA3AF',
-              maxWidth: 900,
+              maxWidth: 580,
             }}
           >
             {line(role ?? '')}
@@ -99,15 +111,24 @@ export async function renderSocialCard(locale: Locale) {
         <div
           style={{
             display: 'flex',
-            flexDirection: isRtl ? 'row-reverse' : 'row',
-            justifyContent: 'space-between',
-            color: '#7B8494',
+            flexDirection: 'column',
+            alignItems: isRtl ? 'flex-end' : 'flex-start',
+            gap: 6,
+            color: '#9AA3AF',
             fontSize: 22,
           }}
         >
           <span style={{ display: 'flex' }}>{line(t('og.location'))}</span>
           <span style={{ display: 'flex' }}>{line(t('og.graduation'))}</span>
         </div>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- satori renders this, not the browser */}
+        <img
+          src={`data:image/jpeg;base64,${portrait.toString('base64')}`}
+          alt=""
+          width={504}
+          height={630}
+        />
       </div>
     ),
     { ...ogSize, ...(fonts ? { fonts } : {}) },

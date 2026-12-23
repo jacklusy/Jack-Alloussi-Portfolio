@@ -134,5 +134,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "Warehouse stock can go wrong while every request still reports success.",
+    "built": "A multi-tenant NestJS API with locking, idempotency keys and row-level tenant isolation.",
+    "result": "50 parallel updates give exactly one winner, checked on every CI run."
   }
 }

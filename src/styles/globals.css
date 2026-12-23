@@ -562,3 +562,20 @@
     font-size: 0.8125rem;
   }
 }
+
+/* Scroll reveal without JavaScript. Only position moves, never opacity, so
+   content is readable even if the timeline never advances. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    @keyframes reveal-rise {
+      from {
+        transform: translateY(32px);
+      }
+    }
+  }
+}

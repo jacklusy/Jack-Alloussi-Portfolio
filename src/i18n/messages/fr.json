@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteTitle": "Jack Alloussi — Ingénieur logiciel",
-    "siteDescription": "Ingénieur logiciel à Amman, en Jordanie. TypeScript, Node.js, NestJS, React, React Native. Ouvert à une relocalisation ; éligible à la carte bleue européenne. Diplôme en octobre 2026.",
+    "siteDescription": "Ingénieur logiciel à Amman : API, apps web et mobiles avec TypeScript, NestJS, React et React Native. Prêt à déménager ; éligible carte bleue UE.",
     "keywords": [
       "Jack Alloussi",
       "Jack Alloussi ingénieur logiciel",
@@ -18,7 +18,7 @@
       "badge": "Portfolio",
       "headline": "Ingénieur logiciel — TypeScript · NestJS · React · React Native",
       "location": "Amman, Jordanie · Éligible à la carte bleue européenne",
-      "graduation": "Diplôme en oct. 2026"
+      "graduation": "BSc Génie logiciel 2026"
     },
     "pages": {
       "about": {
@@ -37,16 +37,16 @@
         "title": "Projets",
         "description": "Études de cas techniques de Jack Alloussi — une API d’inventaire multi-tenant en NestJS, un client React Native offline-first, une boîte à outils PDF native au navigateur, une plateforme de notifications universitaire, et plus encore."
       },
-      "notFound": { "title": "Page introuvable" },
+      "notFound": {
+        "title": "Page introuvable"
+      },
       "projectNotFound": "Projet introuvable",
       "projectFallback": "Projet"
     }
   },
-
   "a11y": {
     "skipToContent": "Aller au contenu"
   },
-
   "nav": {
     "home": "Accueil",
     "about": "À propos",
@@ -60,7 +60,6 @@
     "closeMenu": "Fermer le menu",
     "shortName": "Jack A."
   },
-
   "actions": {
     "hireMe": "Me contacter",
     "hireMeAria": "Me contacter — aller à la page de contact",
@@ -74,19 +73,16 @@
     "copied": "Copié",
     "exploreAllProjects": "Voir tous les projets"
   },
-
   "theme": {
     "switchToLight": "Passer au mode clair",
     "switchToDark": "Passer au mode sombre",
     "toggle": "Changer le thème de couleurs"
   },
-
   "language": {
     "label": "Langue",
     "choose": "Choisir la langue",
     "current": "Langue actuelle : {language}"
   },
-
   "labels": {
     "present": "aujourd’hui",
     "expected": "prévu",
@@ -101,7 +97,6 @@
     "dateRangeExpected": "{start} — {end} ({expected})",
     "moreCount": "+{count}"
   },
-
   "categories": {
     "Backend": "Backend",
     "Architecture": "Architecture",
@@ -110,46 +105,52 @@
     "Mobile": "Mobile",
     "Full-stack": "Full stack"
   },
-
   "footer": {
-    "tagline": "{role} — Next.js, TypeScript, Tailwind.",
+    "tagline": "{role} · backend, web et mobile",
     "availability": "{status} · Éligible à la carte bleue européenne",
     "navigation": "Navigation",
     "connect": "Me retrouver",
     "rights": "© {year} {name}"
   },
-
-  "hero": {
-    "available": "Disponible pour une relocalisation",
-    "tagline": "Full stack à dominante backend — TypeScript, NestJS, React et React Native — pour livrer des systèmes web, API et mobiles à des clients américains, depuis Amman.",
-    "statusPanel": "Statut.panneau",
-    "statusAria": "Disponibilité et autorisation de travail",
-    "meta": {
-      "location": { "label": "Localisation", "value": "Amman, Jordanie" },
-      "availability": { "label": "Disponibilité", "value": "Prêt à déménager" },
-      "authorisation": { "label": "Autorisation", "value": "Éligible à la carte bleue européenne" },
-      "graduation": { "label": "Diplôme", "value": "Octobre 2026" }
-    },
-    "chips": {
-      "apps": "15+ apps mobiles publiées",
-      "locks": "50 écritures parallèles → 1 gagnante"
-    },
-    "proof": {
-      "years": "Années en production",
-      "apps": "Apps mobiles publiées",
-      "caseStudies": "Études de cas documentées",
-      "technologies": "Technologies mises en œuvre"
-    },
-    "scroll": "Défiler",
-    "scrollAria": "Défiler jusqu’à la section À propos"
-  },
-
-  "about": {
-    "eyebrow": "System.profil_01",
-    "title": "Des systèmes résilients dès la conception",
-    "description": "Livraison pour des clients sur de multiples stacks — avec une formation approfondie en Clean Architecture, DDD et SOLID.",
-    "portraitCaption": "Amman · Jordanie",
-    "relocation": "Relocalisation : {note}",
+  "aboutPage": {
+    "eyebrow": "À propos",
+    "title": "Bonjour, moi c’est Jack. Je construis des logiciels, puis je teste ce qui peut casser.",
+    "howIWork": "Ma façon de travailler",
+    "spokenLanguages": "Langues parlées : {languages}.",
+    "educationCertifications": "Formation et certifications",
+    "faqTitle": "Les questions des recruteurs",
+    "faq": [
+      {
+        "question": "Qui est Jack Alloussi ?",
+        "answer": "Un ingénieur logiciel basé à Amman, en Jordanie, qui travaille chez CSC Beyond sur le développement de logiciels sur mesure pour des clients américains, sur des plateformes web, API et mobiles. Full stack à dominante backend : TypeScript et NestJS, PHP et Laravel, React et Next.js sur le web, React Native sur mobile."
+      },
+      {
+        "question": "Sur quoi travaille Jack Alloussi ?",
+        "answer": "Sur des services backend en production en TypeScript et PHP reposant sur PostgreSQL et Redis, sur des frontends React et Next.js et sur des applications mobiles multiplateformes publiées sur l’Apple App Store et Google Play avec React Native CLI et Expo. Parmi ses projets personnels : une API d’inventaire multi-tenant construite autour de garanties de concurrence démontrables, un client React Native offline-first et une boîte à outils PDF native au navigateur."
+      },
+      {
+        "question": "Jack Alloussi est-il disponible pour une relocalisation en Allemagne ou dans l’UE ?",
+        "answer": "Oui. Ouvert à des postes backend ou full stack en Allemagne et dans le reste de l’UE, prêt à déménager et éligible à la carte bleue européenne."
+      },
+      {
+        "question": "Dans quelles technologies Jack Alloussi est-il spécialisé ?",
+        "answer": "TypeScript, Node.js et NestJS, Laravel, React et Next.js, React Native et Expo, PostgreSQL, Redis et Docker — appliqués avec Clean Architecture et Domain-Driven Design quand le problème justifie la cérémonie."
+      }
+    ],
+    "principles": [
+      {
+        "title": "Rendre la panne impossible, pas improbable",
+        "body": "La garantie vient des contraintes, des transactions et des tests, pas d’un commentaire."
+      },
+      {
+        "title": "De la rigueur là où elle paie",
+        "body": "Clean Architecture et DDD pour le domaine difficile, du code simple ailleurs."
+      },
+      {
+        "title": "Dire ce qui n’a pas marché",
+        "body": "Chaque étude de cas note le compromis retenu et ce que je changerais."
+      }
+    ],
     "moments": {
       "label": "Moments",
       "intro": "Orange Coding Academy — l’année intensive qui a façonné ma manière de livrer sous une vraie pression de delivery.",
@@ -161,102 +162,26 @@
       ]
     }
   },
-
-  "skills": {
-    "eyebrow": "System.stack_02",
-    "title": "Matrice technologique",
-    "description": "Comment je livre — regroupé par domaine d’intervention, pas par pourcentages de façade.",
-    "bands": {
-      "backend": "Backend et langages",
-      "clients": "Frontend et mobile",
-      "platform": "Données et infrastructure",
-      "practices": "Pratiques d’ingénierie"
-    }
-  },
-
-  "projectsPreview": {
-    "eyebrow": "System.projets_03",
-    "title": "Déploiements techniques",
-    "description": "Chaque projet est argumenté en problème, architecture, décisions et résultat — y compris ce qui n’a pas fonctionné. L’identité des clients reste confidentielle ; l’ingénierie, non.",
-    "mostUsed": "Les plus utilisées"
-  },
-
-  "experiencePreview": {
-    "eyebrow": "System.parcours_04",
-    "title": "Étapes du parcours",
-    "description": "Les dates correspondent au CV. Les travaux clients sont volontairement généralisés.",
-    "cta": "Parcours complet",
-    "alsoOn": "Voir aussi <link>À propos</link>."
-  },
-
-  "educationSection": {
-    "eyebrow": "System.formation_05",
-    "title": "Une formation solide",
-    "description": "Des diplômes formels qui comptent pour la reconnaissance du diplôme dans le cadre de la carte bleue européenne.",
-    "education": "Formation",
-    "certifications": "Certifications"
-  },
-
-  "contactSection": {
-    "eyebrow": "System.contact_06",
-    "title": "Construisons la suite",
-    "description": "Ouvert à des postes backend ou full stack en Allemagne et dans le reste de l’UE. L’e-mail est préférable — le formulaire est facultatif."
-  },
-
-  "aboutPage": {
-    "eyebrow": "System.profil",
-    "title": "Jack Alloussi — des systèmes de production, sur toutes les stacks",
-    "lead": "Ingénieur logiciel à Amman, en Jordanie. Full stack à dominante backend autour de TypeScript, NestJS, Laravel, React et React Native — avec {count} études de cas documentées sur l’architecture, les compromis et ce qui n’a pas fonctionné.",
-    "howIWork": "Ma façon de travailler",
-    "howIWorkBody": "Je privilégie des frontières claires, des contrats typés et des décisions réversibles. Ma formation approfondie en Clean Architecture, DDD et SOLID structure mes services NestJS et Laravel — sans cérémonie pour la cérémonie.",
-    "spokenLanguages": "Langues parlées : {languages}.",
-    "experienceTimeline": "Parcours professionnel",
-    "educationCertifications": "Formation et certifications",
-    "faqEyebrow": "System.faq",
-    "faqTitle": "Questions fréquentes",
-    "faq": [
-      {
-        "question": "Qui est Jack Alloussi ?",
-        "answer": "Un ingénieur logiciel basé à Amman, en Jordanie, qui travaille chez CSC Beyond sur le développement de logiciels sur mesure pour des clients américains, sur des plateformes web, API et mobiles. Full stack à dominante backend : TypeScript et NestJS, PHP et Laravel, React et Next.js sur le web, React Native sur mobile."
-      },
-      {
-        "question": "Sur quoi travaille Jack Alloussi ?",
-        "answer": "Sur des services backend en production en TypeScript et PHP reposant sur PostgreSQL et Redis, sur des frontends React et Next.js et sur des applications mobiles multiplateformes — plus de quinze publiées sur l’Apple App Store et Google Play avec React Native CLI et Expo. Parmi ses projets personnels : une API d’inventaire multi-tenant construite autour de garanties de concurrence démontrables, un client React Native offline-first et une boîte à outils PDF native au navigateur."
-      },
-      {
-        "question": "Jack Alloussi est-il disponible pour une relocalisation en Allemagne ou dans l’UE ?",
-        "answer": "Oui. Ouvert à des postes backend ou full stack en Allemagne et dans le reste de l’UE, disponible pour déménager à partir d’octobre 2026 après l’obtention du diplôme, et éligible à la carte bleue européenne."
-      },
-      {
-        "question": "Dans quelles technologies Jack Alloussi est-il spécialisé ?",
-        "answer": "TypeScript, Node.js et NestJS, Laravel, React et Next.js, React Native et Expo, PostgreSQL, Redis et Docker — appliqués avec Clean Architecture et Domain-Driven Design quand le problème justifie la cérémonie."
-      }
-    ]
-  },
-
   "experiencePage": {
-    "eyebrow": "System.parcours",
-    "title": "Étapes du parcours",
+    "eyebrow": "Expérience",
+    "title": "Expérience",
     "description": "Un historique sans trou, conforme au CV. Déployez un poste pour voir les réalisations et la stack. Les travaux clients sont volontairement généralisés."
   },
-
   "contactPage": {
-    "eyebrow": "System.contact",
-    "title": "Parlons d’un poste",
+    "eyebrow": "Contact",
+    "title": "Parlons-en",
     "description": "Vous préférez l’e-mail ? Utilisez l’adresse ci-dessous — le formulaire est facultatif.",
     "intro": "Ouvert à des postes backend ou full stack en Allemagne et dans le reste de l’UE. Basé à {location} ({timezone}).",
     "email": "E-mail",
     "phone": "Téléphone",
     "workAuthorisation": "Autorisation de travail"
   },
-
   "projectsPage": {
-    "eyebrow": "System.projets",
-    "title": "Études de cas techniques",
-    "description": "{count, plural, one {Un système} other {# systèmes}}, chacun argumenté en problème, architecture, décisions et résultat — y compris ce qui n’a pas fonctionné. L’identité des clients reste confidentielle ; l’ingénierie, non.",
+    "eyebrow": "Projets",
+    "title": "Études de cas",
+    "description": "{count, plural, one {Un projet} other {# projets}}. Pour chacun : le problème, les décisions et ce que je changerais. Les clients restent confidentiels.",
     "empty": "Aucun projet ne correspond à ce filtre. Réinitialisez-le pour tout voir."
   },
-
   "projectsFilter": {
     "searchLabel": "Rechercher un projet par nom",
     "searchPlaceholder": "Rechercher un projet par nom…",
@@ -266,13 +191,11 @@
     "stack": "Stack",
     "all": "Tous"
   },
-
   "projectCard": {
     "caseStudy": "Étude de cas",
     "liveSite": "Site en ligne de {title}",
     "repository": "Dépôt de {title}"
   },
-
   "projectPage": {
     "breadcrumb": "Fil d’Ariane",
     "adjacent": "Projets voisins",
@@ -314,7 +237,6 @@
     "summaryOnly": "Projet en résumé — l’étude de cas complète viendra quand des détails publiables seront disponibles.",
     "interface": "Interface"
   },
-
   "contactForm": {
     "name": "Nom",
     "namePlaceholder": "Votre nom",
@@ -352,27 +274,82 @@
       "network": "Erreur réseau. Écrivez plutôt à {email}."
     }
   },
-
   "errorPage": {
     "eyebrow": "Erreur",
     "title": "Une erreur s’est produite",
     "description": "La page n’a pas pu s’afficher. Vous pouvez réessayer ou rejoindre une page qui fonctionne."
   },
-
   "notFoundPage": {
     "eyebrow": "404",
     "title": "Cette page n’existe pas",
     "description": "La page a peut-être été déplacée. Essayez les projets, l’expérience ou le contact."
   },
-
-  "rail": {
-    "label": "Sections de la page",
-    "hero": "Introduction",
-    "about": "À propos",
-    "skills": "Compétences",
-    "projects": "Projets",
-    "experience": "Expérience",
-    "education": "Formation",
-    "contact": "Contact"
+  "home": {
+    "available": "Ouvert à la relocalisation · Éligible à la carte bleue européenne",
+    "headline": "Des backends qui restent justes. Des apps que l’on peut installer.",
+    "lead": "Je développe des API, des applications web et mobiles en TypeScript et PHP pour des clients américains, depuis Amman.",
+    "seeWork": "Voir mes projets",
+    "getInTouch": "Me contacter",
+    "facts": [
+      {
+        "value": "2 ans et plus",
+        "label": "à temps plein en production"
+      },
+      {
+        "value": "App Store & Play",
+        "label": "applications mobiles publiées"
+      },
+      {
+        "value": "BSc 2026",
+        "label": "Génie logiciel"
+      }
+    ],
+    "work": {
+      "title": "Projets choisis",
+      "lead": "Quatre systèmes : le problème, ce que j’ai construit et ce que cela a donné.",
+      "all": "Les {count} projets",
+      "problem": "Problème",
+      "built": "Ma réalisation",
+      "result": "Résultat",
+      "caseStudy": "Lire l’étude de cas"
+    },
+    "strengths": {
+      "title": "Mes points forts",
+      "proof": "À voir dans",
+      "items": [
+        {
+          "title": "Backend et API",
+          "body": "Des services sur PostgreSQL, MySQL et Redis, où la concurrence et l’isolation des clients sont testées, pas espérées."
+        },
+        {
+          "title": "Applications mobiles",
+          "body": "Des apps React Native et Expo, jusqu’à la signature et la soumission sur l’App Store et Google Play."
+        },
+        {
+          "title": "Web et livraison",
+          "body": "Des interfaces React et Next.js, livrées avec Docker et CI/CD dans le cloud."
+        }
+      ]
+    },
+    "path": {
+      "title": "Mon parcours",
+      "cta": "Toute l’expérience"
+    },
+    "about": {
+      "title": "La personne derrière le code",
+      "body": "Ce qui m’attire, ce sont les pannes silencieuses : deux personnes modifient le même stock, une nouvelle tentative s’exécute deux fois, un client voit les données d’un autre. Je préfère écrire le test qui prouve que cela ne peut pas arriver.",
+      "cta": "En savoir plus"
+    },
+    "contact": {
+      "title": "Vous recrutez, ou avez un projet ?",
+      "body": "Je cherche un poste backend ou full stack en Allemagne ou ailleurs dans l’UE, et je discute volontiers de missions client."
+    },
+    "photos": {
+      "hero": "Portrait de Jack Alloussi en costume sombre",
+      "about": "Jack Alloussi les bras croisés",
+      "story": "Jack Alloussi appuyé sur une chaise en bois",
+      "graduation": "Jack Alloussi en toge et mortier, tenant son diplôme",
+      "contact": "Jack Alloussi souriant, la main sur sa veste"
+    }
   }
 }

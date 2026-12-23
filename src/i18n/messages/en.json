@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteTitle": "Jack Alloussi — Software Engineer",
-    "siteDescription": "Software engineer in Amman, Jordan. TypeScript, Node.js, NestJS, React, React Native. Open to relocation; EU Blue Card eligible. Graduating October 2026.",
+    "siteDescription": "Software engineer in Amman building APIs, web and mobile apps with TypeScript, NestJS, React and React Native. Open to relocation; EU Blue Card eligible.",
     "keywords": [
       "Jack Alloussi",
       "Jack Alloussi software engineer",
@@ -18,7 +18,7 @@
       "badge": "Portfolio",
       "headline": "Software Engineer — TypeScript · NestJS · React · React Native",
       "location": "Amman, Jordan · EU Blue Card eligible",
-      "graduation": "Graduating Oct 2026"
+      "graduation": "BSc Software Engineering 2026"
     },
     "pages": {
       "about": {
@@ -106,54 +106,51 @@
     "Full-stack": "Full-stack"
   },
   "footer": {
-    "tagline": "{role} — Next.js, TypeScript, Tailwind.",
+    "tagline": "{role} · backend, web and mobile",
     "availability": "{status} · EU Blue Card eligible",
     "navigation": "Navigation",
     "connect": "Connect",
     "rights": "© {year} {name}"
   },
-  "hero": {
-    "available": "Available for relocation",
-    "tagline": "Backend-leaning full stack — TypeScript, NestJS, React, and React Native — shipping web, API, and mobile systems for United States clients from Amman.",
-    "statusPanel": "Status.panel",
-    "statusAria": "Availability and work authorisation",
-    "meta": {
-      "location": {
-        "label": "Location",
-        "value": "Amman, Jordan"
+  "aboutPage": {
+    "eyebrow": "About",
+    "title": "Hi, I’m Jack. I build software, then test the parts that can break.",
+    "howIWork": "How I work",
+    "spokenLanguages": "Spoken languages: {languages}.",
+    "educationCertifications": "Education & certifications",
+    "faqTitle": "Questions recruiters ask",
+    "faq": [
+      {
+        "question": "Who is Jack Alloussi?",
+        "answer": "A software engineer based in Amman, Jordan, working as a Software Engineer at CSC Beyond on custom software delivery for United States clients across web, API, and mobile platforms. Backend-leaning full stack: TypeScript and NestJS, PHP and Laravel, React and Next.js on the web, and React Native on mobile."
       },
-      "availability": {
-        "label": "Availability",
-        "value": "Open to relocate"
+      {
+        "question": "What does Jack Alloussi work on?",
+        "answer": "Production backend services in TypeScript and PHP backed by PostgreSQL and Redis, React and Next.js frontends, and cross-platform mobile applications released to the Apple App Store and Google Play using React Native CLI and Expo. Personal work includes a multi-tenant inventory API built around provable concurrency guarantees, an offline-first React Native client, and a browser-native PDF toolkit."
       },
-      "authorisation": {
-        "label": "Authorisation",
-        "value": "EU Blue Card eligible"
+      {
+        "question": "Is Jack Alloussi available for relocation to Germany or the EU?",
+        "answer": "Yes. Open to backend or full-stack roles in Germany and the wider EU, ready to relocate, and EU Blue Card eligible."
       },
-      "graduation": {
-        "label": "Graduation",
-        "value": "October 2026"
+      {
+        "question": "What technologies does Jack Alloussi specialise in?",
+        "answer": "TypeScript, Node.js and NestJS, Laravel, React and Next.js, React Native and Expo, PostgreSQL, Redis, and Docker — applied with Clean Architecture and Domain-Driven Design where the problem justifies the ceremony."
       }
-    },
-    "scroll": "Scroll",
-    "scrollAria": "Scroll to the about section",
-    "chips": {
-      "apps": "15+ mobile apps released",
-      "locks": "50 parallel writes → 1 winner"
-    },
-    "proof": {
-      "years": "Years in production",
-      "apps": "Mobile apps released",
-      "caseStudies": "Documented case studies",
-      "technologies": "Technologies shipped"
-    }
-  },
-  "about": {
-    "eyebrow": "System.about_01",
-    "title": "Resilient systems by design",
-    "description": "Client delivery across stacks — with formal Clean Architecture, DDD, and SOLID training.",
-    "portraitCaption": "Amman · Jordan",
-    "relocation": "Relocation: {note}",
+    ],
+    "principles": [
+      {
+        "title": "Make failure impossible, not unlikely",
+        "body": "Constraints, transactions and tests carry the guarantee, not a comment in the code."
+      },
+      {
+        "title": "Ceremony only where it pays",
+        "body": "Clean Architecture and DDD for the hard domain, plain code everywhere else."
+      },
+      {
+        "title": "Say what did not work",
+        "body": "Every case study records the tradeoff taken and what I would change."
+      }
+    ],
     "moments": {
       "label": "Moments",
       "intro": "Orange Coding Academy — the intensive year that shaped how I ship under real delivery pressure.",
@@ -165,80 +162,14 @@
       ]
     }
   },
-  "skills": {
-    "eyebrow": "System.stack_02",
-    "title": "Core technology matrix",
-    "description": "How I ship — grouped by surface area, not vanity percentages.",
-    "bands": {
-      "backend": "Backend & languages",
-      "clients": "Frontend & mobile",
-      "platform": "Data & infrastructure",
-      "practices": "Engineering practices"
-    }
-  },
-  "projectsPreview": {
-    "eyebrow": "System.work_03",
-    "title": "Technical deployments",
-    "description": "Each one argued in problem, architecture, decisions, and outcome — including what did not work. Client identities stay confidential; the engineering does not.",
-    "mostUsed": "Most used"
-  },
-  "experiencePreview": {
-    "eyebrow": "System.timeline_04",
-    "title": "Experience nodes",
-    "description": "Dates match the CV. Client work is generalised on purpose.",
-    "cta": "Full experience timeline",
-    "alsoOn": "Also on <link>About</link>."
-  },
-  "educationSection": {
-    "eyebrow": "System.credentials_05",
-    "title": "Architectural education",
-    "description": "Formal credentials that matter for EU Blue Card degree recognition.",
-    "education": "Education",
-    "certifications": "Certifications"
-  },
-  "contactSection": {
-    "eyebrow": "System.contact_06",
-    "title": "Let’s build what’s next",
-    "description": "Open to backend or full-stack roles in Germany and the wider EU. Prefer email — forms are optional."
-  },
-  "aboutPage": {
-    "eyebrow": "System.about",
-    "title": "Jack Alloussi — building production systems across stacks",
-    "lead": "Software engineer in Amman, Jordan. Backend-leaning full stack across TypeScript, NestJS, Laravel, React, and React Native — with {count} documented case studies covering the architecture, the tradeoffs, and the parts that did not work.",
-    "howIWork": "How I work",
-    "howIWorkBody": "I favour clear boundaries, typed contracts, and reversible decisions. Formal training in Clean Architecture, DDD, and SOLID shapes how I structure NestJS and Laravel services — without ceremony for its own sake.",
-    "spokenLanguages": "Spoken languages: {languages}.",
-    "experienceTimeline": "Experience timeline",
-    "educationCertifications": "Education & certifications",
-    "faqEyebrow": "System.faq",
-    "faqTitle": "Frequently asked",
-    "faq": [
-      {
-        "question": "Who is Jack Alloussi?",
-        "answer": "A software engineer based in Amman, Jordan, working as a Software Engineer at CSC Beyond on custom software delivery for United States clients across web, API, and mobile platforms. Backend-leaning full stack: TypeScript and NestJS, PHP and Laravel, React and Next.js on the web, and React Native on mobile."
-      },
-      {
-        "question": "What does Jack Alloussi work on?",
-        "answer": "Production backend services in TypeScript and PHP backed by PostgreSQL and Redis, React and Next.js frontends, and cross-platform mobile applications — more than fifteen released to the Apple App Store and Google Play using React Native CLI and Expo. Personal work includes a multi-tenant inventory API built around provable concurrency guarantees, an offline-first React Native client, and a browser-native PDF toolkit."
-      },
-      {
-        "question": "Is Jack Alloussi available for relocation to Germany or the EU?",
-        "answer": "Yes. Open to backend or full-stack roles in Germany and the wider EU, available to relocate from October 2026 after graduation, and EU Blue Card eligible."
-      },
-      {
-        "question": "What technologies does Jack Alloussi specialise in?",
-        "answer": "TypeScript, Node.js and NestJS, Laravel, React and Next.js, React Native and Expo, PostgreSQL, Redis, and Docker — applied with Clean Architecture and Domain-Driven Design where the problem justifies the ceremony."
-      }
-    ]
-  },
   "experiencePage": {
-    "eyebrow": "System.timeline",
-    "title": "Experience nodes",
+    "eyebrow": "Experience",
+    "title": "Experience",
     "description": "Gapless history matching the CV. Expand a role for achievements and stack. Client work is generalised on purpose."
   },
   "contactPage": {
-    "eyebrow": "System.contact",
-    "title": "Let’s talk about a role",
+    "eyebrow": "Contact",
+    "title": "Let’s talk",
     "description": "Prefer email? Use the address below — the form is optional.",
     "intro": "Open to backend or full-stack roles in Germany and the wider EU. Based in {location} ({timezone}).",
     "email": "Email",
@@ -246,9 +177,9 @@
     "workAuthorisation": "Work authorisation"
   },
   "projectsPage": {
-    "eyebrow": "System.resources_04",
-    "title": "Engineering case studies",
-    "description": "{count, plural, one {One system} other {# systems}}, each argued in problem, architecture, decisions, and outcome — including the parts that did not work. Client identities stay confidential; the engineering does not.",
+    "eyebrow": "Projects",
+    "title": "Case studies",
+    "description": "{count, plural, one {One project} other {# projects}}. Each one covers the problem, the decisions and what I would change. Client names stay private.",
     "empty": "No projects match that filter. Clear it to see everything."
   },
   "projectsFilter": {
@@ -353,14 +284,72 @@
     "title": "This route does not exist",
     "description": "The page may have moved. Try projects, experience, or contact."
   },
-  "rail": {
-    "label": "Page sections",
-    "hero": "Intro",
-    "about": "About",
-    "skills": "Skills",
-    "projects": "Projects",
-    "experience": "Experience",
-    "education": "Education",
-    "contact": "Contact"
+  "home": {
+    "available": "Open to relocation · EU Blue Card eligible",
+    "headline": "Backends that stay correct. Apps people can install.",
+    "lead": "I build APIs, web apps and mobile apps in TypeScript and PHP, for United States clients, from Amman.",
+    "seeWork": "See my work",
+    "getInTouch": "Get in touch",
+    "facts": [
+      {
+        "value": "2+ years",
+        "label": "full-time in production"
+      },
+      {
+        "value": "App Store & Play",
+        "label": "mobile apps released"
+      },
+      {
+        "value": "BSc 2026",
+        "label": "Software Engineering"
+      }
+    ],
+    "work": {
+      "title": "Selected work",
+      "lead": "Four systems: the problem, what I built, and what came of it.",
+      "all": "All {count} projects",
+      "problem": "Problem",
+      "built": "What I built",
+      "result": "Result",
+      "caseStudy": "Read the case study"
+    },
+    "strengths": {
+      "title": "What I do best",
+      "proof": "See it in",
+      "items": [
+        {
+          "title": "Backend & APIs",
+          "body": "Services on PostgreSQL, MySQL and Redis, where concurrency and tenant isolation are tested rather than hoped for."
+        },
+        {
+          "title": "Mobile apps",
+          "body": "React Native and Expo apps, taken through signing and submission to the App Store and Google Play."
+        },
+        {
+          "title": "Web & delivery",
+          "body": "React and Next.js front ends, shipped with Docker and CI/CD to cloud hosting."
+        }
+      ]
+    },
+    "path": {
+      "title": "Where I have worked",
+      "cta": "Full experience"
+    },
+    "about": {
+      "title": "The person behind the code",
+      "body": "I am drawn to the parts of software that fail quietly: two people changing the same stock count, a retry that runs twice, one customer seeing another’s data. I would rather write the test that proves it cannot happen.",
+      "cta": "More about me"
+    },
+    "contact": {
+      "title": "Hiring, or have a project?",
+      "body": "I am looking for a backend or full-stack role in Germany or elsewhere in the EU, and I am glad to talk about client work too."
+    },
+    "photos": {
+      "hero": "Portrait of Jack Alloussi in a dark suit",
+      "about": "Jack Alloussi with arms crossed",
+      "story": "Jack Alloussi leaning on a wooden chair",
+      "graduation": "Jack Alloussi in graduation gown and cap, holding his degree folder",
+      "contact": "Jack Alloussi smiling, hand on his jacket"
+    }
   }
 }

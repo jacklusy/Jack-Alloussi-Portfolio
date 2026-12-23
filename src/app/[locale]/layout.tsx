@@ -5,9 +5,6 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { FloatingHireButton } from '@/components/layout/FloatingHireButton';
-import { AmbientBackdrop } from '@/components/layout/AmbientBackdrop';
-import { ScrollDrivenPath } from '@/components/motion/ScrollDrivenPath';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { siteConfig } from '@/config/site';
 import { getContent } from '@/content';
@@ -120,7 +117,6 @@ const CLIENT_NAMESPACES = [
   'projectsFilter',
   'contactForm',
   'errorPage',
-  'rail',
 ] as const;
 
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
@@ -173,13 +169,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
               external,
             }))}
           />
-          <ScrollDrivenPath />
           <main id="main-content" className="relative z-[2] flex-1 overflow-x-clip">
-            <AmbientBackdrop variant="page" />
             <div className="relative z-10">{children}</div>
           </main>
           <Footer locale={locale} />
-          <FloatingHireButton />
         </NextIntlClientProvider>
         <script
           type="application/ld+json"

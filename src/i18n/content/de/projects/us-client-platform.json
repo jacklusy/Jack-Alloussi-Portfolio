@@ -1,13 +1,13 @@
 {
   "title": "Multi-Stack-Delivery-Plattform für Kunden",
-  "summary": "Produktive Web-, API- und Mobile-Auslieferung für Kunden in den USA — NestJS, Laravel, React Native und CI/CD über mehrere Cloud-Ziele, darunter 15+ in den App Stores veröffentlichte Mobile-Apps.",
+  "summary": "Produktive Web-, API- und Mobile-Auslieferung für Kunden in den USA — NestJS, Laravel, React Native und CI/CD über mehrere Cloud-Ziele, darunter React-Native-Apps in beiden App Stores.",
   "description": "Laufende Vollzeitarbeit an Entwurf und Betrieb von Backend-Diensten, React- und Next.js-Frontends sowie React-Native-Apps für Kunden mit Sitz in den USA. Kundenidentitäten und proprietäre Details sind vertraulich; diese Fallstudie beschreibt Architektur, Entscheidungen und meinen eigenen Beitrag in verallgemeinerter Form.",
   "role": "Software Engineer",
   "timeframe": "2024 – heute",
   "metrics": [
     {
-      "label": "Veröffentlichte Mobile-Apps",
-      "value": "15+"
+      "label": "Mobile-Releases",
+      "value": "App Store · Play"
     },
     {
       "label": "Cloud-Ziele",
@@ -52,9 +52,14 @@
     ],
     "outcomes": [
       "Backend-Dienste und Frontends für Kunden in den Vereinigten Staaten über mehrere Anwendungen hinweg im Produktivbetrieb gepflegt.",
-      "Mehr als fünfzehn plattformübergreifende Mobile-Apps mit React Native CLI und Expo gebaut und veröffentlicht, einschließlich Provisioning, Signierung und Store-Einreichung.",
+      "Plattformübergreifende Mobile-Apps mit React Native CLI und Expo gebaut und veröffentlicht, einschließlich Provisioning, Signierung und Store-Einreichung.",
       "Anwendungen laufen auf GCP, DigitalOcean, Vercel, Railway und Render mit wiederholbarem CI/CD."
     ],
     "retrospective": "Ich würde früher in gemeinsame Observability-Konventionen investieren (strukturierte Logs, Correlation-IDs und Health-Probes) über jeden Stack hinweg, den wir anfassen, damit Betriebserfahrungen schneller zwischen NestJS- und Laravel-Diensten übertragbar werden. Außerdem würde ich stärker auf ein einziges dokumentiertes Deployment-Playbook pro Umgebungsklasse drängen, statt Sonderfälle je Host immer wieder neu zu entdecken."
+  },
+  "highlight": {
+    "problem": "US-Kunden brauchten neue Funktionen in laufenden Produkten auf mehreren Stacks.",
+    "built": "Backend-Services, Web-Frontends und React-Native-Apps, von der API bis zur Store-Einreichung.",
+    "result": "Software produktiv auf fünf Cloud-Plattformen, Releases im Zweiwochentakt."
   }
 }

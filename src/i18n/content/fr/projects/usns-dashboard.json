@@ -141,5 +141,10 @@
         ]
       }
     ]
+  },
+  "highlight": {
+    "problem": "La direction d’une université avait besoin d’un outil sûr pour sa communication quotidienne.",
+    "built": "Une console Next.js dont les écrans suivent les mêmes permissions que le backend.",
+    "result": "44 routes protégées réparties sur neuf domaines."
   }
 }
