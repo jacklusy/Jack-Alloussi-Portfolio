@@ -1,0 +1,48 @@
+{
+  "title": "Raddad — assistant de support client",
+  "summary": "Un assistant qui répond à partir des documents de l’entreprise, cite la source et passe la main à une personne en cas de doute, en arabe et en anglais. Projet personnel avec données fictives.",
+  "seoDescription": "Projet personnel : un assistant de support qui répond à partir de vos documents, cite la source et passe la main à une personne.",
+  "description": "Raddad répond via un widget de site web ; le canal WhatsApp fonctionne sur un simulateur. Il montre la source de chaque réponse, s’abstient quand les documents ne la soutiennent pas et transmet la conversation avec son historique. Projet personnel avec une boutique de démonstration fictive.",
+  "role": "Développeur Full Stack",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "La boîte de réception de l’équipe dans Raddad, en arabe : une question de livraison, la réponse de l’assistant et la liste des conversations. Les données sont fictives."
+  },
+  "caseStudy": {
+    "context": "Les petites entreprises répondent sans cesse aux mêmes questions sur la livraison, les retours et les horaires.",
+    "problem": "Un assistant qui devine est pire que rien : une réponse fausse et assurée arrive directement chez le client.",
+    "approach": "Répondre uniquement à partir des documents, montrer le passage utilisé, s’abstenir quand l’appui est faible et laisser une personne reprendre la conversation.",
+    "architecture": {
+      "altText": "Une application web Next.js et une API NestJS sur PostgreSQL avec pgvector, et Redis pour les files et les limites de débit. Les fournisseurs de modèles sont derrière des interfaces ; un mode hors ligne n’exige aucun service payant."
+    },
+    "decisions": [
+      {
+        "decision": "L’abstention fait partie du système",
+        "alternatives": "Demander au modèle, dans son prompt, de ne pas deviner",
+        "reasoning": "Une réponse n’est envoyée qu’après des contrôles dans le code.",
+        "tradeoff": "Certaines questions solubles sont refusées."
+      },
+      {
+        "decision": "Interroger régulièrement pour les nouveaux messages",
+        "alternatives": "Garder une connexion ouverte par visiteur",
+        "reasoning": "Simple et suffisant pour une petite équipe.",
+        "tradeoff": "Les messages apparaissent quelques secondes plus tard."
+      }
+    ],
+    "challenges": [
+      "Extraire un texte arabe lisible des fichiers PDF.",
+      "Garantir une seule réponse par message, même après une erreur ou un redémarrage."
+    ],
+    "outcomes": [
+      "Des réponses sourcées, et l’abstention quand les documents ne suffisent pas.",
+      "Une boîte d’équipe avec reprise, notes internes et questions sans réponse.",
+      "Un widget de site et une interface en arabe et en anglais."
+    ],
+    "retrospective": "La démo fonctionne en mode hors ligne, qui compare les mots et non le sens et cite des phrases des documents. Les connecteurs de modèles de langage et WhatsApp n’ont pas été exécutés avec de vrais fournisseurs : la qualité de leurs réponses n’est pas mesurée."
+  },
+  "highlight": {
+    "problem": "Les équipes retapent les mêmes réponses, et les robots qui devinent trompent.",
+    "built": "Des réponses tirées de vos documents, sourcées, avec relais humain.",
+    "result": "Une démo en ligne en arabe et en anglais, avec des données fictives."
+  }
+}

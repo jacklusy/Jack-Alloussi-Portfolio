@@ -1,0 +1,48 @@
+{
+  "title": "Rawaq — Mandantenportal für Büros",
+  "summary": "Ein Portal, in dem Büros für Buchhaltung, Recht und Beratung mit ihren Kunden Projekte, Dokumente, Angebote und Rechnungen verfolgen, auf Arabisch und Englisch. Privates Projekt mit erfundenen Daten.",
+  "seoDescription": "Privates Projekt: ein Kundenportal für Büros mit Projekten, Dokumenten, Angeboten und Rechnungen, auf Arabisch und Englisch.",
+  "description": "Jedes Büro erhält einen eigenen Arbeitsbereich. Kunden verfolgen Projekte, senden angeforderte Dokumente, geben Angebote frei und sehen offene Beträge und den Zahlungsweg. Ein privates Projekt mit fiktiven Daten.",
+  "role": "Full-Stack-Entwickler",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "Drei Telefonansichten des Rawaq-Portals auf Arabisch: ein Kundendatensatz, eine Dokumentfreigabe und ein Projekt mit Aufgaben. Die Daten sind erfunden."
+  },
+  "caseStudy": {
+    "context": "Büros für Buchhaltung, Recht oder Beratung tauschen mit jedem Kunden Dateien, Freigaben und Zahlungshinweise aus, meist per E-Mail und Chat.",
+    "problem": "Für beide Seiten ist schwer zu sehen, was noch fehlt, wer was freigegeben hat und was bezahlt ist.",
+    "approach": "Projekte, Dateien, Angebote und Rechnungen je Kunde an einem Ort, dem Kunden nur das Seine zeigen und jedes Büro von den anderen trennen.",
+    "architecture": {
+      "altText": "Eine Next.js-Webanwendung und eine NestJS-API über PostgreSQL. Die Webanwendung leitet an die API weiter; jedes Büro ist ein Mandant, getrennt durch Abfragefilter und Row-Level Security."
+    },
+    "decisions": [
+      {
+        "decision": "Mandanten doppelt trennen",
+        "alternatives": "Nur auf Abfragefilter der Anwendung setzen",
+        "reasoning": "Ein Fehler in einer Schicht legt keine fremden Daten offen.",
+        "tradeoff": "Die Regeln stehen an zwei Stellen und brauchen jeweils eigene Tests."
+      },
+      {
+        "decision": "Serverseitige Sitzungen im HttpOnly-Cookie",
+        "alternatives": "Eigenständige Token im Browser",
+        "reasoning": "Sitzungen lassen sich sofort widerrufen, Skripte lesen nichts Sensibles.",
+        "tradeoff": "Jede Anfrage braucht eine Sitzungsabfrage."
+      }
+    ],
+    "challenges": [
+      "Verhindern, dass ein Datensatz auf Daten eines anderen Arbeitsbereichs verweist.",
+      "Beträge als Ganzzahlen führen, auch bei Währungen mit drei Nachkommastellen."
+    ],
+    "outcomes": [
+      "Projekte, Dokumentanforderungen, Angebote mit Freigabe und Rechnungen an einem Ort.",
+      "Vier Rollen, damit Team und Kunden nur das Nötige sehen.",
+      "Eine Oberfläche auf Arabisch und Englisch für Telefon und Computer."
+    ],
+    "retrospective": "Die Adapter für Abrechnung, E-Mail und Dateispeicher sind nicht gegen echte Anbieter geprüft, und das kostenlose Demo-Hosting behält keine hochgeladenen Dateien. Das ist vor einem echten Einsatz noch zu erledigen."
+  },
+  "highlight": {
+    "problem": "Dateien, Freigaben und Zahlungen verteilen sich auf E-Mail und Chat.",
+    "built": "Ein Arbeitsbereich je Büro mit einem einfachen Portal für jeden Kunden.",
+    "result": "Eine Live-Demo auf Arabisch und Englisch mit erfundenen Daten."
+  }
+}

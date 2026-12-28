@@ -1,0 +1,48 @@
+{
+  "title": "Hayyak — Terminbuchung mit WhatsApp-Erinnerungen",
+  "summary": "Online-Buchung für Salons und Praxen mit Anzahlung, WhatsApp-Erinnerungen und einem gemeinsamen Kalender, auf Arabisch und Englisch. Ein privates Projekt; die Live-Demo nutzt erfundene Daten.",
+  "seoDescription": "Privates Projekt: Online-Buchung und WhatsApp-Erinnerungen für Salons und Praxen, auf Arabisch und Englisch. Live-Demo mit erfundenen Daten.",
+  "description": "Kundinnen und Kunden buchen über einen Link, leisten auf Wunsch des Betriebs eine Anzahlung und bestätigen, verschieben oder stornieren ohne Anruf. Das Team arbeitet mit einem Kalender. Es ist ein privates Projekt; alle Betriebe, Personen und Buchungen der Demo sind erfunden.",
+  "role": "Full-Stack-Entwickler",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "Der Teamkalender von Hayyak auf Arabisch mit den Buchungen eines Tages in Spalten für drei Mitarbeiterinnen. Die Daten sind erfunden."
+  },
+  "caseStudy": {
+    "context": "Salons und Praxen nehmen Termine oft per Telefon und Chat an und tragen sie in ein Buch ein. Hayyak untersucht, wie ein Buchungssystem dafür auf Arabisch und Englisch aussehen kann.",
+    "problem": "Zwei Personen wollen dieselbe Zeit, Termine werden vergessen, und jede Änderung kostet einen weiteren Anruf.",
+    "approach": "Eine öffentliche Buchungsseite je Betrieb, eine Datenbank, die überlappende Termine ablehnt, und Erinnerungen, die in derselben Transaktion wie die Buchung gespeichert werden.",
+    "architecture": {
+      "altText": "Eine Next.js-Webanwendung und eine NestJS-API über PostgreSQL; die Verfügbarkeitsregeln liegen in einem gemeinsamen Paket, WhatsApp und Zahlungen hinter Schnittstellen mit lokalen Simulatoren."
+    },
+    "decisions": [
+      {
+        "decision": "Doppelbuchungen verhindert die Datenbank",
+        "alternatives": "Freie Zeiten nur im Anwendungscode prüfen",
+        "reasoning": "Eine Exclusion Constraint gilt auch bei gleichzeitigen Anfragen.",
+        "tradeoff": "Die Constraint ist reines SQL, das das ORM nicht abbildet; Migrationen brauchen Sorgfalt."
+      },
+      {
+        "decision": "Ausgehende Nachrichten in einer Outbox-Tabelle",
+        "alternatives": "Ein eigener Queue-Server",
+        "reasoning": "Die Nachricht wird mit der Buchung gespeichert und geht bei einem Absturz nicht verloren.",
+        "tradeoff": "Die Job-Schleife läuft in einem einzigen API-Prozess."
+      }
+    ],
+    "challenges": [
+      "Zeiten, Zeitzonen und Währungen mit drei Nachkommastellen korrekt behandeln.",
+      "Eine abgelaufene Reservierung muss den Termin freigeben, ohne einen bezahlten zu lösen."
+    ],
+    "outcomes": [
+      "Eine öffentliche Buchungsseite je Betrieb, auf Arabisch und Englisch.",
+      "Tages- und Wochenkalender, Empfangsansicht, Kundenhistorie und Berichte.",
+      "Eine Live-Demo ohne echte Kunden und ohne echte Zahlungen."
+    ],
+    "retrospective": "Die Adapter für WhatsApp und Zahlungen folgen der Dokumentation der Anbieter, liefen aber nie gegen die echten Dienste; die Demo nutzt Simulatoren. Vor einem echten Einsatz muss ein Anbieter angebunden und geprüft werden."
+  },
+  "highlight": {
+    "problem": "Per Telefon und Chat angenommene Termine werden leicht doppelt vergeben oder vergessen.",
+    "built": "Buchungsseiten, gemeinsamer Kalender, Anzahlungen und WhatsApp-Erinnerungen.",
+    "result": "Eine Live-Demo auf Arabisch und Englisch mit erfundenen Daten."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Rawaq — portail client pour cabinets",
+  "summary": "Un portail où cabinets comptables, juridiques et de conseil suivent avec leurs clients projets, documents, devis et factures, en arabe et en anglais. Projet personnel avec données fictives.",
+  "seoDescription": "Projet personnel : un portail client pour cabinets réunissant projets, documents, devis et factures, en arabe et en anglais.",
+  "description": "Chaque cabinet dispose de son espace. Les clients suivent les projets, envoient les documents demandés, approuvent les devis et voient ce qu’ils doivent et comment payer. Projet personnel construit avec des données fictives.",
+  "role": "Développeur Full Stack",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "Trois écrans mobiles du portail Rawaq en arabe : une fiche client, une approbation de document et un projet avec ses tâches. Les données sont fictives."
+  },
+  "caseStudy": {
+    "context": "Les cabinets échangent avec chaque client des fichiers, des accords et des informations de paiement, le plus souvent par e-mail et messagerie.",
+    "problem": "Il est difficile de voir ce qui manque, qui a approuvé quoi et ce qui a été payé.",
+    "approach": "Réunir projets, fichiers, devis et factures de chaque client, ne montrer au client que ce qui le concerne et isoler chaque cabinet.",
+    "architecture": {
+      "altText": "Une application web Next.js et une API NestJS sur PostgreSQL. L’application relaie l’API ; chaque cabinet est un locataire isolé par des filtres de requête et la sécurité au niveau des lignes."
+    },
+    "decisions": [
+      {
+        "decision": "Isoler les cabinets deux fois",
+        "alternatives": "Se fier aux seuls filtres de l’application",
+        "reasoning": "Une erreur dans une couche n’expose pas les données d’un autre cabinet.",
+        "tradeoff": "Les règles existent à deux endroits, chacun avec ses tests."
+      },
+      {
+        "decision": "Sessions côté serveur dans un cookie HttpOnly",
+        "alternatives": "Des jetons autonomes stockés dans le navigateur",
+        "reasoning": "Une session se révoque immédiatement et aucun script ne lit de donnée sensible.",
+        "tradeoff": "Chaque requête exige une lecture de session."
+      }
+    ],
+    "challenges": [
+      "Empêcher un enregistrement de pointer vers un autre espace de travail.",
+      "Gérer les montants en entiers, y compris pour les devises à trois décimales."
+    ],
+    "outcomes": [
+      "Projets, demandes de documents, devis avec accord et factures au même endroit.",
+      "Quatre rôles, pour que chacun ne voie que le nécessaire.",
+      "Une interface en arabe et en anglais sur téléphone et ordinateur."
+    ],
+    "retrospective": "Les connecteurs de facturation, d’e-mail et de stockage n’ont pas été vérifiés avec de vrais fournisseurs, et l’hébergement gratuit de la démo ne conserve pas les fichiers envoyés. C’est ce qu’il reste à faire avant un usage réel."
+  },
+  "highlight": {
+    "problem": "Fichiers, accords et paiements se dispersent entre e-mail et messagerie.",
+    "built": "Un espace par cabinet avec un portail simple pour chaque client.",
+    "result": "Une démo en ligne en arabe et en anglais, avec des données fictives."
+  }
+}

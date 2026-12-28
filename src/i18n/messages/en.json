@@ -325,7 +325,7 @@
     ],
     "work": {
       "title": "Selected work",
-      "lead": "Four systems: the problem, what I built, and what came of it.",
+      "lead": "The problem, what I built, and what came of it.",
       "all": "All {count} projects",
       "problem": "Problem",
       "built": "What I built",

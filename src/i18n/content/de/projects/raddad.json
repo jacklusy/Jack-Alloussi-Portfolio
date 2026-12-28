@@ -1,0 +1,48 @@
+{
+  "title": "Raddad — Assistent für den Kundensupport",
+  "summary": "Ein Support-Assistent, der aus den Dokumenten des Betriebs antwortet, die Quelle zeigt und bei Unsicherheit an einen Menschen übergibt, auf Arabisch und Englisch. Privates Projekt mit erfundenen Daten.",
+  "seoDescription": "Privates Projekt: ein Support-Assistent, der aus Ihren Dokumenten antwortet, die Quelle nennt und an Menschen übergibt.",
+  "description": "Raddad antwortet über ein Website-Widget; der WhatsApp-Kanal läuft auf einem Simulator. Er zeigt die Quelle jeder Antwort, lehnt ab, wenn die Dokumente sie nicht stützen, und übergibt das Gespräch samt Verlauf an einen Menschen. Ein privates Projekt mit fiktivem Demo-Shop.",
+  "role": "Full-Stack-Entwickler",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "Der Team-Posteingang von Raddad auf Arabisch mit einer Frage zur Lieferung, der Antwort des Assistenten und der Gesprächsliste. Die Daten sind erfunden."
+  },
+  "caseStudy": {
+    "context": "Kleine Betriebe beantworten dieselben Fragen zu Lieferung, Rückgabe und Öffnungszeiten immer wieder.",
+    "problem": "Ein ratender Assistent ist schlimmer als keiner: Eine falsche, selbstsichere Antwort erreicht direkt den Kunden.",
+    "approach": "Nur aus den eigenen Dokumenten antworten, die verwendete Passage zeigen, bei schwacher Grundlage ablehnen und die Übernahme im selben Verlauf erlauben.",
+    "architecture": {
+      "altText": "Eine Next.js-Webanwendung und eine NestJS-API über PostgreSQL mit pgvector sowie Redis für Warteschlangen und Ratenbegrenzung. Sprach- und Embedding-Anbieter liegen hinter Schnittstellen; ein Offline-Modus braucht keinen Bezahldienst."
+    },
+    "decisions": [
+      {
+        "decision": "Ablehnen als Teil des Systems",
+        "alternatives": "Das Modell im Prompt bitten, nicht zu raten",
+        "reasoning": "Eine Antwort wird erst nach Prüfungen im Code gesendet.",
+        "tradeoff": "Manche beantwortbare Frage wird abgelehnt."
+      },
+      {
+        "decision": "Neue Nachrichten per Polling abholen",
+        "alternatives": "Für jeden Besucher eine offene Verbindung",
+        "reasoning": "Einfach und für kleine Teams ausreichend.",
+        "tradeoff": "Neue Nachrichten erscheinen einige Sekunden später."
+      }
+    ],
+    "challenges": [
+      "Lesbaren arabischen Text aus PDF-Dateien gewinnen.",
+      "Jede Kundennachricht genau einmal beantworten, auch nach Fehlern oder Neustarts."
+    ],
+    "outcomes": [
+      "Antworten mit Quelle und Ablehnung, wenn die Dokumente nichts hergeben.",
+      "Team-Posteingang mit Übernahme, internen Notizen und Liste offener Fragen.",
+      "Website-Widget und Oberfläche auf Arabisch und Englisch."
+    ],
+    "retrospective": "Die Demo läuft im Offline-Modus, der Wörter statt Bedeutung vergleicht und Sätze aus den Dokumenten zitiert. Die Adapter für Sprachmodelle und WhatsApp liefen nie gegen echte Anbieter; ihre Antwortqualität ist daher nicht gemessen."
+  },
+  "highlight": {
+    "problem": "Teams tippen dieselben Antworten, und ratende Bots führen Kunden in die Irre.",
+    "built": "Antworten aus eigenen Dokumenten mit Quelle und Übergabe an einen Menschen.",
+    "result": "Eine Live-Demo auf Arabisch und Englisch mit erfundenen Daten."
+  }
+}

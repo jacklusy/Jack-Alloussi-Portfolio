@@ -1,0 +1,48 @@
+{
+  "title": "Hayyak — réservations et rappels WhatsApp",
+  "summary": "Réservation en ligne pour salons et cliniques, avec acompte, rappels WhatsApp et un agenda commun, en arabe et en anglais. Projet personnel ; la démo en ligne utilise des données fictives.",
+  "seoDescription": "Projet personnel : réservation en ligne et rappels WhatsApp pour salons et cliniques, en arabe et en anglais. Démo avec données fictives.",
+  "description": "Les clients réservent depuis un lien, versent un acompte si l’établissement le demande, puis confirment, déplacent ou annulent sans appeler. L’équipe travaille sur un seul agenda. C’est un projet personnel : établissements, personnes et réservations de la démo sont inventés.",
+  "role": "Développeur Full Stack",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "L’agenda de l’équipe dans Hayyak, en arabe, avec les réservations d’une journée en colonnes pour trois professionnelles. Les données sont fictives."
+  },
+  "caseStudy": {
+    "context": "Les salons et cliniques prennent souvent les rendez-vous par téléphone et messagerie, puis les notent dans un carnet. Hayyak explore à quoi peut ressembler leur système de réservation en arabe et en anglais.",
+    "problem": "Deux personnes demandent le même créneau, des clients oublient, et chaque changement demande un nouvel appel.",
+    "approach": "Une page de réservation publique par établissement, une base de données qui refuse les chevauchements, et des rappels enregistrés dans la même transaction que la réservation.",
+    "architecture": {
+      "altText": "Une application web Next.js et une API NestJS sur PostgreSQL ; les règles de disponibilité sont dans un paquet partagé, WhatsApp et le paiement derrière des interfaces avec simulateurs locaux."
+    },
+    "decisions": [
+      {
+        "decision": "La base de données empêche les doubles réservations",
+        "alternatives": "Vérifier les créneaux dans le code seulement",
+        "reasoning": "Une contrainte d’exclusion tient même avec deux requêtes simultanées.",
+        "tradeoff": "La contrainte est en SQL pur, hors de l’ORM : les migrations demandent de l’attention."
+      },
+      {
+        "decision": "Les messages sortants dans une table outbox",
+        "alternatives": "Un serveur de files séparé",
+        "reasoning": "Le message est enregistré avec la réservation et ne se perd pas en cas d’arrêt.",
+        "tradeoff": "La boucle de tâches tourne dans un seul processus de l’API."
+      }
+    ],
+    "challenges": [
+      "Gérer correctement les heures, les fuseaux et les devises à trois décimales.",
+      "Une réservation en attente expirée doit libérer le créneau sans libérer un créneau déjà payé."
+    ],
+    "outcomes": [
+      "Une page de réservation par établissement, en arabe et en anglais.",
+      "Agenda jour et semaine, écran d’accueil, historique client et rapports.",
+      "Une démo en ligne sans vrais clients ni vrais paiements."
+    ],
+    "retrospective": "Les connecteurs WhatsApp et paiement suivent la documentation des fournisseurs mais n’ont jamais été exécutés contre les services réels ; la démo utilise des simulateurs. Il faudra brancher et vérifier un vrai fournisseur avant tout usage réel."
+  },
+  "highlight": {
+    "problem": "Les rendez-vous pris par téléphone se chevauchent ou s’oublient facilement.",
+    "built": "Pages de réservation, agenda partagé, acomptes et rappels WhatsApp.",
+    "result": "Une démo en ligne en arabe et en anglais, avec des données fictives."
+  }
+}

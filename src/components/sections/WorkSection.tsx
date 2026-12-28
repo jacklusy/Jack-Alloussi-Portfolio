@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ArrowRight, Code2 } from 'lucide-react';
+import { ArrowRight, Code2, ExternalLink } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { getProjects } from '@/content';
 import type { Project } from '@/content/schemas';
@@ -38,8 +38,9 @@ function LayerPanel({ technologies }: { technologies: string[] }) {
 }
 
 export async function WorkSection({ locale }: { locale: Locale }) {
-  const [t, projects] = await Promise.all([
+  const [t, tDetail, projects] = await Promise.all([
     getTranslations({ locale, namespace: 'home' }),
+    getTranslations({ locale, namespace: 'projectPage' }),
     getProjects(locale),
   ]);
   const featured = projects.filter((project: Project) => project.featured && project.highlight);
@@ -120,6 +121,18 @@ export async function WorkSection({ locale }: { locale: Locale }) {
                     <span className="sr-only">: {project.title}</span>
                     <DirIcon icon={ArrowRight} className="h-4 w-4" />
                   </Link>
+                  {links.live && isUsableHref(links.live) ? (
+                    <a
+                      href={links.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+                    >
+                      <ExternalLink className="h-4 w-4" aria-hidden />
+                      {tDetail('visitLive')}
+                      <span className="sr-only">: {project.title}</span>
+                    </a>
+                  ) : null}
                   {links.repo && isUsableHref(links.repo) ? (
                     <a
                       href={links.repo}

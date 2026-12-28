@@ -12,6 +12,9 @@ import { ammansTreasure } from '@/content/projects/ammans-treasure';
 import { masterLaravel } from '@/content/projects/master-laravel';
 import { biddingManagementSystem } from '@/content/projects/bidding-management-system';
 import { angularSky } from '@/content/projects/angular-sky';
+import { hayyak } from '@/content/projects/hayyak';
+import { rawaq } from '@/content/projects/rawaq';
+import { raddad } from '@/content/projects/raddad';
 
 /**
  * One module per project, holding only language-neutral facts. Ordered by
@@ -34,6 +37,9 @@ const projectsData = [
   masterLaravel,
   biddingManagementSystem,
   angularSky,
+  hayyak,
+  rawaq,
+  raddad,
 ] satisfies ProjectStructure[];
 
 export const projectStructures: ProjectStructure[] = projectsData

@@ -1,0 +1,48 @@
+{
+  "title": "Raddad — customer support assistant",
+  "summary": "A support assistant that answers from a business’s own documents, shows the source and hands over to a person when unsure, in Arabic and English. A personal project; the demo uses made-up data.",
+  "seoDescription": "Personal project: a customer support assistant that answers from your documents, cites the source and hands over to a person.",
+  "description": "Raddad answers on a website widget, with a WhatsApp channel that runs on a simulator. It shows the source of every answer, refuses when the documents do not support one, and hands the conversation to a person with its history. It is a personal project with a fictional demo store.",
+  "role": "Full Stack Developer",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "The Raddad team inbox in Arabic, showing a delivery question, the assistant’s answer and the conversation list. The data is made up."
+  },
+  "caseStudy": {
+    "context": "Small businesses answer the same questions about delivery, returns and opening times many times over.",
+    "problem": "An assistant that guesses is worse than no assistant: a confident wrong answer reaches the customer directly.",
+    "approach": "Answer only from the business’s own documents, show which passage was used, refuse when the support is weak, and let a person take over in the same thread.",
+    "architecture": {
+      "altText": "A Next.js web app and a NestJS API over PostgreSQL with pgvector, with Redis for queues and rate limits. Language model and embedding providers sit behind interfaces, and an offline mode needs no paid service."
+    },
+    "decisions": [
+      {
+        "decision": "Treat refusal as part of the system",
+        "alternatives": "Asking a model in its prompt not to guess",
+        "reasoning": "An answer is sent only after it passes checks in code.",
+        "tradeoff": "Some questions that could be answered are refused."
+      },
+      {
+        "decision": "Poll for new messages",
+        "alternatives": "Keeping a socket open for every visitor",
+        "reasoning": "It is simple and enough for a small team.",
+        "tradeoff": "New messages appear a few seconds later."
+      }
+    ],
+    "challenges": [
+      "Extracting readable Arabic text from PDF files.",
+      "Making sure each customer message gets one reply, also after an error or a restart."
+    ],
+    "outcomes": [
+      "Sourced answers, with refusal when the documents do not support one.",
+      "A team inbox with takeover, internal notes and a list of unanswered questions.",
+      "A website widget and an interface in Arabic and English."
+    ],
+    "retrospective": "The demo runs in offline mode, which matches words rather than meaning and quotes sentences from the documents. The language model and WhatsApp adapters have not been run against real providers, so their answer quality is not measured."
+  },
+  "highlight": {
+    "problem": "Teams keep typing the same answers, and guessing bots mislead customers.",
+    "built": "Answers from your own documents, with their source and a handover to a person.",
+    "result": "A live demo in Arabic and English, with made-up data."
+  }
+}

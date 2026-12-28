@@ -1,0 +1,48 @@
+{
+  "title": "Rawaq — client portal for offices",
+  "summary": "A portal where accounting, law and consulting offices and their clients follow projects, documents, quotes and invoices, in Arabic and English. A personal project; the live demo uses made-up data.",
+  "seoDescription": "Personal project: a client portal for professional offices covering projects, documents, quotes and invoices, in Arabic and English.",
+  "description": "Each office gets its own workspace. Clients follow projects, send requested documents, approve quotes and see what they owe and how to pay it. It is a personal project built with fictional data.",
+  "role": "Full Stack Developer",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "Three phone screens of the Rawaq portal in Arabic: a client record, a document approval and a project with its tasks. The data is made up."
+  },
+  "caseStudy": {
+    "context": "Offices that do accounting, legal or consulting work exchange files, approvals and payment notes with each client, usually across email and chat.",
+    "problem": "It is hard for either side to see what is still missing, who approved what, and what has been paid.",
+    "approach": "Put each client’s projects, files, quotes and invoices in one workspace, show the client only what concerns them, and isolate every office from the others.",
+    "architecture": {
+      "altText": "A Next.js web app and a NestJS API over PostgreSQL. The web app proxies the API, and each office is a tenant isolated by both query filters and row-level security."
+    },
+    "decisions": [
+      {
+        "decision": "Isolate tenants twice",
+        "alternatives": "Relying on application query filters alone",
+        "reasoning": "A mistake in one layer does not expose another office’s data.",
+        "tradeoff": "The rules exist in two places and each needs its own tests."
+      },
+      {
+        "decision": "Use server-side sessions in an HttpOnly cookie",
+        "alternatives": "Self-contained tokens stored in the browser",
+        "reasoning": "A session can be revoked at once and nothing sensitive is readable by scripts.",
+        "tradeoff": "Every request needs one session lookup."
+      }
+    ],
+    "challenges": [
+      "Stopping a row in one workspace from referring to a record in another.",
+      "Keeping money as integers so totals do not drift, including currencies with three decimals."
+    ],
+    "outcomes": [
+      "Projects, document requests, quotes with approval and invoices in one place.",
+      "Four roles, so staff and clients see only what they need.",
+      "An Arabic and English interface that works on a phone or a computer."
+    ],
+    "retrospective": "The billing, email and file storage adapters have not been verified against real providers, and the free demo hosting does not keep uploaded files. Those are the things to finish before an office could use it for real work."
+  },
+  "highlight": {
+    "problem": "Files, approvals and payments get scattered across email and chat.",
+    "built": "One workspace per office, with a simple portal for each client.",
+    "result": "A live demo in Arabic and English, with made-up data."
+  }
+}

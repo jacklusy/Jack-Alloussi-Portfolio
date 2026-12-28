@@ -1,0 +1,48 @@
+{
+  "title": "Hayyak — bookings and WhatsApp reminders",
+  "summary": "Online booking for salons and clinics, with deposits, WhatsApp reminders and one calendar for the team, in Arabic and English. A personal project; the live demo uses made-up data.",
+  "seoDescription": "Personal project: online booking and WhatsApp reminders for salons and clinics, in Arabic and English. Live demo with made-up data.",
+  "description": "Customers book from a link, pay a deposit where the business asks for one, and confirm, move or cancel without phoning. Staff work from one calendar. It is a personal project, and every business, person and booking in the demo is invented.",
+  "role": "Full Stack Developer",
+  "timeframe": "2026",
+  "thumbnail": {
+    "alt": "The Hayyak staff calendar in Arabic, showing one day of bookings in columns for three professionals. The data is made up."
+  },
+  "caseStudy": {
+    "context": "Salons and clinics often take appointments by phone and chat, then keep them in a diary. Hayyak explores what a booking system for them could look like in Arabic and English.",
+    "problem": "Two people can ask for the same time, customers forget appointments, and every change means another phone call.",
+    "approach": "Give each business a public booking page, let the database refuse overlapping appointments, and record every reminder in the same transaction as the booking it belongs to.",
+    "architecture": {
+      "altText": "A Next.js web app and a NestJS API over PostgreSQL, with the availability rules in a shared package and WhatsApp and payments behind interfaces that also have local simulators."
+    },
+    "decisions": [
+      {
+        "decision": "Let the database prevent double booking",
+        "alternatives": "Checking for a free slot only in application code",
+        "reasoning": "An exclusion constraint holds even when two requests arrive at the same moment.",
+        "tradeoff": "The constraint is raw SQL that the ORM cannot describe, so migrations need care."
+      },
+      {
+        "decision": "Keep outgoing messages in an outbox table",
+        "alternatives": "Running a separate queue server",
+        "reasoning": "The message is saved with the booking change, so a crash cannot lose it.",
+        "tradeoff": "The job loop runs inside one API process."
+      }
+    ],
+    "challenges": [
+      "Keeping times, time zones and three-decimal currencies correct.",
+      "A payment hold that expires must free the slot without releasing one that was already paid."
+    ],
+    "outcomes": [
+      "A public booking page per business, in Arabic and English.",
+      "Day and week calendar, a front desk screen, customer history and reports.",
+      "A live demo that can be tried without real customers or real payments."
+    ],
+    "retrospective": "The WhatsApp and payment adapters are written to the providers’ documentation but have never run against the real services; the demo uses simulators. Connecting and verifying a real provider is the next step before any business could rely on it."
+  },
+  "highlight": {
+    "problem": "Appointments taken by phone and chat are easy to double book or forget.",
+    "built": "Booking pages, a shared calendar, deposits and WhatsApp reminders.",
+    "result": "A live demo in Arabic and English, with made-up data."
+  }
+}
