@@ -49,7 +49,7 @@ function personNode({ locale, profile, experience, description }: SiteJsonLdInpu
     '@id': SCHEMA_IDS.person,
     name: profile.name,
     // The Arabic spelling the Arabic pages use in photo descriptions.
-    alternateName: 'جاك اللوسي',
+    alternateName: 'جاك اللوصي',
     givenName: 'Jack',
     familyName: 'Alloussi',
     jobTitle: profile.role,
