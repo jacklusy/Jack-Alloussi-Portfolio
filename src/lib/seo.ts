@@ -9,7 +9,7 @@ export function localizedPath(locale: Locale, path = ''): string {
 
 /**
  * Canonical + hreflang alternates for one page. Every language version points
- * at every other one (and `x-default` at German), which is what tells search
+ * at every other one (and `x-default` at English), which is what tells search
  * engines these URLs are translations of each other and not duplicates.
  */
 export function localizedAlternates(locale: Locale, path = ''): NonNullable<Metadata['alternates']> {

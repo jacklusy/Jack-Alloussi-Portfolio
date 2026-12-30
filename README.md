@@ -14,7 +14,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) — it redirects to `/de` (German is the default language; see [Internationalisation](#internationalisation)).
+Open [http://localhost:3000](http://localhost:3000) — it redirects to `/en` (English is the default language; see [Internationalisation](#internationalisation)).
 
 ## Scripts
 
@@ -45,7 +45,7 @@ reCAPTCHA is enforced only when both of its keys are set. Redeploy after changin
 
 ## Internationalisation
 
-Four languages: German (`de`, default), English (`en`), French (`fr`), Arabic (`ar`, RTL). URLs are locale-prefixed (`/de`, `/en/projects`, …), routed by `next-intl` via `src/proxy.ts` and `src/i18n/routing.ts`.
+Four languages: English (`en`, default), German (`de`), French (`fr`), Arabic (`ar`, RTL). URLs are locale-prefixed (`/de`, `/en/projects`, …), routed by `next-intl` via `src/proxy.ts` and `src/i18n/routing.ts`.
 
 - **UI strings** live in `src/i18n/messages/<locale>.json`, used with `useTranslations()` / `getTranslations()`.
 - **Content** (profile, experience, projects, …) is split: language-neutral facts (dates, URLs, images, tech names) stay as typed TypeScript under `src/content/`; the words a visitor reads live in `src/i18n/content/<locale>/**.json`. `src/content/index.ts` merges the two per request and re-validates with Zod, so a missing or malformed translation fails the build.

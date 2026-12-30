@@ -1,6 +1,6 @@
 # Translation glossary and style guide
 
-Source language for keys: **English** (`src/i18n/**/en`). Targets: **German (de, default)**, **French (fr)**, **Arabic (ar, RTL)**.
+Source language for keys: **English** (`src/i18n/**/en`). Targets: **German (de)**, **French (fr)**, **Arabic (ar, RTL)**.
 
 The site is a developer portfolio read by recruiters and engineering leads. Translations must read like a professional wrote them in that language — not like a literal rendering of the English.
 

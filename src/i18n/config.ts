@@ -7,8 +7,8 @@
 export const locales = ['de', 'en', 'fr', 'ar'] as const;
 export type Locale = (typeof locales)[number];
 
-/** German is the default for new visitors; see `routing.ts`. */
-export const defaultLocale: Locale = 'de';
+/** English is the default for new visitors; see `routing.ts`. */
+export const defaultLocale: Locale = 'en';
 
 export type Direction = 'ltr' | 'rtl';
 

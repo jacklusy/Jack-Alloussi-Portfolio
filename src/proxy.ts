@@ -8,7 +8,7 @@ const handleI18nRouting = createMiddleware(routing);
 /**
  * Locale routing for every page request.
  *
- * - `/` goes to `/de` for a first-time visitor (German is the default and the
+ * - `/` goes to `/en` for a first-time visitor (English is the default and the
  *   browser's Accept-Language is deliberately ignored — see `routing.ts`).
  * - A returning visitor who picked a language with the switcher has a
  *   `NEXT_LOCALE` cookie, so `/` goes to their language instead.
@@ -27,7 +27,7 @@ export default function proxy(request: NextRequest) {
 
   const response = handleI18nRouting(request);
 
-  // `/projects` -> `/de/projects` never changes, so say it is permanent. The
+  // `/projects` -> `/en/projects` never changes, so say it is permanent. The
   // bare domain stays temporary because it follows the visitor's saved language.
   if (response.status === 307 && request.nextUrl.pathname !== '/') {
     return new NextResponse(null, { status: 308, headers: response.headers });

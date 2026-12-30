@@ -15,14 +15,14 @@ async function hasHorizontalOverflow(page: Page) {
 }
 
 test.describe('default language', () => {
-  test('the root redirects to German, whatever the browser asks for', async ({ browser }) => {
-    for (const acceptLanguage of ['ar', 'en-US,en;q=0.9', 'fr-FR']) {
+  test('the root redirects to English, whatever the browser asks for', async ({ browser }) => {
+    for (const acceptLanguage of ['ar', 'de-DE,de;q=0.9', 'fr-FR']) {
       const context = await browser.newContext({ locale: acceptLanguage.split(',')[0]! });
       const page = await context.newPage();
       await page.setExtraHTTPHeaders({ 'Accept-Language': acceptLanguage });
       await page.goto('/');
-      await expect(page).toHaveURL(/\/de$/);
-      await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+      await expect(page).toHaveURL(/\/en$/);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await context.close();
     }
   });

@@ -5,7 +5,7 @@ import { defaultLocale } from '@/i18n/config';
 
 /**
  * A web manifest has one URL for the whole site, so it is written in the
- * default language (German); the app name itself is language-neutral.
+ * default language (English); the app name itself is language-neutral.
  */
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const t = await getTranslations({ locale: defaultLocale, namespace: 'meta' });
