@@ -81,7 +81,7 @@ export async function renderSocialCard(
         display: 'flex',
         flexDirection: isRtl ? 'row-reverse' : 'row',
         background: '#000000',
-        color: '#F4F6F8',
+        color: '#F6F1EA',
         direction: isRtl ? 'rtl' : 'ltr',
         fontFamily: isRtl ? 'Plex Arabic' : 'system-ui, sans-serif',
       }}
@@ -92,6 +92,8 @@ export async function renderSocialCard(
           flexDirection: 'column',
           justifyContent: 'space-between',
           width: 696,
+          // Charcoal through wine into the black of the studio portrait.
+          background: `linear-gradient(${isRtl ? 270 : 90}deg, #2B262D 0%, #3E0514 68%, #000000 100%)`,
           height: '100%',
           padding: 56,
         }}
@@ -105,14 +107,14 @@ export async function renderSocialCard(
           }}
         >
           <svg width={72 * MARK_RATIO} height={72} viewBox={MARK_VIEWBOX}>
-            <path d={MARK_PATH} fill="#F4F6F8" />
+            <path d={MARK_PATH} fill="#F6F1EA" />
           </svg>
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: 12,
-              color: '#3D82E6',
+              color: '#BA9366',
               fontSize: 22,
               letterSpacing: isRtl ? 0 : '0.14em',
               textTransform: isRtl ? 'none' : 'uppercase',
@@ -131,7 +133,7 @@ export async function renderSocialCard(
         >
           {/* Outlined, so the card matches the site without shipping Syne to the renderer. */}
           <svg width={560} height={560 / WORDMARK_RATIO} viewBox={WORDMARK_VIEWBOX}>
-            <path d={WORDMARK_PATH} fill="#F4F6F8" />
+            <path d={WORDMARK_PATH} fill="#F6F1EA" />
           </svg>
           <div
             style={{
@@ -139,7 +141,7 @@ export async function renderSocialCard(
               flexDirection: 'column',
               alignItems: isRtl ? 'flex-end' : 'flex-start',
               fontSize: 32,
-              color: '#9AA3AF',
+              color: '#CBBFC0',
               maxWidth: 580,
             }}
           >
@@ -153,7 +155,7 @@ export async function renderSocialCard(
             flexDirection: 'column',
             alignItems: isRtl ? 'flex-end' : 'flex-start',
             gap: 6,
-            color: '#9AA3AF',
+            color: '#CBBFC0',
             fontSize: 22,
           }}
         >

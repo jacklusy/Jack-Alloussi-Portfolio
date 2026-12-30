@@ -1,53 +1,53 @@
 /* Design tokens — single source of truth. Components reference these only.
    Contrast-first system inspired by enterprise CSC VR language:
-   ink = primary CTA, blue = accent (links/focus), never light-on-light. */
+   wine and gold on paper; gold on charcoal in the dark theme. Never light-on-light. */
 
 :root {
   color-scheme: light;
 
-  /* Ink — primary CTA fill (black wordmark energy) */
-  --color-cta: #0a0a0a;
-  --color-cta-hover: #1a1a1a;
-  --color-cta-fg: #fafafa;
-  --color-cta-rgb: 10 10 10;
+  /* Primary CTA fill: wine on light */
+  --color-cta: #540816;
+  --color-cta-hover: #3e0514;
+  --color-cta-fg: #f6f1ea;
+  --color-cta-rgb: 84 8 22;
   --color-on-accent: #ffffff;
 
-  /* Accent — blue (links, focus, selected, system labels) */
-  --color-brand: #1b5bb5;
-  --color-brand-hover: #154a94;
-  --color-brand-subtle: #e8f0fb;
-  --color-brand-rgb: 27 91 181;
+  /* Brand: wine (links, focus, selected, system labels) */
+  --color-brand: #540816;
+  --color-brand-hover: #3e0514;
+  --color-brand-subtle: #f6eaec;
+  --color-brand-rgb: 84 8 22;
 
   /* Accent 2 — warm counterpoint for metrics, statuses, and cover variety.
      Every accent on the site used to be the same blue, which read monotone. */
-  --color-accent: #b45309;
-  --color-accent-hover: #92400e;
-  --color-accent-subtle: #fdf1e3;
-  --color-accent-rgb: 180 83 9;
+  --color-accent: #7d5f33;
+  --color-accent-hover: #664c28;
+  --color-accent-subtle: #f5ecdf;
+  --color-accent-rgb: 125 95 51;
 
   /* Surfaces — paper / elevated */
   --color-bg: #ffffff;
-  --color-surface: #f8f9fb;
+  --color-surface: #faf7f3;
   --color-surface-raised: #ffffff;
-  --color-surface-sunken: #eef1f5;
+  --color-surface-sunken: #f2ece4;
   --color-surface-elevated: #ffffff;
 
   /* Text — charcoal on paper (AA+) */
-  --color-text: #0a0a0a;
-  --color-text-muted: #5a6470;
-  --color-text-subtle: #6b7280;
-  --color-text-inverse: #fafafa;
+  --color-text: #2b262d;
+  --color-text-muted: #645a62;
+  --color-text-subtle: #746a72;
+  --color-text-inverse: #f6f1ea;
 
   /* Border */
-  --color-border: rgb(10 10 10 / 0.1);
-  --color-border-strong: rgb(10 10 10 / 0.18);
-  --color-focus: #1b5bb5;
+  --color-border: rgb(43 38 45 / 0.12);
+  --color-border-strong: rgb(43 38 45 / 0.2);
+  --color-focus: #540816;
 
   /* Feedback */
   --color-success: #0f7a4a;
   --color-warning: #9a7408;
   --color-danger: #e11d38;
-  --color-info: #1b5bb5;
+  --color-info: #540816;
 
   /* Spacing scale (4px base) */
   --space-1: 0.25rem;
@@ -70,10 +70,10 @@
   --radius-full: 9999px;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgb(10 10 10 / 0.04), 0 1px 1px rgb(10 10 10 / 0.03);
-  --shadow-md: 0 4px 12px rgb(10 10 10 / 0.06), 0 2px 4px rgb(10 10 10 / 0.04);
-  --shadow-lg: 0 10px 30px rgb(10 10 10 / 0.1), 0 4px 10px rgb(10 10 10 / 0.06);
-  --shadow-glow: 0 0 0 1px rgb(27 91 181 / 0.2), 0 8px 24px rgb(27 91 181 / 0.14);
+  --shadow-sm: 0 1px 2px rgb(43 38 45 / 0.04), 0 1px 1px rgb(43 38 45 / 0.03);
+  --shadow-md: 0 4px 12px rgb(43 38 45 / 0.06), 0 2px 4px rgb(43 38 45 / 0.04);
+  --shadow-lg: 0 10px 30px rgb(43 38 45 / 0.1), 0 4px 10px rgb(43 38 45 / 0.06);
+  --shadow-glow: 0 0 0 1px rgb(84 8 22 / 0.2), 0 8px 24px rgb(84 8 22 / 0.14);
 
   /* Type scale — premium hierarchy */
   --text-display: clamp(2.75rem, 6vw + 1rem, 5rem);
@@ -121,50 +121,50 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* Primary CTA — light ink on dark (high contrast, not neon) */
-  --color-cta: #fafafa;
-  --color-cta-hover: #ffffff;
-  --color-cta-fg: #0a0a0a;
-  --color-cta-rgb: 250 250 250;
-  --color-on-accent: #ffffff;
+  /* Primary CTA: gold on charcoal */
+  --color-cta: #ba9366;
+  --color-cta-hover: #cba87d;
+  --color-cta-fg: #2b262d;
+  --color-cta-rgb: 186 147 102;
+  --color-on-accent: #2b262d;
 
-  /* Accent — readable blue (not cyan-on-midnight) */
-  --color-brand: #3d82e6;
-  --color-brand-hover: #5a98eb;
-  --color-brand-subtle: #122033;
-  --color-brand-rgb: 61 130 230;
+  /* Brand: gold */
+  --color-brand: #ba9366;
+  --color-brand-hover: #cba87d;
+  --color-brand-subtle: #3e0514;
+  --color-brand-rgb: 186 147 102;
 
-  --color-accent: #e8a13c;
-  --color-accent-hover: #f2b45b;
-  --color-accent-subtle: #2a1e0f;
-  --color-accent-rgb: 232 161 60;
+  --color-accent: #e2a3ad;
+  --color-accent-hover: #ecbac2;
+  --color-accent-subtle: #540816;
+  --color-accent-rgb: 226 163 173;
 
-  /* Surfaces — near-black paper */
-  --color-bg: #0b0d10;
-  --color-surface: #14181e;
-  --color-surface-raised: #1a1f27;
-  --color-surface-sunken: #0f1217;
-  --color-surface-elevated: #212832;
+  /* Surfaces: charcoal */
+  --color-bg: #2b262d;
+  --color-surface: #332d35;
+  --color-surface-raised: #3a343d;
+  --color-surface-sunken: #241f26;
+  --color-surface-elevated: #433c46;
 
-  /* Text — near-white on dark (AA+) */
-  --color-text: #f4f6f8;
-  --color-text-muted: #9aa3af;
-  --color-text-subtle: #848d9d;
-  --color-text-inverse: #0a0a0a;
+  /* Text: cream on charcoal (AA+) */
+  --color-text: #f6f1ea;
+  --color-text-muted: #cbbfc0;
+  --color-text-subtle: #ab9fa4;
+  --color-text-inverse: #2b262d;
 
-  --color-border: rgb(255 255 255 / 0.1);
-  --color-border-strong: rgb(255 255 255 / 0.18);
-  --color-focus: #3d82e6;
+  --color-border: rgb(246 241 234 / 0.12);
+  --color-border-strong: rgb(246 241 234 / 0.2);
+  --color-focus: #ba9366;
 
   --color-success: #3dd68c;
   --color-warning: #f0c14a;
   --color-danger: #ff4762;
-  --color-info: #3d82e6;
+  --color-info: #ba9366;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
-  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5), 0 1px 0 rgb(61 130 230 / 0.06);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5), 0 1px 0 rgb(186 147 102 / 0.06);
   --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.6);
-  --shadow-glow: 0 0 0 1px rgb(61 130 230 / 0.28), 0 12px 36px rgb(61 130 230 / 0.14);
+  --shadow-glow: 0 0 0 1px rgb(186 147 102 / 0.28), 0 12px 36px rgb(186 147 102 / 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {

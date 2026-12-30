@@ -15,11 +15,11 @@ export default function AppleIcon() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#0B0D10',
+        background: '#2B262D',
       }}
     >
       <svg width={height * MARK_RATIO} height={height} viewBox={MARK_VIEWBOX}>
-        <path d={MARK_PATH} fill="#F4F6F8" />
+        <path d={MARK_PATH} fill="#F6F1EA" />
       </svg>
     </div>,
     { ...size },

@@ -2,14 +2,17 @@
 
 ## Direction (premium redesign)
 
-**Visual thesis:** A specification sheet for a backend-leaning engineer — elevated to a dark-first, senior product UI. Contrast and CTA language borrow from enterprise CSC VR design principles (ink primary, blue accent, AA text pairs) without adopting CSC branding.
+**Visual thesis:** A specification sheet for a backend-leaning engineer — elevated to a dark-first, senior product UI. Contrast and CTA language borrow from enterprise CSC VR design principles (solid primary button, one brand colour, AA text pairs) without adopting CSC branding.
 
 ### Colour
 
+The same burgundy, gold and charcoal as the social posts.
+
 **Rules**
 
-- Primary CTA uses **ink** (`--color-cta`), not accent blue — black on light / near-white on dark.
-- Blue (`--color-brand`) is for links, focus rings, system labels, and optional accent fills.
+- Primary CTA is **wine** on light and **gold** on dark (`--color-cta`).
+- `--color-brand` is for links, focus rings, system labels and accent fills.
+- Gold `#BA9366` is never body text on white (too faint); light mode uses bronze `#7D5F33`.
 - Never place light text on light surfaces or washed glass panels; elevated surfaces are solid tokens.
 - Yellow/warn fills only — never yellow body text.
 
@@ -18,22 +21,24 @@
 | Role | Hex | Token |
 | --- | --- | --- |
 | Page | `#FFFFFF` | `--color-bg` |
-| Elevated | `#F8F9FB` | `--color-surface` |
-| Text | `#0A0A0A` | `--color-text` |
-| Muted | `#5A6470` | `--color-text-muted` |
-| CTA | `#0A0A0A` on `#FAFAFA` | `--color-cta` / `--color-cta-fg` |
-| Accent | `#1B5BB5` | `--color-brand` |
+| Elevated | `#FAF7F3` | `--color-surface` |
+| Text | `#2B262D` | `--color-text` |
+| Muted | `#645A62` | `--color-text-muted` |
+| CTA | `#F6F1EA` on `#540816` | `--color-cta-fg` / `--color-cta` |
+| Brand | `#540816` | `--color-brand` |
+| Second accent | `#7D5F33` | `--color-accent` |
 
 **Dark (default)**
 
 | Role | Hex | Token |
 | --- | --- | --- |
-| Page | `#0B0D10` | `--color-bg` |
-| Elevated | `#14181E` / `#1A1F27` | `--color-surface` / raised |
-| Text | `#F4F6F8` | `--color-text` |
-| Muted | `#9AA3AF` | `--color-text-muted` |
-| CTA | `#FAFAFA` on `#0A0A0A` | `--color-cta` / `--color-cta-fg` |
-| Accent | `#3D82E6` | `--color-brand` |
+| Page | `#2B262D` | `--color-bg` |
+| Elevated | `#332D35` / `#3A343D` | `--color-surface` / raised |
+| Text | `#F6F1EA` | `--color-text` |
+| Muted | `#CBBFC0` | `--color-text-muted` |
+| CTA | `#2B262D` on `#BA9366` | `--color-cta-fg` / `--color-cta` |
+| Brand | `#BA9366` | `--color-brand` |
+| Second accent | `#E2A3AD` | `--color-accent` |
 
 Theme defaults to **dark** when no `localStorage` preference exists. Manual toggle persists.
 

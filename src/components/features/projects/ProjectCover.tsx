@@ -11,20 +11,24 @@ export type ProjectCoverProps = {
 const VIEW_W = 1200;
 const VIEW_H = 750;
 
+// Wine, gold, rose, bronze and mauve.
+const TONES = ['#8a1c33', '#ba9366', '#b9606f', '#8c6a3b', '#8b6f82'] as const;
+
 /**
  * Deterministic SVG cover art, derived entirely from project data.
  *
  * No network request, no image weight, identical output on server and client,
- * and it adapts to both themes because the hue is layered over theme surface
+ * and it adapts to both themes because the colour is layered over theme surface
  * tokens rather than baked into opaque fills.
  */
 export function ProjectCover({ project, className }: ProjectCoverProps) {
   const { hue, pattern } = project.cover;
   const id = project.slug;
 
-  // Two related hues give the gradient depth without a second palette.
-  const h1 = hue;
-  const h2 = (hue + 34) % 360;
+  // The project's hue picks two neighbouring brand tones, so covers differ without leaving the palette.
+  const tone = Math.floor(hue / 24) % TONES.length;
+  const c1 = TONES[tone]!;
+  const c2 = TONES[(tone + 1) % TONES.length]!;
 
   return (
     <svg
@@ -37,25 +41,25 @@ export function ProjectCover({ project, className }: ProjectCoverProps) {
     >
       <defs>
         <linearGradient id={`cover-grad-${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={`hsl(${h1} 62% 52%)`} stopOpacity="0.34" />
-          <stop offset="55%" stopColor={`hsl(${h2} 58% 48%)`} stopOpacity="0.16" />
-          <stop offset="100%" stopColor={`hsl(${h2} 50% 42%)`} stopOpacity="0.04" />
+          <stop offset="0%" stopColor={c1} stopOpacity="0.34" />
+          <stop offset="55%" stopColor={c2} stopOpacity="0.16" />
+          <stop offset="100%" stopColor={c2} stopOpacity="0.04" />
         </linearGradient>
         <linearGradient id={`cover-sheen-${id}`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor={`hsl(${h1} 70% 60%)`} stopOpacity="0.22" />
-          <stop offset="100%" stopColor={`hsl(${h1} 70% 60%)`} stopOpacity="0" />
+          <stop offset="0%" stopColor={c1} stopOpacity="0.22" />
+          <stop offset="100%" stopColor={c1} stopOpacity="0" />
         </linearGradient>
         <clipPath id={`cover-clip-${id}`}>
           <rect x="0" y="0" width={VIEW_W} height={VIEW_H} />
         </clipPath>
       </defs>
 
-      {/* Theme-aware ground; the hue rides on top of it. */}
+      {/* Theme-aware ground; the brand tone rides on top of it. */}
       <rect width={VIEW_W} height={VIEW_H} fill="var(--color-surface-sunken)" />
       <rect width={VIEW_W} height={VIEW_H} fill={`url(#cover-grad-${id})`} />
 
       <g clipPath={`url(#cover-clip-${id})`}>
-        <Pattern pattern={pattern} hue={h1} id={id} />
+        <Pattern pattern={pattern} stroke={c1} id={id} />
       </g>
 
       <rect width={VIEW_W} height={VIEW_H} fill={`url(#cover-sheen-${id})`} />
@@ -99,12 +103,11 @@ export function ProjectCover({ project, className }: ProjectCoverProps) {
 
 type PatternProps = {
   pattern: Project['cover']['pattern'];
-  hue: number;
+  stroke: string;
   id: string;
 };
 
-function Pattern({ pattern, hue, id }: PatternProps) {
-  const stroke = `hsl(${hue} 65% 55%)`;
+function Pattern({ pattern, stroke, id }: PatternProps) {
 
   switch (pattern) {
     /** Data and API surfaces — a measured field. */
