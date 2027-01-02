@@ -495,5 +495,10 @@
         "body": "Mises à jour, sauvegardes et petites modifications."
       }
     ]
+  },
+  "floating": {
+    "whatsapp": "M’écrire sur WhatsApp",
+    "whatsappText": "Bonjour Jack, j’ai vu votre site.",
+    "backToTop": "Retour en haut"
   }
 }

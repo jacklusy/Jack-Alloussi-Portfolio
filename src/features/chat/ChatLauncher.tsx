@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 
 // Nothing of the chat is downloaded until someone opens it.
@@ -11,7 +11,8 @@ const ChatPanel = dynamic(() => import('./ChatPanel').then((module) => module.Ch
 
 const TIP_KEY = 'chat-tip-seen';
 
-export function ChatLauncher() {
+/** `children` are the other floating buttons, shown in the same row before the chat button. */
+export function ChatLauncher({ children }: { children?: ReactNode }) {
   const t = useTranslations('chat');
   const [open, setOpen] = useState(false);
   const [used, setUsed] = useState(false);
@@ -47,9 +48,9 @@ export function ChatLauncher() {
     <div className="print:hidden">
       {used ? <ChatPanel open={open} onClose={close} /> : null}
 
-      <div className="fixed bottom-4 end-4 z-30 flex items-center gap-3 sm:bottom-6 sm:end-6">
+      <div className="fixed end-4 bottom-4 z-30 flex items-center gap-3 sm:end-6 sm:bottom-6">
         {tip && !open ? (
-          <div className="chat-in flex items-center gap-1 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] py-1 ps-4 pe-1 text-sm text-[var(--color-text)] shadow-[var(--shadow-md)]">
+          <div className="chat-in absolute end-0 bottom-full mb-3 flex w-max items-center gap-1 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] py-1 ps-4 pe-1 text-sm text-[var(--color-text)] shadow-[var(--shadow-md)]">
             <button type="button" className="min-h-9" onClick={toggle}>
               {t('tooltip')}
             </button>
@@ -63,6 +64,7 @@ export function ChatLauncher() {
             </button>
           </div>
         ) : null}
+        {children}
         <button
           ref={button}
           type="button"
@@ -70,9 +72,18 @@ export function ChatLauncher() {
           aria-label={t('open')}
           aria-expanded={open}
           aria-haspopup="dialog"
-          className={`relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-brand)] text-[var(--color-on-accent)] shadow-[var(--shadow-lg)] transition-transform duration-[var(--duration-micro)] hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)] ${used ? '' : 'chat-pulse'}`}
+          className={`relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-brand)] text-[var(--color-on-accent)] shadow-[var(--shadow-lg)] transition-transform duration-[var(--duration-micro)] hover:scale-105 focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)] focus-visible:outline-none active:scale-95 ${used ? '' : 'chat-pulse'}`}
         >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <svg
+            viewBox="0 0 24 24"
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
             <path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 20l1.6-4.6A7.5 7.5 0 1 1 20 11.5Z" />
             <path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01" strokeWidth="2.4" />
           </svg>

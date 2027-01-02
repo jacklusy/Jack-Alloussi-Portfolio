@@ -495,5 +495,10 @@
         "body": "Updates, backups and small changes."
       }
     ]
+  },
+  "floating": {
+    "whatsapp": "Message me on WhatsApp",
+    "whatsappText": "Hello Jack, I saw your website.",
+    "backToTop": "Back to top"
   }
 }

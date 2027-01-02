@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Footer } from '@/components/layout/Footer';
+import { ScrollTopButton, WhatsAppButton } from '@/components/layout/FloatingButtons';
 import { Header } from '@/components/layout/Header';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { getContent } from '@/content';
@@ -33,13 +34,15 @@ export default async function PortfolioLayout({ children, params }: LayoutProps<
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [messages, t, tMeta, content] = await Promise.all([
+  const [messages, t, tMeta, content, tFloating] = await Promise.all([
     getMessages({ locale }),
     getTranslations({ locale, namespace: 'a11y' }),
     getTranslations({ locale, namespace: 'meta' }),
     getContent(locale),
+    getTranslations({ locale, namespace: 'floating' }),
   ]);
   const { profile, experience } = content;
+  const whatsapp = `https://wa.me/${profile.phone.replace(/\D/g, '')}?text=${encodeURIComponent(tFloating('whatsappText'))}`;
 
   const clientMessages = Object.fromEntries(
     CLIENT_NAMESPACES.filter((ns) => ns in messages).map((ns) => [ns, messages[ns]]),
@@ -68,7 +71,10 @@ export default async function PortfolioLayout({ children, params }: LayoutProps<
         <div className="relative z-10">{children}</div>
       </main>
       <Footer locale={locale} />
-      <ChatLauncher />
+      <ChatLauncher>
+        <ScrollTopButton label={tFloating('backToTop')} />
+        <WhatsAppButton href={whatsapp} label={tFloating('whatsapp')} />
+      </ChatLauncher>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

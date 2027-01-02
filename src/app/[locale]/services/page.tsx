@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { Container } from '@/components/layout/Container';
+import { ScrollTopButton, WhatsAppButton } from '@/components/layout/FloatingButtons';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { buttonVariants } from '@/components/ui/Button';
 import { EmailLink } from '@/components/ui/EmailLink';
@@ -83,6 +84,7 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: 'servicesPage' });
+  const tFloating = await getTranslations({ locale, namespace: 'floating' });
   const services = t.raw('services') as Item[];
   const steps = t.raw('steps') as Item[];
   const prices = t.raw('prices') as Price[];
@@ -301,7 +303,12 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
         </Container>
       </main>
 
-      <footer className="border-t border-[var(--color-border)] py-10">
+      <div className="fixed end-4 bottom-4 z-30 flex items-center gap-3 sm:end-6 sm:bottom-6 print:hidden">
+        <ScrollTopButton label={tFloating('backToTop')} />
+        <WhatsAppButton href={whatsapp} label={tFloating('whatsapp')} />
+      </div>
+
+      <footer className="border-t border-[var(--color-border)] pt-10 pb-28">
         <Container className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <p className="text-sm text-[var(--color-text-muted)]">
             {name} · {t('location')}

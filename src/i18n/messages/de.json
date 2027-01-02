@@ -495,5 +495,10 @@
         "body": "Updates, Sicherungen und kleine Änderungen."
       }
     ]
+  },
+  "floating": {
+    "whatsapp": "Auf WhatsApp schreiben",
+    "whatsappText": "Hallo Jack, ich habe Ihre Website gesehen.",
+    "backToTop": "Nach oben"
   }
 }
