@@ -73,7 +73,12 @@ type Item = { title: string; body: string };
 type Question = { q: string; a: string };
 type Price = Item & { price: string };
 
-const SECTIONS = ['services', 'work', 'prices', 'contact'] as const;
+/** Starting prices are hidden for now. Set to true to show them and their menu link again. */
+const SHOW_PRICES: boolean = false;
+
+const SECTIONS = (['services', 'work', 'prices', 'contact'] as const).filter(
+  (section) => SHOW_PRICES || section !== 'prices',
+);
 
 const DEMOS = [
   { key: 'hayyak', project: hayyak },
@@ -218,26 +223,30 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
             </ul>
           </section>
 
-          <section id="prices" className="mt-20 scroll-mt-24" aria-labelledby="prices-title">
-            <h2 id="prices-title" className="text-[length:var(--text-h2)]">
-              {t('pricesTitle')}
-            </h2>
-            <p className="prose-width mt-3 text-[var(--color-text-muted)]">{t('pricesLead')}</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {prices.map((item) => (
-                <li
-                  key={item.title}
-                  className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6"
-                >
-                  <h3 className="text-[length:var(--text-body-lg)]">{item.title}</h3>
-                  <p className="mt-2 text-[length:var(--text-body-lg)] font-semibold text-[var(--color-brand)]">
-                    {item.price}
-                  </p>
-                  <p className="mt-2 leading-relaxed text-[var(--color-text-muted)]">{item.body}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {SHOW_PRICES && (
+            <section id="prices" className="mt-20 scroll-mt-24" aria-labelledby="prices-title">
+              <h2 id="prices-title" className="text-[length:var(--text-h2)]">
+                {t('pricesTitle')}
+              </h2>
+              <p className="prose-width mt-3 text-[var(--color-text-muted)]">{t('pricesLead')}</p>
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {prices.map((item) => (
+                  <li
+                    key={item.title}
+                    className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6"
+                  >
+                    <h3 className="text-[length:var(--text-body-lg)]">{item.title}</h3>
+                    <p className="mt-2 text-[length:var(--text-body-lg)] font-semibold text-[var(--color-brand)]">
+                      {item.price}
+                    </p>
+                    <p className="mt-2 leading-relaxed text-[var(--color-text-muted)]">
+                      {item.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="mt-20" aria-labelledby="steps-title">
             <h2 id="steps-title" className="text-[length:var(--text-h2)]">
