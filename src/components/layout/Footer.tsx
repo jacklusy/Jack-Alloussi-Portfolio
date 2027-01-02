@@ -1,7 +1,7 @@
 import { EmailLink } from '@/components/ui/EmailLink';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { footerNav } from '@/config/navigation';
+import { footerNav, navFor } from '@/config/navigation';
 import { getProfile } from '@/content';
 import type { Locale } from '@/i18n/config';
 import { Logo } from '@/components/brand/Logo';
@@ -35,7 +35,7 @@ export async function Footer({ locale }: { locale: Locale }) {
               {t('footer.navigation')}
             </p>
             <ul className="flex flex-col gap-1">
-              {footerNav.map((item) => (
+              {navFor(footerNav, locale).map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

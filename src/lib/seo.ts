@@ -12,11 +12,15 @@ export function localizedPath(locale: Locale, path = ''): string {
  * at every other one (and `x-default` at English), which is what tells search
  * engines these URLs are translations of each other and not duplicates.
  */
-export function localizedAlternates(locale: Locale, path = ''): NonNullable<Metadata['alternates']> {
+export function localizedAlternates(
+  locale: Locale,
+  path = '',
+  languages: readonly Locale[] = locales,
+): NonNullable<Metadata['alternates']> {
   return {
     canonical: localizedPath(locale, path),
     languages: {
-      ...Object.fromEntries(locales.map((l) => [l, localizedPath(l, path)])),
+      ...Object.fromEntries(languages.map((l) => [l, localizedPath(l, path)])),
       'x-default': localizedPath(defaultLocale, path),
     },
   };

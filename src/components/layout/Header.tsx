@@ -1,11 +1,11 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { mainNav } from '@/config/navigation';
+import { mainNav, navFor } from '@/config/navigation';
 import { Logo } from '@/components/brand/Logo';
 import { Container } from '@/components/layout/Container';
 import { DirIcon } from '@/components/ui/DirIcon';
@@ -27,6 +27,7 @@ export type HeaderProps = {
 
 export function Header({ name, cv, socials: allSocials }: HeaderProps) {
   const t = useTranslations();
+  const nav = navFor(mainNav, useLocale());
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(pathname);
@@ -140,7 +141,7 @@ export function Header({ name, cv, socials: allSocials }: HeaderProps) {
 
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-6 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-6">
         <nav className="flex flex-col gap-1" aria-label={t('nav.mobilePrimary')}>
-          {mainNav.map((item, index) => {
+          {nav.map((item, index) => {
             const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
@@ -225,7 +226,7 @@ export function Header({ name, cv, socials: allSocials }: HeaderProps) {
         </Link>
 
         <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label={t('nav.primary')}>
-          {mainNav.map((item) => {
+          {nav.map((item) => {
             const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link

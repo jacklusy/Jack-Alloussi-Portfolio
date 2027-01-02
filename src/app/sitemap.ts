@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { getAllProjectSlugs, projectStructures } from '@/content/projects';
+import { servicesLocales } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
-import { defaultLocale, locales } from '@/i18n/config';
+import { defaultLocale, locales, type Locale } from '@/i18n/config';
 import { localizedPath } from '@/lib/seo';
 
 /**
@@ -24,13 +25,14 @@ function entry(
   lastModified: Date,
   changeFrequency: 'monthly' | 'yearly',
   priority: number,
+  listed: readonly Locale[] = locales,
 ): MetadataRoute.Sitemap {
   const languages = {
-    ...Object.fromEntries(locales.map((l) => [l, `${siteConfig.url}${localizedPath(l, path)}`])),
+    ...Object.fromEntries(listed.map((l) => [l, `${siteConfig.url}${localizedPath(l, path)}`])),
     'x-default': `${siteConfig.url}${localizedPath(defaultLocale, path)}`,
   };
 
-  return locales.map((locale) => ({
+  return listed.map((locale) => ({
     url: `${siteConfig.url}${localizedPath(locale, path)}`,
     lastModified,
     changeFrequency,
@@ -46,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticRoutes.flatMap((route) =>
       entry(route.path, siteModified, route.changeFrequency, route.priority),
     ),
+    ...entry('/services', siteModified, 'monthly', 0.9, servicesLocales),
     ...getAllProjectSlugs().flatMap((slug) => {
       const project = featured.get(slug)!;
       return entry(

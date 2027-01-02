@@ -23,14 +23,15 @@ import { profileStructure } from '@/content/profile';
 import { hayyak } from '@/content/projects/hayyak';
 import { raddad } from '@/content/projects/raddad';
 import { rawaq } from '@/content/projects/rawaq';
+import { servicesLocales } from '@/config/navigation';
 import { routing } from '@/i18n/routing';
-import { pageMetadata } from '@/lib/seo';
+import { localizedAlternates, pageMetadata } from '@/lib/seo';
 
 /**
  * Freelance services for small businesses. It stands alone on purpose: no
  * portfolio header, footer, chat or structured data, which are all written for
- * recruiters. Not indexed and not linked from the portfolio; clients get the
- * address directly.
+ * recruiters. The Arabic and English versions are listed in search engines and
+ * linked from the portfolio menu; the others are not.
  */
 
 export async function generateMetadata({
@@ -51,7 +52,8 @@ export async function generateMetadata({
   return {
     ...metadata,
     keywords: null,
-    robots: { index: false, follow: false },
+    alternates: localizedAlternates(locale, '/services', servicesLocales),
+    ...(servicesLocales.includes(locale) ? {} : { robots: { index: false, follow: false } }),
     openGraph: { ...metadata.openGraph, images: image('opengraph-image') },
     twitter: { ...metadata.twitter, images: image('twitter-image') },
   };
