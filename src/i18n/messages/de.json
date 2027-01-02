@@ -381,13 +381,14 @@
       "label": "Abschnitte der Seite",
       "services": "Leistungen",
       "work": "Projekte",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "prices": "Preise"
     },
     "eyebrow": "Für Unternehmen in Jordanien und Umgebung",
     "title": "Websites, Apps und Werkzeuge, die Ihr Betrieb wirklich braucht.",
     "lead": "Ich bin Jack, Softwareentwickler in Amman. Sagen Sie mir, was Ihr Geschäft ausbremst, und wir klären, was gebaut oder repariert werden soll.",
     "emailCta": "E-Mail schreiben",
-    "workCta": "Meine Projekte ansehen",
+    "workCta": "Demos ausprobieren",
     "servicesTitle": "Was ich für Sie tun kann",
     "services": [
       {
@@ -415,24 +416,28 @@
         "body": "Eine Seite lädt nicht mehr, ein Formular sendet nicht, die Website ist langsam: Ich finde die Ursache und behebe sie."
       }
     ],
-    "workTitle": "Eigene Projekte",
-    "workLead": "Produkte, die ich selbst entworfen und gebaut habe. Der Code ist einsehbar.",
+    "workTitle": "Erst ausprobieren, dann fragen",
+    "workLead": "Drei funktionierende Demos, die ich gebaut habe. Alle Betriebe, Personen und Buchungen darin sind erfunden.",
     "work": {
-      "stockwell": {
-        "name": "Stockwell",
-        "kind": "Lager- und Bestandssystem",
-        "body": "Hält Bestände korrekt, wenn mehrere Personen sie gleichzeitig ändern. In den Tests ergeben 50 gleichzeitige Änderungen am selben Artikel genau einen Erfolg und 49 klare Aufforderungen, es erneut zu versuchen. Dazu gibt es eine Android-App, noch in Arbeit, die auch offline funktioniert.",
-        "imageAlt": "Die Endpunkte von Stockwell für Bestand, Produkte und Lager"
+      "hayyak": {
+        "name": "Hayyak",
+        "kind": "Buchungen für Salons und Praxen",
+        "body": "Kunden buchen über einen Link statt in einem langen Chat. Das Team arbeitet mit einem Kalender, auf Wunsch mit Anzahlung und Erinnerungen.",
+        "imageAlt": "Der Teamkalender von Hayyak mit den Buchungen eines Tages. Die Daten sind erfunden."
       },
-      "pdfNexus": {
-        "name": "PDFNexus",
-        "kind": "PDF-Werkzeuge im Browser",
-        "body": "27 PDF-Werkzeuge im Browser. 25 davon arbeiten auf Ihrem eigenen Gerät, die Datei wird also nirgends hochgeladen.",
-        "imageAlt": "Die Startseite von PDFNexus"
+      "rawaq": {
+        "name": "Rawaq",
+        "kind": "Kundenportal für Büros",
+        "body": "Ihre Kunden verfolgen Projekte, senden Unterlagen, bestätigen Angebote und sehen offene Beträge, ohne nachzufragen.",
+        "imageAlt": "Handyansichten des Kundenportals Rawaq. Die Daten sind erfunden."
+      },
+      "raddad": {
+        "name": "Raddad",
+        "kind": "Assistent für den Kundenservice",
+        "body": "Beantwortet häufige Fragen aus Ihren eigenen Dokumenten, zeigt die Quelle und übergibt bei Unsicherheit an einen Menschen.",
+        "imageAlt": "Der Posteingang von Raddad mit einer Kundenfrage und der Antwort. Die Daten sind erfunden."
       }
     },
-    "source": "Quellcode ansehen",
-    "sourceFor": "Quellcode von {name}",
     "stepsTitle": "So arbeiten wir zusammen",
     "steps": [
       {
@@ -459,6 +464,36 @@
       "headline": "Websites, Apps und Werkzeuge für Betriebe",
       "location": "Amman, Jordanien",
       "note": "Arabisch und Englisch"
-    }
+    },
+    "whatsappCta": "Auf WhatsApp schreiben",
+    "whatsappText": "Hallo Jack, ich habe eine Frage zu meinem Betrieb.",
+    "whatsappLabel": "WhatsApp",
+    "demoNote": "Beim ersten Öffnen kann eine Demo bis zu einer Minute brauchen.",
+    "tryDemo": "Live-Demo öffnen",
+    "tryDemoFor": "Live-Demo von {name} öffnen",
+    "pricesTitle": "Preise ab",
+    "pricesLead": "Vor Beginn erhalten Sie einen schriftlichen Festpreis. Die Hälfte zu Beginn, die Hälfte bei Übergabe.",
+    "prices": [
+      {
+        "title": "Fehler beheben",
+        "price": "ab 35 JD",
+        "body": "Ein Problem finden, beheben und auf dem Handy prüfen."
+      },
+      {
+        "title": "Buchungs- oder Bestellseite",
+        "price": "ab 300 JD",
+        "body": "Leistungen oder Produkte, Termine oder Bestellungen, Übergabe an WhatsApp, auf Arabisch und Englisch."
+      },
+      {
+        "title": "Verwaltungssystem",
+        "price": "ab 600 JD",
+        "body": "Kalender oder Bestellungen, Kunden, Mitarbeiterkonten und einfache Berichte."
+      },
+      {
+        "title": "Monatliche Betreuung",
+        "price": "ab 35 JD pro Monat",
+        "body": "Updates, Sicherungen und kleine Änderungen."
+      }
+    ]
   }
 }

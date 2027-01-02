@@ -381,13 +381,14 @@
       "label": "Page sections",
       "services": "Services",
       "work": "Work",
-      "contact": "Contact"
+      "contact": "Contact",
+      "prices": "Prices"
     },
     "eyebrow": "For business owners in Jordan and nearby",
     "title": "Websites, apps and tools that do the job your business needs.",
     "lead": "I’m Jack, a software developer in Amman. Tell me what is slowing your business down, and we will work out what to build, or what to fix.",
     "emailCta": "Email me",
-    "workCta": "See what I have built",
+    "workCta": "Try the demos",
     "servicesTitle": "What I can do for you",
     "services": [
       {
@@ -415,24 +416,28 @@
         "body": "A page that no longer loads, a form that stopped sending, a site that is slow: I find the cause and fix it."
       }
     ],
-    "workTitle": "My own projects",
-    "workLead": "These are products I designed and built myself. You can read the code.",
+    "workTitle": "Try it before you ask",
+    "workLead": "Three working demos I built. Every business, person and booking in them is made up.",
     "work": {
-      "stockwell": {
-        "name": "Stockwell",
-        "kind": "Inventory and warehouse system",
-        "body": "Keeps stock counts right when several people change them at once. In its tests, 50 updates to the same item at the same moment give exactly one success and 49 clear “try again” answers. It has a companion Android app, still in progress, that keeps working offline.",
-        "imageAlt": "Stockwell’s list of inventory, product and warehouse endpoints"
+      "hayyak": {
+        "name": "Hayyak",
+        "kind": "Booking for salons and clinics",
+        "body": "Customers book from a link instead of a long chat. The team works from one calendar, with deposits and reminders where you want them.",
+        "imageAlt": "The Hayyak staff calendar showing one day of bookings. The data is made up."
       },
-      "pdfNexus": {
-        "name": "PDFNexus",
-        "kind": "Web toolkit for PDF files",
-        "body": "27 PDF tools in the browser. 25 of them work on your own device, so the file is never uploaded anywhere.",
-        "imageAlt": "The PDFNexus home page"
+      "rawaq": {
+        "name": "Rawaq",
+        "kind": "Client portal for offices",
+        "body": "Your clients follow their projects, send documents, approve quotes and see what they owe, without chasing you.",
+        "imageAlt": "Phone screens of the Rawaq client portal. The data is made up."
+      },
+      "raddad": {
+        "name": "Raddad",
+        "kind": "Customer support assistant",
+        "body": "Answers repeat questions from your own documents, shows where each answer came from, and passes the chat to a person when unsure.",
+        "imageAlt": "The Raddad team inbox with a customer question and the assistant’s answer. The data is made up."
       }
     },
-    "source": "View the source code",
-    "sourceFor": "Source code for {name}",
     "stepsTitle": "How we would work",
     "steps": [
       {
@@ -459,6 +464,36 @@
       "headline": "Websites, apps and business tools",
       "location": "Amman, Jordan",
       "note": "Arabic and English"
-    }
+    },
+    "whatsappCta": "Message me on WhatsApp",
+    "whatsappText": "Hello Jack, I have a question about my business.",
+    "whatsappLabel": "WhatsApp",
+    "demoNote": "A demo can take up to a minute to open the first time.",
+    "tryDemo": "Open the live demo",
+    "tryDemoFor": "Open the live demo of {name}",
+    "pricesTitle": "Starting prices",
+    "pricesLead": "You get one fixed price in writing before any work starts. Half to start, half on delivery.",
+    "prices": [
+      {
+        "title": "Fix a fault",
+        "price": "from JD 35",
+        "body": "One problem found, fixed and checked on a phone."
+      },
+      {
+        "title": "Booking or ordering page",
+        "price": "from JD 300",
+        "body": "Services or products, times or orders, WhatsApp handover, in Arabic and English."
+      },
+      {
+        "title": "Back office",
+        "price": "from JD 600",
+        "body": "Calendar or orders, customers, staff accounts and simple reports."
+      },
+      {
+        "title": "Monthly care",
+        "price": "from JD 35 a month",
+        "body": "Updates, backups and small changes."
+      }
+    ]
   }
 }

@@ -381,13 +381,14 @@
       "label": "Sections de la page",
       "services": "Services",
       "work": "Projets",
-      "contact": "Contact"
+      "contact": "Contact",
+      "prices": "Tarifs"
     },
     "eyebrow": "Pour les entreprises de Jordanie et des environs",
     "title": "Des sites, des applications et des outils utiles à votre activité.",
     "lead": "Je suis Jack, développeur à Amman. Dites-moi ce qui freine votre activité, et nous verrons ensemble quoi construire ou réparer.",
     "emailCta": "M’écrire",
-    "workCta": "Voir mes réalisations",
+    "workCta": "Essayer les démos",
     "servicesTitle": "Ce que je peux faire pour vous",
     "services": [
       {
@@ -415,24 +416,28 @@
         "body": "Une page qui ne s’affiche plus, un formulaire qui n’envoie rien, un site lent : je trouve la cause et je la corrige."
       }
     ],
-    "workTitle": "Mes propres projets",
-    "workLead": "Des produits que j’ai conçus et développés moi-même. Le code est consultable.",
+    "workTitle": "Essayez avant de demander",
+    "workLead": "Trois démos fonctionnelles que j’ai construites. Les entreprises, les personnes et les réservations y sont inventées.",
     "work": {
-      "stockwell": {
-        "name": "Stockwell",
-        "kind": "Gestion de stock et d’entrepôt",
-        "body": "Garde les quantités exactes quand plusieurs personnes les modifient en même temps. Dans ses tests, 50 mises à jour simultanées du même article donnent exactement une réussite et 49 réponses claires « réessayez ». Une application Android associée, encore en cours, fonctionne hors ligne.",
-        "imageAlt": "Les points d’accès de Stockwell pour le stock, les produits et les entrepôts"
+      "hayyak": {
+        "name": "Hayyak",
+        "kind": "Réservation pour salons et cliniques",
+        "body": "Vos clients réservent depuis un lien au lieu d’une longue discussion. L’équipe travaille sur un seul agenda, avec acomptes et rappels si vous le souhaitez.",
+        "imageAlt": "L’agenda de l’équipe dans Hayyak sur une journée. Les données sont inventées."
       },
-      "pdfNexus": {
-        "name": "PDFNexus",
-        "kind": "Outils PDF dans le navigateur",
-        "body": "27 outils PDF dans le navigateur. 25 fonctionnent sur votre appareil : le fichier n’est envoyé nulle part.",
-        "imageAlt": "La page d’accueil de PDFNexus"
+      "rawaq": {
+        "name": "Rawaq",
+        "kind": "Portail client pour cabinets",
+        "body": "Vos clients suivent leurs projets, envoient des documents, approuvent les devis et voient ce qu’ils doivent, sans vous relancer.",
+        "imageAlt": "Écrans mobiles du portail client Rawaq. Les données sont inventées."
+      },
+      "raddad": {
+        "name": "Raddad",
+        "kind": "Assistant du service client",
+        "body": "Répond aux questions fréquentes à partir de vos documents, montre la source et passe la main à une personne en cas de doute.",
+        "imageAlt": "La boîte de réception Raddad avec une question et la réponse. Les données sont inventées."
       }
     },
-    "source": "Voir le code source",
-    "sourceFor": "Code source de {name}",
     "stepsTitle": "Comment nous travaillerions",
     "steps": [
       {
@@ -459,6 +464,36 @@
       "headline": "Sites, applications et outils de gestion",
       "location": "Amman, Jordanie",
       "note": "Arabe et anglais"
-    }
+    },
+    "whatsappCta": "M’écrire sur WhatsApp",
+    "whatsappText": "Bonjour Jack, j’ai une question au sujet de mon activité.",
+    "whatsappLabel": "WhatsApp",
+    "demoNote": "La première ouverture d’une démo peut prendre jusqu’à une minute.",
+    "tryDemo": "Ouvrir la démo",
+    "tryDemoFor": "Ouvrir la démo de {name}",
+    "pricesTitle": "Tarifs à partir de",
+    "pricesLead": "Vous recevez un prix fixe par écrit avant le début. La moitié au départ, la moitié à la livraison.",
+    "prices": [
+      {
+        "title": "Réparer une panne",
+        "price": "dès 35 JD",
+        "body": "Un problème trouvé, corrigé et vérifié sur téléphone."
+      },
+      {
+        "title": "Page de réservation ou de commande",
+        "price": "dès 300 JD",
+        "body": "Services ou produits, créneaux ou commandes, relais WhatsApp, en arabe et en anglais."
+      },
+      {
+        "title": "Outil de gestion",
+        "price": "dès 600 JD",
+        "body": "Agenda ou commandes, clients, comptes du personnel et rapports simples."
+      },
+      {
+        "title": "Suivi mensuel",
+        "price": "dès 35 JD par mois",
+        "body": "Mises à jour, sauvegardes et petites modifications."
+      }
+    ]
   }
 }

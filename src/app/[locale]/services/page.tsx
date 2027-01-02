@@ -19,8 +19,9 @@ import { buttonVariants } from '@/components/ui/Button';
 import { EmailLink } from '@/components/ui/EmailLink';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { profileStructure } from '@/content/profile';
-import { pdfNexus } from '@/content/projects/pdf-nexus';
-import { stockwell } from '@/content/projects/stockwell';
+import { hayyak } from '@/content/projects/hayyak';
+import { raddad } from '@/content/projects/raddad';
+import { rawaq } from '@/content/projects/rawaq';
 import { routing } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 
@@ -66,8 +67,15 @@ const SERVICE_ICONS: LucideIcon[] = [
 ];
 
 type Item = { title: string; body: string };
+type Price = Item & { price: string };
 
-const SECTIONS = ['services', 'work', 'contact'] as const;
+const SECTIONS = ['services', 'work', 'prices', 'contact'] as const;
+
+const DEMOS = [
+  { key: 'hayyak', project: hayyak },
+  { key: 'rawaq', project: rawaq },
+  { key: 'raddad', project: raddad },
+] as const;
 
 export default async function ServicesPage({ params }: PageProps<'/[locale]/services'>) {
   const { locale } = await params;
@@ -77,13 +85,10 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
   const t = await getTranslations({ locale, namespace: 'servicesPage' });
   const services = t.raw('services') as Item[];
   const steps = t.raw('steps') as Item[];
+  const prices = t.raw('prices') as Price[];
   const { name, email, phone } = profileStructure;
+  const whatsapp = `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(t('whatsappText'))}`;
   const mailto = `mailto:${email}?subject=${encodeURIComponent(t('mailSubject'))}`;
-
-  const work = [
-    { key: 'pdfNexus', image: pdfNexus.thumbnail.image, repo: pdfNexus.links.repo },
-    { key: 'stockwell', image: stockwell.gallery[0]!.image, repo: stockwell.links.repo },
-  ] as const;
 
   return (
     <div id="top" className="flex flex-1 flex-col">
@@ -123,13 +128,65 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
             {t('lead')}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={mailto} className={buttonVariants({ variant: 'primary' })}>
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: 'primary' })}
+            >
+              {t('whatsappCta')}
+            </a>
+            <a href={mailto} className={buttonVariants({ variant: 'secondary' })}>
               {t('emailCta')}
             </a>
             <a href="#work" className={buttonVariants({ variant: 'secondary' })}>
               {t('workCta')}
             </a>
           </div>
+
+          <section id="work" className="mt-20 scroll-mt-24" aria-labelledby="work-title">
+            <h2 id="work-title" className="text-[length:var(--text-h2)]">
+              {t('workTitle')}
+            </h2>
+            <p className="mt-3 text-[var(--color-text-muted)]">{t('workLead')}</p>
+            <p className="mt-1 text-sm text-[var(--color-text-subtle)]">{t('demoNote')}</p>
+            <ul className="mt-8 grid gap-6 md:grid-cols-3">
+              {DEMOS.map(({ key, project }) => (
+                <li
+                  key={key}
+                  className="flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)]"
+                >
+                  <Image
+                    src={project.thumbnail.image}
+                    alt={t(`work.${key}.imageAlt`)}
+                    placeholder="blur"
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="aspect-[16/10] w-full border-b border-[var(--color-border)] object-cover object-top"
+                  />
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="font-mono-label text-[var(--color-brand-hover)]">
+                      {t(`work.${key}.kind`)}
+                    </p>
+                    <h3 className="mt-2 text-[length:var(--text-body-lg)]" dir="auto">
+                      {t(`work.${key}.name`)}
+                    </h3>
+                    <p className="mt-2 flex-1 leading-relaxed text-[var(--color-text-muted)]">
+                      {t(`work.${key}.body`)}
+                    </p>
+                    <a
+                      href={project.links.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t('tryDemoFor', { name: t(`work.${key}.name`) })}
+                      className="mt-4 inline-flex min-h-11 items-center self-start text-[var(--color-brand)] underline underline-offset-4"
+                    >
+                      {t('tryDemo')}
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <section id="services" className="mt-20 scroll-mt-24" aria-labelledby="services-title">
             <h2 id="services-title" className="text-[length:var(--text-h2)]">
@@ -154,44 +211,22 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
             </ul>
           </section>
 
-          <section id="work" className="mt-20 scroll-mt-24" aria-labelledby="work-title">
-            <h2 id="work-title" className="text-[length:var(--text-h2)]">
-              {t('workTitle')}
+          <section id="prices" className="mt-20 scroll-mt-24" aria-labelledby="prices-title">
+            <h2 id="prices-title" className="text-[length:var(--text-h2)]">
+              {t('pricesTitle')}
             </h2>
-            <p className="mt-3 text-[var(--color-text-muted)]">{t('workLead')}</p>
-            <ul className="mt-8 grid gap-6 md:grid-cols-2">
-              {work.map(({ key, image, repo }) => (
+            <p className="prose-width mt-3 text-[var(--color-text-muted)]">{t('pricesLead')}</p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {prices.map((item) => (
                 <li
-                  key={key}
-                  className="flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)]"
+                  key={item.title}
+                  className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface-raised)] p-6"
                 >
-                  <Image
-                    src={image}
-                    alt={t(`work.${key}.imageAlt`)}
-                    placeholder="blur"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="aspect-[16/10] w-full border-b border-[var(--color-border)] object-cover object-top"
-                  />
-                  <div className="flex flex-1 flex-col p-6">
-                    <p className="font-mono-label text-[var(--color-brand-hover)]">
-                      {t(`work.${key}.kind`)}
-                    </p>
-                    <h3 className="mt-2 text-[length:var(--text-body-lg)]" dir="auto">
-                      {t(`work.${key}.name`)}
-                    </h3>
-                    <p className="mt-2 flex-1 leading-relaxed text-[var(--color-text-muted)]">
-                      {t(`work.${key}.body`)}
-                    </p>
-                    <a
-                      href={repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t('sourceFor', { name: t(`work.${key}.name`) })}
-                      className="mt-4 inline-flex min-h-11 items-center self-start text-[var(--color-brand)] underline underline-offset-4"
-                    >
-                      {t('source')}
-                    </a>
-                  </div>
+                  <h3 className="text-[length:var(--text-body-lg)]">{item.title}</h3>
+                  <p className="mt-2 text-[length:var(--text-body-lg)] font-semibold text-[var(--color-brand)]">
+                    {item.price}
+                  </p>
+                  <p className="mt-2 leading-relaxed text-[var(--color-text-muted)]">{item.body}</p>
                 </li>
               ))}
             </ul>
@@ -221,6 +256,21 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
             </h2>
             <p className="prose-width mt-3 text-[var(--color-text-muted)]">{t('contactBody')}</p>
             <dl className="mt-6 flex flex-col gap-4">
+              <div>
+                <dt className="font-mono-label text-[var(--color-text-subtle)]">
+                  {t('whatsappLabel')}
+                </dt>
+                <dd>
+                  <a
+                    href={whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center text-[var(--color-brand)]"
+                  >
+                    {t('whatsappCta')}
+                  </a>
+                </dd>
+              </div>
               <div>
                 <dt className="font-mono-label text-[var(--color-text-subtle)]">
                   {t('emailLabel')}
