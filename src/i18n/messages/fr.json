@@ -495,6 +495,35 @@
         "price": "dès 35 JD par mois",
         "body": "Mises à jour, sauvegardes et petites modifications."
       }
+    ],
+    "aboutTitle": "Avec qui vous travaillerez",
+    "about": [
+      "Je suis Jack Alloussi, développeur logiciel à Amman, diplômé en génie logiciel.",
+      "J’ai plus de deux ans de travail à temps plein sur des logiciels web et mobiles.",
+      "Vous parlez à la personne qui construit votre système, du premier message à la livraison."
+    ],
+    "faqTitle": "Questions fréquentes",
+    "faq": [
+      {
+        "q": "À qui appartiennent le code et le domaine ?",
+        "a": "À vous. Le code, le domaine et les comptes d’hébergement sont créés à votre nom."
+      },
+      {
+        "q": "Et si quelque chose tombe en panne ?",
+        "a": "Un défaut dans ce que j’ai construit est corrigé gratuitement pendant 30 jours après la livraison. Ensuite, je peux le corriger à prix fixe. Le suivi mensuel couvre les mises à jour, les sauvegardes et les petites modifications."
+      },
+      {
+        "q": "Combien de temps cela prend-il ?",
+        "a": "Cela dépend de votre besoin. Avant tout travail, vous recevez par écrit une date de livraison avec le prix."
+      },
+      {
+        "q": "Comment se passe le paiement ?",
+        "a": "La moitié au début, la moitié à la livraison. Les frais courants, comme le domaine, l’hébergement ou WhatsApp, sont indiqués à part."
+      },
+      {
+        "q": "Peut-on travailler en arabe ?",
+        "a": "Oui. Nous pouvons parler et écrire en arabe ou en anglais, et votre site peut être dans l’une des deux langues ou dans les deux."
+      }
     ]
   },
   "floating": {

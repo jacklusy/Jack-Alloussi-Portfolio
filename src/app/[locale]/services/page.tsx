@@ -70,6 +70,7 @@ const SERVICE_ICONS: LucideIcon[] = [
 ];
 
 type Item = { title: string; body: string };
+type Question = { q: string; a: string };
 type Price = Item & { price: string };
 
 const SECTIONS = ['services', 'work', 'prices', 'contact'] as const;
@@ -90,7 +91,9 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
   const services = t.raw('services') as Item[];
   const steps = t.raw('steps') as Item[];
   const prices = t.raw('prices') as Price[];
-  const { name, email, phone } = profileStructure;
+  const about = t.raw('about') as string[];
+  const faq = t.raw('faq') as Question[];
+  const { name, email, phone, portrait } = profileStructure;
   const whatsapp = `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(t('whatsappText'))}`;
   const mailto = `mailto:${email}?subject=${encodeURIComponent(t('mailSubject'))}`;
 
@@ -248,6 +251,44 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
                 </li>
               ))}
             </ol>
+          </section>
+
+          <section
+            className="mt-20 flex flex-col gap-8 sm:flex-row sm:items-center"
+            aria-labelledby="about-title"
+          >
+            <Image
+              src={portrait.src}
+              alt={name}
+              width={portrait.width}
+              height={portrait.height}
+              sizes="(min-width: 640px) 14rem, 10rem"
+              className="w-40 shrink-0 rounded-[var(--radius-xl)] border border-[var(--color-border)] sm:w-56"
+            />
+            <div className="prose-width">
+              <h2 id="about-title" className="text-[length:var(--text-h2)]">
+                {t('aboutTitle')}
+              </h2>
+              {about.map((line) => (
+                <p key={line} className="mt-3 leading-relaxed text-[var(--color-text-muted)]">
+                  {line}
+                </p>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-20" aria-labelledby="faq-title">
+            <h2 id="faq-title" className="text-[length:var(--text-h2)]">
+              {t('faqTitle')}
+            </h2>
+            <dl className="mt-8 grid gap-8 md:grid-cols-2">
+              {faq.map((item) => (
+                <div key={item.q}>
+                  <dt className="text-[length:var(--text-body-lg)] font-semibold">{item.q}</dt>
+                  <dd className="mt-2 leading-relaxed text-[var(--color-text-muted)]">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
           </section>
 
           <section

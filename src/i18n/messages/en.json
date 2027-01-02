@@ -495,6 +495,35 @@
         "price": "from JD 35 a month",
         "body": "Updates, backups and small changes."
       }
+    ],
+    "aboutTitle": "Who you will work with",
+    "about": [
+      "I’m Jack Alloussi, a software developer in Amman with a software engineering degree.",
+      "I have more than two years of full-time work on web and mobile software.",
+      "You talk to the person who builds your system, from the first message to delivery."
+    ],
+    "faqTitle": "Common questions",
+    "faq": [
+      {
+        "q": "Who owns the code and the domain?",
+        "a": "You do. The code, the domain and the hosting accounts are set up in your name."
+      },
+      {
+        "q": "What if something breaks?",
+        "a": "A fault in what I built is fixed free for 30 days after delivery. After that I can fix it for a fixed price. Monthly care covers updates, backups and small changes."
+      },
+      {
+        "q": "How long will it take?",
+        "a": "It depends on what you need. You get a delivery date in writing with the price, before any work starts."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "Half to start and half on delivery. Running costs, such as the domain, hosting or WhatsApp fees, are listed separately."
+      },
+      {
+        "q": "Can we work in Arabic?",
+        "a": "Yes. We can talk and write in Arabic or English, and your site can be in either or both."
+      }
     ]
   },
   "floating": {

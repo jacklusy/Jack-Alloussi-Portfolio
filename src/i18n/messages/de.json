@@ -495,6 +495,35 @@
         "price": "ab 35 JD pro Monat",
         "body": "Updates, Sicherungen und kleine Änderungen."
       }
+    ],
+    "aboutTitle": "Mit wem Sie arbeiten",
+    "about": [
+      "Ich bin Jack Alloussi, Softwareentwickler in Amman mit einem Abschluss in Software Engineering.",
+      "Ich habe mehr als zwei Jahre in Vollzeit Web- und Mobilsoftware entwickelt.",
+      "Sie sprechen mit der Person, die Ihr System baut, von der ersten Nachricht bis zur Übergabe."
+    ],
+    "faqTitle": "Häufige Fragen",
+    "faq": [
+      {
+        "q": "Wem gehören Code und Domain?",
+        "a": "Ihnen. Code, Domain und Hosting-Konten werden auf Ihren Namen angelegt."
+      },
+      {
+        "q": "Was, wenn etwas kaputtgeht?",
+        "a": "Fehler in dem, was ich gebaut habe, behebe ich 30 Tage nach der Übergabe kostenlos. Danach zu einem Festpreis. Die monatliche Betreuung umfasst Updates, Backups und kleine Änderungen."
+      },
+      {
+        "q": "Wie lange dauert es?",
+        "a": "Das hängt davon ab, was Sie brauchen. Vor Arbeitsbeginn erhalten Sie schriftlich einen Liefertermin zusammen mit dem Preis."
+      },
+      {
+        "q": "Wie bezahle ich?",
+        "a": "Die Hälfte zu Beginn, die Hälfte bei Übergabe. Laufende Kosten wie Domain, Hosting oder WhatsApp-Gebühren werden getrennt aufgeführt."
+      },
+      {
+        "q": "Können wir auf Arabisch arbeiten?",
+        "a": "Ja. Wir können auf Arabisch oder Englisch sprechen und schreiben, und Ihre Website kann eine oder beide Sprachen haben."
+      }
     ]
   },
   "floating": {
